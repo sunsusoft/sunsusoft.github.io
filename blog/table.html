@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-table">
+<title>표로 만든 문서를 AI가 어려워하는 이유 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="보기 좋게 정리된 표가 기계에게는 수수께끼가 되기도 합니다. 눈으로 읽는 문서와 구조로 읽는 문서의 차이를 그림으로 설명합니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="표로 만든 문서를 AI가 어려워하는 이유">
+<meta property="og:description" content="보기 좋게 정리된 표가 기계에게는 수수께끼가 되기도 합니다. 눈으로 읽는 문서와 구조로 읽는 문서의 차이를 그림으로 설명합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/table.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"표로 만든 문서를 AI가 어려워하는 이유","description":"보기 좋게 정리된 표가 기계에게는 수수께끼가 되기도 합니다. 눈으로 읽는 문서와 구조로 읽는 문서의 차이를 그림으로 설명합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-table.jpg","url":"https://sunsusoft.github.io/blog/table.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/table.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/c-table.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>표로 만든 문서를 AI가 어려워하는 이유</h1><p>보기 좋게 정리된 표가 기계에게는 수수께끼가 되기도 합니다. 눈으로 읽는 문서와 구조로 읽는 문서의 차이를 그림으로 설명합니다.</p><p>깔끔하게 정리된 신청서가 있습니다. 제목은 가운데에 크게 있고, 왼쪽에는 항목의 이름이, 오른쪽에는 적을 칸이 있습니다. 도장 찍는 자리도 있습니다. 전체가 하나의 큰 표입니다. 사람은 한눈에 이해합니다. 그런데 같은 문서를 AI에게 주고 신청 기간이 언제인지 물으면 엉뚱한 답이 돌아올 때가 있습니다.</p>
+<p>AI가 글을 못 읽어서가 아닙니다. 우리가 눈으로 알아채는 것을 문서가 말로 적어 두지 않았기 때문입니다.</p>
+<h2>두 종류의 표</h2>
+
+<p>표에는 두 종류가 있습니다. 하나는 자료를 담은 표입니다. 첫 줄에 이름이 있고, 아래로 같은 종류의 값이 이어집니다. 도시마다 기온이 적힌 표가 그렇습니다. 어느 칸이든 그 줄의 이름과 그 열의 이름을 알면 뜻을 알 수 있습니다.</p>
+<p>다른 하나는 자리를 잡으려고 만든 표입니다. 제목을 가운데에 놓으려고 칸을 합치고, 두 문단을 나란히 두려고 줄을 나눕니다. 여기에서 칸은 아무 뜻이 없습니다. 모양을 위한 틀일 뿐입니다. 문제는 파일 안에서 두 가지가 똑같이 생겼다는 것입니다.</p>
+<h2>기계가 읽는 순서</h2>
+<p>사람의 눈은 화면을 건너뛰며 읽습니다. 큰 글씨를 먼저 보고, 관련 있는 것끼리 묶어서 봅니다. 기계는 대개 파일에 적힌 순서대로 읽습니다. 표라면 첫 줄의 왼쪽부터 오른쪽으로, 다음 줄로 내려갑니다.</p>
+<p>칸을 합치고 나눈 표를 이 순서대로 읽으면 이야기가 뒤섞입니다. 신청 기간이라는 글자 다음에 그 기간이 아니라 옆 칸의 담당 부서가 나옵니다. 표 안에 표가 있으면 더 심해집니다. 이웃한 글자들이 실제로는 상관없는 것들이고, 관련 있는 글자들은 멀리 떨어져 있습니다.</p>
+<h2>띄어쓰기로 만든 모양</h2>
+<p>표 말고도 비슷한 습관이 많습니다. 글자 사이를 벌리려고 신 청 서처럼 빈칸을 넣습니다. 기계에게 이것은 신청서라는 낱말이 아니라 뜻 없는 글자 셋입니다. 검색해도 나오지 않습니다. 줄을 맞추려고 빈칸을 스무 개 넣고, 다음 쪽으로 넘기려고 줄을 열 번 바꿉니다. 화면에서는 멀쩡해 보이지만 글꼴이 바뀌거나 휴대폰에서 열면 무너집니다.</p>
+<p>이런 습관은 게을러서 생긴 것이 아닙니다. 종이로 뽑아 결재를 받던 시절에는 종이 위의 모양이 전부였습니다. 문서를 만드는 도구도 그렇게 쓰도록 가르쳤습니다. 이제 문서를 읽는 대상이 하나 더 늘었을 뿐입니다.</p>
+<h2>모두가 읽기 쉬운 문서</h2>
+<p>기계가 읽기 쉽게 쓰라는 말은 사람을 불편하게 하라는 말처럼 들립니다. 실제로는 반대입니다. 화면을 읽어 주는 기능으로 문서를 듣는 시각장애인도 기계와 같은 순서로 문서를 만납니다. 휴대폰의 좁은 화면으로 보는 사람에게도 복잡한 표는 읽기 어렵습니다. 기계를 위해 고치면 사람에게도 좋아지는 경우가 많습니다.</p>
+<p>방법은 어렵지 않습니다.</p>
+<ul><li>표는 자료를 담을 때만 쓰고, 자리를 잡는 데는 문단과 여백을 씁니다.</li><li>첫 줄에는 항목의 이름을 적고 칸을 합치지 않습니다.</li><li>제목은 글자를 크게 하는 대신 제목 모양을 지정합니다.</li><li>글자 사이를 벌리는 일은 빈칸이 아니라 글자 간격 설정으로 합니다.</li><li>짧게 끊은 말보다 누가 무엇을 언제까지 하는지 문장으로 적습니다.</li></ul>
+<h2>도구가 할 수 있는 일</h2>
+<p>습관을 모두 사람의 책임으로 돌릴 수는 없습니다. 이미 만들어진 수많은 문서가 있고, 그것을 하나하나 고칠 수는 없습니다. 도구가 어느 표가 자료이고 어느 표가 틀인지 짐작해서 읽는 순서를 바로잡아 주어야 합니다. 칸의 크기, 선이 있는지, 글자의 모양을 보면 꽤 짐작할 수 있습니다. 순수오피스에서도 문서의 내용을 뽑아낼 때 이런 문제를 자주 만나고, 아직 풀어 가는 중입니다.</p>
+
+<p>보기 좋은 문서와 읽기 좋은 문서는 오랫동안 같은 말이었습니다. 이제는 조금 다른 말이 되었습니다. 다행히 두 가지를 모두 갖춘 문서를 만드는 것은 어렵지 않습니다. 모양을 정하기 전에 무엇이 무엇에 대한 말인지 먼저 정하면 됩니다. 좋은 글을 쓰는 순서와 다르지 않습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

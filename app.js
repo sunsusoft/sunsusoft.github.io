@@ -1,5 +1,7 @@
 // app.js: 주소에 따라 화면을 바꾸고, 물과 3D 장면을 손과 스크롤에 잇습니다. 글은 pages.js, products.js, posts.js에 있습니다.
 import { Flow } from './flow.js';
+import { Deep, warm } from './deep.js';
+import { Grow } from './grow.js';
 import { Water, DEEP } from './water.js';
 import { engine } from './typeset.js';
 import * as P from './pages.js';
@@ -23,17 +25,17 @@ async function world(el, o) {
   if (now !== turn) return null; const { World } = await import('./world.js'); if (now !== turn) return null;
   const w = new World(el, o); live.push(w); if (el.classList.contains('flat') && !$('.sea', el)) { el.style.backgroundImage = `url(${still(o.scenes[0])})`; ends.push(() => { el.style.backgroundImage = ''; }); } return w;
 }
+if (!location.hash || location.hash === '#home') warm(innerWidth <= 480);
 const nearby = (el, f) => { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); f(); } }, { rootMargin: '120% 0px' }); io.observe(el); ends.push(() => io.disconnect()); };
 const beside = (w, h) => narrow() ? { x: 0, y: 66, w, h: h * .5 - 62, W: 9, H: 8 } : { x: w * .45, y: 66, w: w * .53, h: h - 130 };
 const above = el => (w, h) => narrow() ? { x: 0, y: 62, w, h: $('.gap', el).offsetHeight - 74, W: 9, H: 8 } : { x: w * .47, y: 50, w: w * .51, h: Math.min(h, innerHeight) - 90 };
-const shore = (w, h) => narrow() ? { x: 0, y: h * .46, w, h: h * .4, W: 7.8, H: 8.6 } : { x: w * .44, y: 60, w: w * .54, h: h - 120, W: 9.4, H: 9 };
 
 // WebGL이 없는 브라우저에서는 같은 장면의 그림을 보여 줍니다
 const still = id => id === 'tree' ? 'img/r-tree.webp' : `img/${narrow() ? 'r' : 'tw'}-${id}.webp`;
 
 /* 메인 */
 function home() {
-  water($('#pool'), P.intro);
+  const top = $('#deep'), sink = $('#sink'), [ta, tb] = $$('.in', top), size = () => narrow() ? 'dp dps' : 'dp', put = (e, html) => flow($('[data-text]', e), html, { cls: size(), still: true }), low = put(tb, P.roots); low.tint('#ffffff'); const deep = new Deep(top, put(ta, P.intro), low); live.push(deep);
   const el = $('#dive'), tank = $('.tank', el), sea = $('.sea', el), caps = $$('.cap', el), jump = $('#jump'), go = $$('button', jump), n = P.dive.length, STEP = 1.1;
   caps.forEach((c, i) => words($('[data-cap]', c), P.caps[i], '#ffffff'));
   flow($('#change'), P.change, { read: true }).tint('#ffffff'); words($('#grove [data-cap]'), P.grove, '#17191d', 'ct', 'cts'); flow($('#homeEnd'), P.homeEnd);
@@ -45,12 +47,13 @@ function home() {
     if (name === 'remote') $('[data-link]', tank).textContent = s.on ? '접속 끊기' : '다시 접속';
   };
   const track = () => {
-    const H = tank.offsetHeight, s = -el.getBoundingClientRect().top / H, r = clamp((s - 1) / STEP, 0, n - 1), f = Math.floor(r), p = calm.matches ? Math.round(r) : f + smooth((r - f - .28) / .44), line = s < 1 ? 1.02 - s * 1.07 : -1;
-    w?.go(p, line); sea.style.transform = `translateY(${clamp(line) * 100}%)`; tank.classList.toggle('under', line < .4); jump.classList.toggle('off', line > .25);
-    const tn = line > .03 ? '' : 'dark'; if (tank.dataset.tone !== tn) { tank.dataset.tone = tn; tone(); }
+    const u = calm.matches && !deep.g ? 0 : -sink.getBoundingClientRect().top / top.offsetHeight, wet = deep.shot && deep.w ? deep.shot(u).base < 40 : u > 1; deep.go?.(clamp(u, 0, 4)); deep.fade?.(u).forEach((k, i) => { const e = [ta, tb][i]; e.style.visibility = k > .3 ? 'visible' : 'hidden'; }); if (top.dataset.tone !== (wet ? 'dark' : 'light')) { top.dataset.tone = wet ? 'dark' : 'light'; tone(); }
+    const H = tank.offsetHeight, s = -el.getBoundingClientRect().top / H, r = clamp((s - 1) / STEP, 0, n - 1), f = Math.floor(r), p = calm.matches ? Math.round(r) : f + smooth((r - f - .28) / .44), on = clamp((s - .02) / .62); deep.hidden = on >= 1;
+    w?.go(p, s > 0 ? -1 : 1.05); tank.style.opacity = on * on * (3 - 2 * on); tank.classList.toggle('under', on > .6); jump.classList.toggle('off', on < .75);
+    const tn = on < .5 ? '' : 'dark'; if (tank.dataset.tone !== tn) { tank.dataset.tone = tn; tone(); }
     caps.forEach((c, i) => { const k = clamp(1 - Math.abs(p - i) * 2.7) * (i ? 1 : clamp((s - .74) / .22)) * (i < n - 1 ? 1 : clamp(1 + tank.getBoundingClientRect().top / H * 3.4)); c.style.visibility = k > .01 ? 'visible' : 'hidden'; c.style.opacity = k; c.style.transform = `translateY(${(i - p) * 110}px)`; });
     const c = Math.round(p); if (c !== near) { near = c; press(go, go[c]); if (tank.classList.contains('flat')) sea.style.backgroundImage = `url(${still(P.dive[c])})`; }
-    if (tree) { const g = $('#grove').getBoundingClientRect(), m = tree.items[0]; if (m) m.goal = clamp((H * .75 - g.top) / (H * 1.05), .1, 1); }
+    if (tree) tree.go(clamp((H * .32 - $('#grove').getBoundingClientRect().top) / (narrow() ? H * 1.25 : H * 1.45)));
   };
   listen(window, 'scroll', track, { passive: true }); listen(window, 'resize', track); track();
   const at = i => scrollTo({ top: el.offsetTop + tank.offsetHeight * (1 + i * STEP + (i ? .02 : .06)), behavior: calm.matches ? 'auto' : 'smooth' });
@@ -62,7 +65,7 @@ function home() {
     if ('link' in d) act('remote', 'link', b.textContent !== '접속 끊기');
   });
   world(tank, { scenes: P.dive, place: beside, dive: true, onstate: told }).then(x => { w = x; near = -1; if (x) track(); });
-  nearby($('#grove'), () => world($('#grove .tank'), { scenes: ['tree'], place: shore }).then(x => { tree = x; track(); }));
+  nearby($('#grove'), () => { live.push(tree = new Grow($('#grove .tank'))); track(); });
 }
 
 /* 제품 */
@@ -85,7 +88,7 @@ function product(id) {
   world(el, { scenes: [id], place: above(el), onstate }).then(x => { w = x; if (id === 'three-d') { const f = () => w?.items[0] ? w.items[0].act('step', 3) : w && requestAnimationFrame(f); setTimeout(f, 4200); } });
 }
 function story() { water($('#words'), P.dream, DEEP, '#ffffff'); flow($('#storyChange'), P.storyChange, { read: true }).tint('#ffffff'); flow($('#storyFlow'), P.story); }
-function open() { const el = $('#openTop'); words($('[data-cap]', el), P.openTop, '#17191d', 'ct', 'cts'); flow($('#openFlow'), P.openSource); world(el, { scenes: ['tree'], place: (w, h) => narrow() ? { x: 0, y: $('.cap', el).offsetHeight - 6, w, h: $('.gap', el).offsetHeight * .84, W: 7.8, H: 8.6 } : shore(w, Math.min(h, innerHeight)) }); }
+function open() { const el = $('#openTop'); words($('[data-cap]', el), P.openTop, '#17191d', 'ct', 'cts'); flow($('#openFlow'), P.openSource); live.push(new Grow(el, { auto: true })); }
 const plain = html => () => { const el = $('[data-view=plain]'); el.innerHTML = '<div></div>'; flow(el.firstChild, html); };
 // 블로그 목록: 찾기와 더 보기. 글을 읽고 돌아오면 보던 만큼 그대로 보여 줍니다
 const seen = {};
@@ -110,7 +113,7 @@ let cur = '', look = '';
 function tone() {
   let t = ''; for (const e of $$('[data-tone]')) { if (!e.offsetParent && getComputedStyle(e).position !== 'fixed' && !e.getClientRects().length) continue; const r = e.getBoundingClientRect(); if (e.dataset.tone && r.top <= 32 && r.bottom > 32) t = r.top > -24 ? e.dataset.tone : e.dataset.tone === 'light' ? '' : 'night'; }
   const s = $$('.sheet').find(e => e.getClientRects().length); if (s && s.getBoundingClientRect().top < 40) t = '';
-  const k = cur + t; if (k === look) return; look = k; bar.classList.toggle('clear', t === 'dark' || t === 'light'); bar.classList.toggle('night', t === 'night'); bar.classList.toggle('lit', t === 'light'); head.set(P.header(cur, t === 'dark' || t === 'night'));
+  const k = cur + t; if (k === look) return; look = k; bar.classList.toggle('clear', t === 'dark' || t === 'light'); bar.classList.toggle('night', t === 'night'); bar.classList.toggle('lit', t === 'light'); bar.classList.toggle('dusk', t === 'dark'); head.set(P.header(cur, t === 'dark' || t === 'night'));
 }
 addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone);
 

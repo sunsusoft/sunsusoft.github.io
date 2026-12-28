@@ -44,6 +44,7 @@ table{width:100%;border-collapse:collapse;margin-top:44px}td{padding:22px 18px 2
 .ct h1{font-size:56px;line-height:1.2}.ct p{margin-top:20px;font-size:19px;line-height:1.7;font-weight:600}
 .cps h1{font-size:44px;line-height:1.18}.cps p{margin-top:8px;font-size:16px}.cps .big{font-size:18px;line-height:1.55;font-weight:600}.cps .act{margin-top:18px}.cps .btn,.cps .soon{padding:11px 18px;font-size:16px}
 .cts h1{font-size:36px;line-height:1.24}.cts p{margin-top:12px;font-size:17px;font-weight:600}.cts .act{margin-top:20px}
+.dp h1{font-size:72px;line-height:1.14}.dp p{margin-top:22px;font-size:19px;line-height:1.7;max-width:540px;font-weight:600}.dp .w2{color:#1b64ff}.dps h1{font-size:40px;line-height:1.18}.dps p{font-size:16.5px;line-height:1.62;margin-top:14px;font-weight:600}.dps .act{margin-top:18px}.dps .btn{padding:12px 20px}
 .pl h1{font-size:84px;line-height:1.13}.pl p{margin-top:24px;font-size:20px;line-height:1.7;max-width:620px;font-weight:600}.pls h1{font-size:42px;line-height:1.2}.pls p{font-size:17px;margin-top:16px}
 @media (max-width:820px){
 .src{font-size:16px}.w{padding:0 20px}.s{padding:80px 0}.s0{padding-top:0}.top{padding-top:44px}h1{font-size:40px}h2{font-size:32px}h3{font-size:21px}.lead{font-size:18px;margin-top:14px}img{border-radius:20px}

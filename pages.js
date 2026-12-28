@@ -16,10 +16,11 @@ const post = (p, big) => `<a class="post ${big ? 'bg' : ''}" href="#${p.id}">${p
 const picked = ids => ids.map(id => posts.find(p => p.id === id));
 
 /* 머리글 */
-export const header = (cur, dark) => `<div class="hd ${dark ? 'dk' : ''}"><a class="lg" href="#home"><img src="img/logo-${dark ? 'dark' : 'light'}.svg" alt="순수소프트"></a><div>${[['products', '제품'], ['story', '소개'], ['open-source', '오픈소스'], ['blog', '블로그']].map(([id, n]) => `<a href="#${id}"${id === cur ? ' class="cur"' : ''}>${n}</a>`).join('')}</div></div>`;
+export const header = (cur, dark) => `<div class="hd ${dark ? 'dk' : ''}"><a class="lg" href="#home"><img src="img/logo-${dark ? 'sea' : 'light'}.svg" alt="순수소프트"></a><div>${[['products', '제품'], ['story', '소개'], ['open-source', '오픈소스'], ['blog', '블로그']].map(([id, n]) => `<a href="#${id}"${id === cur ? ' class="cur"' : ''}>${n}</a>`).join('')}</div></div>`;
 
 /* 메인 */
 export const intro = `<h1>인간의 창작을 위한 소프트웨어</h1><p>이제 누구나 소프트웨어를 만들 수 있습니다. 중요한 것은 무엇을, 왜 만드는가입니다. 순수소프트는 사람이 꿈꾸고 창작하는 일을 지원합니다.</p><div class="act"><a class="btn" href="#story">우리의 철학</a><a class="btn w2" href="#products">제품 보기</a></div>`;
+export const roots = `<h1>기준을 먼저 정하고 만듭니다</h1><p>순수소프트의 앱에는 광고도, 유료 구독도, 회원 가입도 없습니다. 문서와 도면은 사용자의 기기 안에서 열립니다. 무엇을 하지 않을지를 먼저 정하고, 그 기준 위에서 앱을 만듭니다.</p>`;
 export const dream = `<h1>누구나 꿈꾸고 창작하는 세상을 향해</h1><p>순수소프트는 ian과 estaid가 함께하는 창작 활동입니다. 우리는 회사의 형태보다 무엇을 믿고 무엇을 만드는지가 먼저라고 생각합니다. AI 기술로 더 많은 사람이 편하게 살고, 자신의 생각을 실현하기를 바랍니다.</p>`;
 export const dive = ['office', 'cad', 'three-d', 'scanner', 'remote'];
 const says = Object.fromEntries(products.map(p => [p.id, p.one + (/다$/.test(p.one) ? '.' : '')]));

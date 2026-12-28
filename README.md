@@ -17,7 +17,9 @@ https://sunsusoft.github.io 의 소스입니다. 정적 사이트라 따로 빌�
 - `pics.js`, `img/` 그림. 그림을 더하면 크기를 `pics.js`에 적어야 합니다
 
 장면
-- `water.js` 첫 화면과 소개 화면의 물. 물결을 계산해 litehtml이 그린 글과 빛을 굴절시킴
+- `deep.js` 메인 첫 화면. 블렌더 사이클스로 렌더링한 물 위의 나무와 물속의 뿌리(`img/deep/`)를 WebGL로 합치고, 수면과 물결을 실시간으로 계산해 litehtml이 그린 글까지 굴절시킴
+- `grow.js` 새싹이 큰 나무로 자라는 과정. 렌더링한 64장(`img/grow/`)을 스크롤에 맞추어 보여 줌
+- `water.js` 소개 화면의 물. 물결을 계산해 litehtml이 그린 글과 빛을 굴절시킴
 - `world.js` 물속과 물가의 배경, 빛, 공기 방울, 장면 사이 이동 (three.js)
 - `scenes.js` 제품별 3D 장면과 나무
 - `props.js`, `papers.js` 장면에 쓰는 기기와 litehtml로 그린 문서
