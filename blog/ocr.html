@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-ocr">
+<title>글자 인식은 무엇을 보고 판단하는가 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="사진 속의 글자가 복사할 수 있는 글자로 바뀝니다. 컴퓨터가 숫자 3을 3이라고 정하기까지 무엇을 비교하는지 살펴봅니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="글자 인식은 무엇을 보고 판단하는가">
+<meta property="og:description" content="사진 속의 글자가 복사할 수 있는 글자로 바뀝니다. 컴퓨터가 숫자 3을 3이라고 정하기까지 무엇을 비교하는지 살펴봅니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/ocr.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"글자 인식은 무엇을 보고 판단하는가","description":"사진 속의 글자가 복사할 수 있는 글자로 바뀝니다. 컴퓨터가 숫자 3을 3이라고 정하기까지 무엇을 비교하는지 살펴봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-ocr.jpg","url":"https://sunsusoft.github.io/blog/ocr.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/ocr.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/b-ocr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>글자 인식은 무엇을 보고 판단하는가</h1><p>사진 속의 글자가 복사할 수 있는 글자로 바뀝니다. 컴퓨터가 숫자 3을 3이라고 정하기까지 무엇을 비교하는지 살펴봅니다.</p><p>종이를 찍으면 글자를 검색하고 복사할 수 있습니다. 사진은 점의 모임일 뿐인데 거기에서 글자를 찾아냅니다. 컴퓨터는 무엇을 보고 이것이 3이라고 말하는 걸까요.</p>
+
+<h2>겹쳐 보기</h2>
+<p>가장 오래된 방법은 겹쳐 보는 것입니다. 0부터 9까지의 모양을 준비해 두고, 들어온 모양과 하나씩 포개어 가장 많이 겹치는 것을 고릅니다. 위의 그림이 그 방법입니다. 얼룩을 묻혀도 대부분은 맞힙니다. 그런데 몇 칸만 바꾸면 3과 8이 헷갈리기 시작합니다.</p>
+<p>사람은 두 숫자를 헷갈리지 않습니다. 왼쪽이 막혀 있으면 8이고 열려 있으면 3이라는 것을 압니다. 겹친 칸의 수를 세는 대신 어디가 다른지를 보기 때문입니다. 모든 칸이 똑같이 중요한 것은 아닙니다.</p>
+<h2>무엇이 중요한지 배우기</h2>
+<p>그래서 다음에 나온 방법은 특징을 찾는 것이었습니다. 구멍이 몇 개인지, 끝점이 몇 개인지, 가로선이 어디에 있는지. 사람이 규칙을 적어 주었습니다. 인쇄된 글자에는 잘 들었지만 손으로 쓴 글자에는 약했습니다. 7의 가운데에 선을 긋는 사람도 있고 4의 위를 닫는 사람도 있습니다.</p>
+<p>1990년대에 접근 방법이 바뀌었습니다. 규칙을 적어 주는 대신 손으로 쓴 숫자를 수만 개 보여 주고 스스로 찾게 했습니다. 처음에는 작은 선과 모서리를, 다음에는 그것들이 모인 모양을, 마지막에는 숫자를 알아보는 층이 저절로 생겼습니다. 은행에서 수표의 금액을 읽는 데 쓰였습니다. 지금의 이미지 인식과 글자 인식은 모두 이 방법의 후손입니다.</p>
+<h2>한글은 왜 더 어려운가</h2>
+<p>숫자는 열 가지이고 영어 알파벳은 대소문자를 합쳐 쉰두 가지입니다. 한글은 만들 수 있는 글자가 11,172가지입니다. 게다가 한 글자 안에 자음과 모음이 네모나게 모여 있어서, 작은 점 하나가 흐려지면 다른 글자가 됩니다. 를과 롤, 외와 의처럼 획 하나로 갈리는 것이 많습니다.</p>
+<p>대신 도움이 되는 점도 있습니다. 한글에는 짜임이 있습니다. <a class="lk" href="blog/jamo.html">첫소리와 가운뎃소리와 끝소리</a>로 나누어 읽으면 1만 가지를 외울 필요가 없습니다.</p>
+<h2>앞뒤를 읽기</h2>
+<p>사람도 글자만 보고 읽지 않습니다. 흐릿한 글자가 있어도 대한민_이라고 적혀 있으면 국이라고 읽습니다. 글자 인식도 마지막에는 앞뒤의 말을 봅니다. 숫자 0과 알파벳 O는 모양이 같지만 전화번호 안에 있으면 0입니다.</p>
+<p>여기에서 새로운 종류의 실수가 나옵니다. 앞뒤를 너무 믿으면 실제로 적힌 것 대신 있을 법한 것을 적습니다. 흔한 이름으로 바꾸고, 흔한 금액으로 바꿉니다. 모양만 보던 시절의 실수는 글자가 이상해서 눈에 띄었습니다. 요즘의 실수는 매끄러워서 눈에 띄지 않습니다. 계약서의 금액이나 이름은 반드시 원본과 비교해야 하는 까닭입니다.</p>
+<h2>원본을 옆에 두기</h2>
+<p>순수스캐너는 글자 인식을 기기 안에서 하고, 잘못 읽은 글자는 원본 사진과 비교하며 고칠 수 있게 합니다. 완벽하게 읽는다고 약속하지 않습니다. 대신 틀렸는지 확인하기 쉽게 만드는 데 힘을 씁니다.</p>
+<p>찍을 때 할 수 있는 일도 있습니다. 밝은 곳에서, 그림자가 지지 않게, 종이를 평평하게 펴고 찍으면 어떤 똑똑한 계산보다 큰 도움이 됩니다. 잘 읽는 기계보다 잘 보이는 글자가 먼저입니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
