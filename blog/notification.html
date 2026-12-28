@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-notification">
+<title>알림을 보내지 않는다는 결정 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="알림을 보내지 않는다는 결정">
+<meta property="og:description" content="알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/notification.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"알림을 보내지 않는다는 결정","description":"알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-notification.jpg","url":"https://sunsusoft.github.io/blog/notification.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/notification.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/c-notification.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>알림을 보내지 않는다는 결정</h1><p>알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.</p><p>우리 앱은 알림을 보내지 않습니다. 새 기능이 나왔다거나, 오랫동안 쓰지 않았다거나, 오늘의 문서를 써 보라고 권하지 않습니다. 기술적으로는 어렵지 않은 기능이고, 앱을 만드는 사람들 사이에서는 사용자를 돌아오게 하는 기본적인 방법으로 통합니다. 그것을 넣지 않기로 한 이유를 적습니다.</p>
+<h2>알림의 실제 비용</h2>
+<p>알림을 확인하는 데는 5초면 됩니다. 이 5초만 비용으로 계산하면 알림은 거의 공짜입니다. 실제 비용은 그다음에 있습니다. 하던 일로 돌아가려면 어디까지 했는지 떠올려야 하고, 흐름을 다시 만들어야 합니다. 이 시간은 하던 일이 어려울수록 길어집니다.</p>
+
+<p>위 계산에서 돌아가는 데 드는 시간을 바꾸어 보시기 바랍니다. 단순한 일을 하던 중이라면 1분도 걸리지 않지만, 복잡한 도면을 읽거나 글을 쓰던 중이라면 10분이 넘을 수도 있습니다. 하루에 열 번 끊긴다면 한두 시간이 사라집니다. 알림을 보낸 쪽은 이 시간을 알지 못합니다. 열어 본 비율만 보일 뿐입니다.</p>
+<h2>급한 것과 급해 보이는 것</h2>
+<p>모든 알림이 불필요하지는 않습니다. 가족의 전화, 약 먹을 시간, 내 계좌에서 돈이 나갔다는 소식은 바로 알아야 합니다. 이런 알림의 공통점은 지금 알지 못하면 손해가 생긴다는 것입니다. 기준으로 삼기에 좋은 질문입니다. 이 사실을 세 시간 뒤에 알면 무엇이 나빠지는가.</p>
+<p>이 질문을 휴대폰에 쌓인 알림에 적용해 보면 대부분이 탈락합니다. 할인 행사, 누군가의 새 게시물, 오늘의 추천은 세 시간 뒤에 알아도 되고 영영 몰라도 됩니다. 그런데도 급한 소식과 같은 소리로, 같은 자리에 나타납니다. 급하지 않은 것이 급한 것의 옷을 입고 오는 셈입니다.</p>
+<p>보내는 쪽의 사정을 이해하지 못하는 것은 아닙니다. 잊히는 것이 두렵습니다. 수많은 앱 사이에서 존재를 알리려면 말을 걸어야 할 것 같습니다. 그런데 모두가 그렇게 생각한 결과 사용자는 모든 앱의 알림을 꺼 버리게 되었고, 정말로 급한 알림까지 함께 묻히게 되었습니다.</p>
+<h2>돌아오게 하는 다른 방법</h2>
+<p>알림이 없으면 사용자가 우리를 잊지 않을까요. 그럴 수 있습니다. 문서를 열 일이 없는 동안에는 잊어도 됩니다. 문서를 열 일이 생겼을 때 떠오르면 충분합니다. 망치는 말을 걸지 않지만 못을 박아야 할 때 우리는 망치가 어디 있는지 압니다.</p>
+<p>떠오르게 만드는 것은 지난번의 경험입니다. 지난번에 빠르게 끝났다면 다시 찾을 것이고, 불편했다면 알림을 열 번 보내도 오지 않을 것입니다. 알림에 쓸 노력을 지난번의 경험을 좋게 만드는 데 쓰는 편이 낫다고 생각했습니다. 느린 방법이지만 우리가 믿을 수 있는 방법입니다.</p>
+<h2>그래도 알려야 할 때</h2>
+<p>전혀 알리지 않아도 되는 것은 아닙니다. 저장하는 데 실패했다면 바로 알려야 합니다. 오래 걸리는 변환이 끝났다면 알려 주는 것이 친절합니다. 우리는 다음 원칙을 세웠습니다.</p>
+<ul><li>사용자가 지금 하고 있는 일에 대한 것만 알립니다.</li><li>앱을 쓰고 있을 때 앱 안에서 알립니다.</li><li>소리를 내지 않습니다.</li><li>한 번 닫은 안내는 다시 나타나지 않습니다.</li><li>새로운 기능은 사용자가 찾아볼 수 있는 곳에 적어 둡니다.</li></ul>
+<p>마지막 항목 때문에 어떤 사용자는 새 기능이 생긴 것을 오랫동안 모를 수 있습니다. 아쉽지만 받아들이기로 했습니다. 모르는 사람이 잃는 것보다, 원하지 않는 사람이 방해받는 것이 더 크다고 판단했습니다.</p>
+<h2>조용한 도구</h2>
+<p>휴대폰을 새로 사면 처음에는 조용합니다. 앱을 하나씩 설치할 때마다 말을 거는 것이 늘어납니다. 1년이 지나면 하루에 백 번 가까이 울리는 기계가 되어 있습니다. 아무도 그런 기계를 사려고 하지 않았습니다. 앱을 만드는 사람들이 각자 한 번씩만 말을 걸었을 뿐입니다.</p>
+<p>우리가 말을 걸지 않는다고 해서 전체가 조용해지지는 않습니다. 하지만 전체는 각자의 합입니다. 사용자의 휴대폰에 우리 앱이 들어갈 때 시끄러움이 조금도 늘지 않기를 바랍니다. 설치되어 있다는 사실을 잊고 지내다가 필요할 때 제자리에 있는 도구, 그 정도의 관계가 문서 앱에게는 알맞은 거리라고 생각합니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

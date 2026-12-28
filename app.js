@@ -87,11 +87,19 @@ function product(id) {
 function story() { water($('#words'), P.dream, DEEP, '#ffffff'); flow($('#storyChange'), P.storyChange, { read: true }).tint('#ffffff'); flow($('#storyFlow'), P.story); }
 function open() { const el = $('#openTop'); words($('[data-cap]', el), P.openTop, '#17191d', 'ct', 'cts'); flow($('#openFlow'), P.openSource); world(el, { scenes: ['tree'], place: (w, h) => narrow() ? { x: 0, y: $('.cap', el).offsetHeight - 6, w, h: $('.gap', el).offsetHeight * .84, W: 7.8, H: 8.6 } : shore(w, Math.min(h, innerHeight)) }); }
 const plain = html => () => { const el = $('[data-view=plain]'); el.innerHTML = '<div></div>'; flow(el.firstChild, html); };
+// 블로그 목록: 찾기와 더 보기. 글을 읽고 돌아오면 보던 만큼 그대로 보여 줍니다
+const seen = {};
+const list = k => () => {
+  const el = $('[data-view=plain]'), id = k?.id || 'all', S = seen[id] || (seen[id] = { q: '', n: 25 }), put = (tag, cls = '') => { const x = document.createElement(tag); x.className = cls; el.append(x); return x; }; el.innerHTML = '';
+  flow(put('div'), P.blogTop(k)); const box = put('label', 'find'), i = document.createElement('input'), foot = () => { more.hidden = S.n >= all.length; b.textContent = `더 보기 (${Math.min(S.n, all.length)} / ${all.length})`; }; i.type = 'search'; i.placeholder = '글 찾기'; i.setAttribute('aria-label', '글 찾기'); i.value = S.q; box.append(i);
+  let all = P.blogFind(k, S.q); const f = flow(put('div'), P.blogList(all, S.n, !k && !S.q)), more = put('div', 'more'), b = document.createElement('button'); b.className = 'dm-btn'; more.append(b); foot();
+  const again = () => { all = P.blogFind(k, S.q); f.set(P.blogList(all, S.n, !k && !S.q)); foot(); }; i.oninput = () => { S.q = i.value.trim(); S.n = 25; again(); }; b.onclick = () => { S.n += 24; again(); };
+};
 // 글은 litehtml 조판과 직접 만져 보는 그림을 번갈아 놓습니다
 const read = p => async () => {
   const el = $('[data-view=plain]'), now = turn, put = (tag, cls = '') => { const x = document.createElement(tag); x.className = cls; el.append(x); return x; }; el.innerHTML = '';
   flow(put('div'), P.articleTop(p)); const [text, { mount }] = await Promise.all([write(p), import('./demos/index.js')]); if (now !== turn) return;
-  const parts = text.split(/<!--demo:([\w-]+)-->/), jobs = []; parts.forEach((s, i) => { if (i % 2) { const x = put('section', 'dm'); jobs.push(mount(x, s).then(d => { if (now === turn) live.push(d); else d.destroy(); }).catch(() => x.remove())); } else if (s.trim()) flow(put('div'), `<div class="art bd ${i ? '' : 'b0'}">${s}</div>`); });
+  const parts = text.split(/<!--demo:([\w:-]+)-->/), jobs = []; parts.forEach((s, i) => { if (i % 2) { const x = put('section', 'dm'); jobs.push(mount(x, s).then(d => { if (now === turn) live.push(d); else d.destroy(); }).catch(e => { console.warn(e); x.remove(); })); } else if (s.trim()) flow(put('div'), `<div class="art bd ${i ? '' : 'b0'}">${s}</div>`); });
   const end = put('div', 'share'), b = document.createElement('button'); b.className = 'dm-btn'; b.textContent = '이 글의 주소 복사'; b.onclick = async () => { try { await navigator.clipboard.writeText(link(p)); b.textContent = '복사했습니다'; } catch { b.textContent = link(p); } }; end.append(b);
   flow(put('div'), P.articleEnd(p)); await Promise.all(jobs);
 };
@@ -114,11 +122,11 @@ function route() {
   document.title = t ? t + ' | 순수소프트' : '순수소프트: 인간의 창작을 위한 소프트웨어';
   $('link[rel=canonical]').href = p ? link(p) : 'https://sunsusoft.github.io/';
   if (p) show('plain', 'blog', read(p));
-  else if (k) show('plain', 'blog', plain(P.blog(k)));
+  else if (k) show('plain', 'blog', list(k));
   else if (products.some(x => x.id === id)) show('product', 'products', () => product(id));
   else if (id === 'products') show('plain', id, plain(P.productsPage));
   else if (id === 'open-source') show('open', id, open);
-  else if (id === 'blog') show('plain', id, plain(P.blog()));
+  else if (id === 'blog') show('plain', id, list());
   else if (id === 'story') show('story', id, story);
   else show('home', 'home', home);
 }

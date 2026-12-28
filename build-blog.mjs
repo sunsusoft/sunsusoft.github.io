@@ -10,7 +10,7 @@ const swap = (s, find, to) => { if (!find.test(s)) throw new Error('index.html�
 const meta = (s, key, v) => swap(s, new RegExp(`(<meta (?:property|name)="${key}" content=")[^"]*"`), s.match(new RegExp(`<meta (?:property|name)="${key}" content="`))[0] + esc(v) + '"');
 fs.mkdirSync(path.join(dir, 'blog'), { recursive: true });
 for (const p of posts) {
-  const url = link(p), text = (await write(p)).replace(/<!--demo:[\w-]+-->/g, '').replace(/href="#(post-[\w-]+)"/g, (_, id) => `href="blog/${id.slice(5)}.html"`).replace(/href="#/g, 'href="./#');
+  const url = link(p), text = (await write(p)).replace(/<!--demo:[\w:-]+-->/g, '').replace(/href="#(post-[\w-]+)"/g, (_, id) => `href="blog/${id.slice(5)}.html"`).replace(/href="#/g, 'href="./#');
   let s = swap(index, /<title>[^<]*<\/title>/, `<title>${esc(p.title)} | 순수소프트</title>`);
   s = swap(s, /<meta name="claude:search"[^>]*>\n/, ''); s = swap(s, /<meta charset="utf-8">/, `<meta charset="utf-8">\n<base href="../">\n<meta name="route" content="${p.id}">`);
   s = meta(s, 'description', p.lead); s = meta(s, 'og:type', 'article'); s = meta(s, 'og:title', p.title); s = meta(s, 'og:description', p.lead); s = meta(s, 'og:url', url); s = meta(s, 'og:image', `${site}og/${p.img}.jpg`);

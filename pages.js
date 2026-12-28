@@ -12,7 +12,7 @@ const gh = (path, name) => `<a class="lk" href="https://github.com/${path}">${na
 const mail = '<a class="lk" href="mailto:supasoft@naver.com">supasoft@naver.com</a>';
 const by = id => products.find(p => p.id === id);
 
-const post = (p, big) => `<a class="post ${big ? 'bg' : ''}" href="#${p.id}">${pic(p.img, '')}<div><span>${p.tag}${p.demo ? ', 직접 해 보기' : ''}</span><h3>${p.title}</h3><p>${p.lead}</p></div></a>`;
+const post = (p, big) => `<a class="post ${big ? 'bg' : ''}" href="#${p.id}">${pic(p.img, '')}<div><span>${p.tag}</span><h3>${p.title}</h3><p>${p.lead}</p></div></a>`;
 const picked = ids => ids.map(id => posts.find(p => p.id === id));
 
 /* 머리글 */
@@ -86,7 +86,10 @@ export const openSource = sec('wht', `<h2>사용한 오픈소스</h2>${table(['�
 /* 블로그 */
 const grid = (list, cls = '') => `<div class="g3 ps ${cls}">${list.map(p => post(p)).join('')}</div>`;
 const of = k => posts.filter(p => p.tag === k.name);
-export const blog = k => `<div class="s top"><div class="w"><h1>블로그</h1><p class="lead">우리의 생각과 제품을 만드는 과정을 기록합니다. 글 안의 그림은 대부분 직접 만지고 바꿔 볼 수 있습니다.</p><div class="tabs"><a href="#blog"${k ? '' : ' class="cur"'}>전체 ${posts.length}</a>${tags.map(t => `<a href="#${t.id}"${t === k ? ' class="cur"' : ''}>${t.name} ${of(t).length}</a>`).join('')}</div>${k ? grid(of(k), 'ls') : post(posts[0], true) + grid(posts.slice(1), 'ls')}</div></div>`;
+export const blogTop = k => `<div class="s top bh"><div class="w"><h1>블로그</h1><p class="lead">소프트웨어와 창작, 그리고 우리가 만드는 도구에 대한 생각을 기록합니다. 어려운 내용은 움직이는 그림으로 설명합니다.</p><div class="tabs"><a href="#blog"${k ? '' : ' class="cur"'}>전체 ${posts.length}</a>${tags.map(t => `<a href="#${t.id}"${t === k ? ' class="cur"' : ''}>${t.name} ${of(t).length}</a>`).join('')}</div></div></div>`;
+// 글 목록. q는 찾는 말, n은 보여 줄 수
+export const blogFind = (k, q) => { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return (k ? of(k) : posts).filter(p => { const s = (p.title + ' ' + p.lead + ' ' + p.tag).toLowerCase(); return w.every(x => s.includes(x)); }); };
+export const blogList = (list, n, big) => `<div class="w bl">${list.length ? (big ? post(list[0], true) : '') + grid(list.slice(big ? 1 : 0, n), 'ls') : '<p class="mut">찾는 글이 없습니다. 다른 말로 찾아 보세요.</p>'}</div>`;
 export const articleTop = p => { const k = tags.find(t => t.name === p.tag); return `<div class="art"><p class="by"><a class="lk" href="#blog">블로그</a> <a class="lk" href="#${k.id}">${p.tag}</a></p><h1>${p.title}</h1><p class="lead">${p.lead}</p><p class="mut">${date}, 읽는 데 약 ${p.min}분</p></div>${p.img.startsWith('r-') ? `<div class="w cv">${pic(p.img, '', 'full')}</div>` : ''}`; };
 export const articleEnd = p => { const same = posts.filter(x => x.tag === p.tag && x !== p), i = posts.indexOf(p), more = [...same.slice(posts.filter(x => x.tag === p.tag).indexOf(p) % Math.max(1, same.length)), ...same, ...posts.slice(i + 1), ...posts].filter((x, n, a) => x !== p && a.indexOf(x) === n).slice(0, 3); return sec('tint', `<h2>이어서 읽기</h2>${grid(more)}`); };
 

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-vibe">
+<title>말로 만드는 소프트웨어의 장점과 한계 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="코드를 읽지 않고 앱을 만드는 방식은 어디까지 괜찮을까요. 위험의 크기에 따라 나누어 봅니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="말로 만드는 소프트웨어의 장점과 한계">
+<meta property="og:description" content="코드를 읽지 않고 앱을 만드는 방식은 어디까지 괜찮을까요. 위험의 크기에 따라 나누어 봅니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/vibe.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"말로 만드는 소프트웨어의 장점과 한계","description":"코드를 읽지 않고 앱을 만드는 방식은 어디까지 괜찮을까요. 위험의 크기에 따라 나누어 봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-vibe.jpg","url":"https://sunsusoft.github.io/blog/vibe.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/vibe.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/c-vibe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>말로 만드는 소프트웨어의 장점과 한계</h1><p>코드를 읽지 않고 앱을 만드는 방식은 어디까지 괜찮을까요. 위험의 크기에 따라 나누어 봅니다.</p><p>원하는 것을 말로 설명하고, 나온 결과를 실행해 보고, 마음에 들지 않으면 다시 말하는 방식으로 프로그램을 만드는 사람이 늘었습니다. 바이브 코딩이라는 이름으로 불립니다. 코드를 읽지 않는다는 것이 이 방식의 핵심입니다. 읽지 않아도 작동하고, 작동하면 충분하다는 태도입니다.</p>
+<p>전문 개발자 가운데에는 이 말을 불쾌하게 여기는 사람이 많습니다. 반대로 이제 개발자는 필요 없다고 말하는 사람도 있습니다. 우리는 이 방식을 자주 쓰고, 쓰지 말아야 할 때도 자주 만납니다. 어느 편을 드는 대신 언제 괜찮고 언제 괜찮지 않은지 적어 보려고 합니다.</p>
+<h2>장점부터 말하면</h2>
+<p>첫 번째 장점은 생각을 확인하는 속도입니다. 머릿속에 있는 화면을 말로 설명하는 것과 실제로 눌러 보는 것은 다릅니다. 눌러 보면 5분 만에 이 생각이 좋지 않다는 것을 알 수 있습니다. 좋지 않은 생각을 일찍 버리는 능력은 좋은 생각을 떠올리는 능력만큼 중요합니다.</p>
+<p>두 번째는 만들 수 있는 사람이 늘어난다는 것입니다. 문제를 가장 잘 아는 사람은 대개 개발자가 아닙니다. 꽃집 주인은 주문이 몰리는 날 무엇이 헷갈리는지 알고, 선생님은 성적을 입력할 때 어디에서 실수하는지 압니다. 이 사람들이 직접 만들어 보면 개발자에게 설명하느라 사라지던 부분이 남습니다.</p>
+<p>세 번째는 버릴 수 있다는 것입니다. 하루 만에 만든 것은 하루 만에 버려도 아깝지 않습니다. 한 번 쓰고 버리는 프로그램이라는 종류가 새로 생겼습니다. 결혼식 하객의 자리를 배치하는 도구는 결혼식이 끝나면 필요 없습니다.</p>
+<h2>보이지 않는 부분</h2>
+<p>문제는 작동한다는 말의 뜻입니다. 내가 눌러 본 순서대로 눌렀을 때 작동한다는 뜻이지, 다른 순서로 눌러도 작동한다는 뜻은 아닙니다. 이름에 따옴표가 들어간 사람이 가입하면 어떻게 되는지, 두 사람이 동시에 저장하면 어떻게 되는지, 다른 사람의 자료를 볼 수 있지는 않은지는 눌러 보아서는 알기 어렵습니다.</p>
+
+<p>코드를 읽지 않으면 이런 부분이 있다는 사실 자체를 모릅니다. 모르는 것을 모르는 상태입니다. AI에게 문제가 없는지 물으면 문제가 없다고 대답하거나 몇 가지를 찾아 고쳐 줍니다. 무엇을 물어야 하는지 모르면 중요한 질문이 빠진 채로 지나갑니다.</p>
+<h2>위험의 크기로 나누기</h2>
+<p>그래서 우리는 코드를 읽었는지보다 틀렸을 때 무슨 일이 생기는지를 먼저 묻습니다.</p>
+<table><tr><th>경우</th><th>틀리면 생기는 일</th><th>읽지 않아도 되는가</th></tr><tr><td>혼자 쓰는 계산 도구</td><td>내가 다시 계산한다</td><td>괜찮음</td></tr><tr><td>모임에서 쓰는 일정표</td><td>몇 사람이 불편하다</td><td>대체로 괜찮음</td></tr><tr><td>회원 정보를 받는 홈페이지</td><td>다른 사람의 정보가 새어 나간다</td><td>읽어야 함</td></tr><tr><td>돈이 오가는 기능</td><td>되돌리기 어려운 손해가 난다</td><td>반드시 읽고 검증</td></tr><tr><td>문서나 도면을 저장하는 기능</td><td>남의 자료가 사라진다</td><td>반드시 읽고 검증</td></tr></table>
+<p>위의 두 줄에서는 개발자가 나서서 말릴 이유가 없습니다. 아래의 세 줄에서는 작동한다는 이유만으로 내놓아서는 안 됩니다. 경계는 코드의 길이나 화면의 복잡함과 상관이 없습니다. 다른 사람이 피해를 입을 수 있는지가 경계입니다.</p>
+<h2>반년 뒤의 나</h2>
+<p>혼자 쓰는 도구라도 오래 쓸 생각이라면 고려할 것이 있습니다. 말로 만든 프로그램은 고칠 때도 말로 고칩니다. 처음 몇 번은 잘됩니다. 고친 것이 쌓이면 어느 순간부터 한 곳을 고칠 때 다른 곳이 망가지고, 그것을 고치면 처음 고친 곳이 다시 망가집니다. 안에 무엇이 있는지 아무도 모르기 때문입니다.</p>
+<p>이때 필요한 것은 더 좋은 요청이 아니라 정리입니다. 무엇을 하는 프로그램인지 한 쪽으로 적고, 어떤 부분이 어떤 일을 하는지 나누고, 망가지면 안 되는 동작을 검사로 남겨 두어야 합니다. AI에게 부탁할 수 있는 일이지만 부탁해야 한다는 사실은 사람이 알아야 합니다. 오래가는 프로그램을 만드는 지식은 문법보다 이런 곳에 있습니다.</p>
+<h2>우리가 쓰는 방식</h2>
+<p>우리는 화면의 모양을 시험할 때 읽지 않고 만들어 보는 경우가 많습니다. 대부분 버릴 것이기 때문입니다. 마음에 드는 모양이 정해지면 그 코드를 그대로 쓰지 않고 다시 만듭니다. 처음 것은 질문이었고 다시 만드는 것이 답입니다.</p>
+<p>문서 파일을 읽고 쓰는 부분은 처음부터 다르게 다룹니다. AI가 쓴 코드라도 한 줄씩 읽고, 실제 파일로 저장한 뒤 다시 열어 처음과 같은지 비교합니다. 자세한 방법은 <a class="lk" href="blog/verify.html">AI가 작성한 코드를 검증하는 방법</a>에 적었습니다. 같은 사람이 같은 날에도 두 방식을 오갑니다. 무엇을 만드는지에 따라 정할 뿐입니다.</p>
+<h2>이름보다 중요한 것</h2>
+<p>몇 년 뒤에는 바이브 코딩이라는 말이 사라질 것 같습니다. 모두가 어느 정도는 그렇게 만들게 되면 따로 부를 필요가 없기 때문입니다. 디지털카메라라는 말이 그냥 카메라가 된 것처럼 말입니다. 그때 남는 구분은 말로 만들었는지 손으로 만들었는지가 아니라, 다른 사람에게 맡겨도 되는 것인지 아닌지일 것입니다.</p>
+<p>만드는 문턱이 낮아진 것은 반가운 일입니다. 만들어 본 사람이 많아지면 잘 만든 것을 알아보는 사람도 많아집니다. 내가 만든 앱이 어느 날 이유 없이 멈추는 것을 겪어 본 사람은, 10년 동안 멈추지 않은 앱이 얼마나 많은 수고의 결과인지 알게 됩니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
