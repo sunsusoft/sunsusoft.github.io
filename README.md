@@ -1,6 +1,6 @@
 # 순수소프트 홈페이지
 
-https://sunsusoft.github.io 의 소스입니다. 정적 사이트입니다. 글이나 `*.template`을 고친 다음 `node build-blog.mjs`를 실행하면 모든 HTML이 다시 만들어지고, `main`에 올리면 GitHub Pages로 바로 배포됩니다. 로컬 확인: `npx serve .`
+https://sunsusoft.com 의 소스입니다. 정적 사이트입니다. 글이나 `*.template`을 고친 다음 `node build-blog.mjs`를 실행하면 모든 HTML이 다시 만들어지고, `main`에 올리면 GitHub Pages로 바로 배포됩니다. 로컬 확인: `npx serve .`
 
 글
 - `pages.js` 메뉴, 메인, 제품, 소개, 오픈소스, 바닥글의 글과 구성
