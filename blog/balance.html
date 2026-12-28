@@ -3,74 +3,85 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-balance">
-<title>넘어지지 않는 물건 | 순수소프트</title>
+<title>넘어지지 않는 물건을 설계하는 법 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="거치대와 화분과 책장은 모두 같은 규칙으로 서 있습니다. 점 하나와 바닥의 넓이만 알면 언제 넘어질지 미리 알 수 있습니다.">
+<meta name="description" content="거치대가 왜 뒤로 넘어가는지 무게중심으로 계산합니다. 넘어지는 각도를 구하는 식과 설계를 고치는 순서, 가구 전도 사고까지 다룹니다. 직접 만든 휴대폰 거치대가 화면을 누를 때마다 뒤로 넘어간다면 무엇을 고쳐야 할까요. 무겁게 만드는 것이 답일 때도 있고 아닐 때도 있습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/balance.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="넘어지지 않는 물건">
-<meta property="og:description" content="거치대와 화분과 책장은 모두 같은 규칙으로 서 있습니다. 점 하나와 바닥의 넓이만 알면 언제 넘어질지 미리 알 수 있습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/balance.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"넘어지지 않는 물건","description":"거치대와 화분과 책장은 모두 같은 규칙으로 서 있습니다. 점 하나와 바닥의 넓이만 알면 언제 넘어질지 미리 알 수 있습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-cog.jpg","url":"https://sunsusoft.github.io/blog/balance.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="넘어지지 않는 물건을 설계하는 법">
+<meta property="og:description" content="거치대가 왜 뒤로 넘어가는지 무게중심으로 계산합니다. 넘어지는 각도를 구하는 식과 설계를 고치는 순서, 가구 전도 사고까지 다룹니다. 직접 만든 휴대폰 거치대가 화면을 누를 때마다 뒤로 넘어간다면 무엇을 고쳐야 할까요. 무겁게 만드는 것이 답일 때도 있고 아닐 때도 있습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/balance.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-cog.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="넘어지지 않는 물건을 설계하는 법">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/balance.html#post","headline":"넘어지지 않는 물건을 설계하는 법","description":"거치대가 왜 뒤로 넘어가는지 무게중심으로 계산합니다. 넘어지는 각도를 구하는 식과 설계를 고치는 순서, 가구 전도 사고까지 다룹니다.","image":"https://sunsusoft.github.io/og/b-cog.jpg","url":"https://sunsusoft.github.io/blog/balance.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/balance.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":411,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"넘어지지 않는 물건을 설계하는 법","item":"https://sunsusoft.github.io/blog/balance.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>넘어지지 않는 물건을 설계하는 법</h1><p class="lead">거치대가 왜 뒤로 넘어가는지 무게중심으로 계산합니다. 넘어지는 각도를 구하는 식과 설계를 고치는 순서, 가구 전도 사고까지 다룹니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>직접 만든 휴대폰 거치대가 화면을 누를 때마다 뒤로 넘어간다면 무엇을 고쳐야 할까요. 무겁게 만드는 것이 답일 때도 있고 아닐 때도 있습니다. 두 값만 알면 출력하기 전에 알 수 있습니다. 무게중심의 높이와, 무게중심에서 바닥 가장자리까지의 거리입니다.</p>
+</div><div class="art bd ">
+<h2>넘어지는 각도를 구하는 식</h2>
+<p>물건의 각 부분을 아래로 당기는 힘을 모두 합치면 한 점에서 당기는 것과 같습니다. 이 점이 무게중심입니다. 무게중심에서 똑바로 내린 선이 바닥에 닿은 범위 안에 있으면 서 있고, 벗어나면 넘어집니다.</p>
+<div class="fx">tan(넘어지는 각도) = 가장자리까지의 거리 ÷ 무게중심의 높이</div>
+<p>바닥의 폭이 70mm이고 무게중심이 한가운데 90mm 높이에 있다면 35 ÷ 90이므로 약 21도까지 기울여도 돌아옵니다. 폭을 90mm로 넓히면 27도, 무게중심을 60mm로 낮추면 30도가 됩니다.</p>
+<p>이 식에는 무게가 들어 있지 않습니다. 모양이 같으면 나무로 만들든 쇠로 만들든 넘어지는 각도는 같습니다. 다만 넘어뜨리는 데 드는 힘은 무게에 비례합니다. 책상 위에서 손으로 건드리는 물건이라면 무거운 것이 유리하고, 기울어진 곳에 놓는 물건이라면 무게는 도움이 되지 않습니다.</p>
+<h2>휴대폰을 올린 거치대 계산하기</h2>
+<p>거치대는 휴대폰을 올린 상태로 계산해야 합니다. 앞뒤 방향의 위치는 바닥 가운데를 0으로, 뒤쪽을 음수로 적었습니다.</p>
+<table><tr><th>부분</th><th>무게</th><th>높이</th><th>앞뒤 위치</th></tr><tr><td>거치대</td><td>60g</td><td>25mm</td><td>0mm</td></tr><tr><td>휴대폰</td><td>220g</td><td>90mm</td><td>-10mm</td></tr><tr><td>합친 것</td><td>280g</td><td>76mm</td><td>-8mm</td></tr></table>
+<p>합친 높이는 무게를 곱해 더한 뒤 전체 무게로 나눕니다. 무거운 휴대폰 쪽으로 크게 끌려가는 것을 볼 수 있습니다. 바닥이 앞뒤로 80mm라면 뒤쪽 가장자리까지는 32mm가 남습니다. 높이 140mm인 화면 위쪽을 손가락으로 민다면 64g의 힘에 넘어가기 시작합니다. 화면을 누르는 힘은 보통 이보다 크므로 이 거치대는 불편합니다.</p>
+<p>뒤쪽 바닥을 30mm 늘리면 같은 계산으로 124g이 됩니다. 재료를 두 배로 채워 거치대를 120g으로 만들어도 81g에 그칩니다. 이 경우에는 무게보다 바닥을 늘리는 편이 효과가 큽니다.</p>
+<h2>고치는 순서</h2>
+<ol><li>넘어지는 방향의 바닥을 늘립니다. 다리 두 개만 뒤로 뻗어도 됩니다. 네 다리로 선 의자의 바닥은 다리의 넓이가 아니라 네 다리를 이은 사각형입니다.</li><li>무거운 것을 낮추고 바닥 가운데로 옮깁니다. 휴대폰을 덜 눕히는 것만으로도 뒤로 치우친 정도가 줄어듭니다.</li><li>아래쪽만 무겁게 합니다. 3D 프린터라면 아래는 채우고 위는 비우거나, 바닥에 자리를 만들어 동전이나 너트를 넣습니다.</li><li>미끄러짐을 막습니다. 바닥에 고무를 붙이면 밀릴 때 버티지만, 대신 넘어지기는 더 쉬워집니다. 넘어지는 문제를 먼저 해결한 뒤에 붙입니다.</li></ol>
+<p>순수3D에서는 부피를 재어 무게를 어림할 수 있습니다. PLA는 1cm³에 약 1.24g입니다. 치수에 이름을 붙여 두었다면 <a class="lk" href="blog/params.html">바닥의 길이 하나만 바꾸어</a> 여러 번 계산해 볼 수 있습니다.</p>
+<h2>서랍장이 넘어지는 이유</h2>
+<p>같은 계산이 가구에서는 안전의 문제가 됩니다. 서랍을 모두 열면 무게중심이 앞으로 나오고, 아이가 열린 서랍을 밟고 올라서면 앞쪽 가장자리를 벗어납니다. 2016년 이케아는 미국에서 어린이 사망 사고 뒤에 서랍장 2,900만 개를 회수했습니다. 높이가 높고 깊이가 얕은 서랍장일수록 위험합니다.</p>
+<p>벽에 고정하는 부품이 함께 들어 있다면 반드시 달아 주시기 바랍니다. 무거운 물건은 아래 서랍에 넣고, 텔레비전은 서랍장 위에 올리지 않습니다. 아이가 있는 집이라면 이 글의 다른 내용보다 먼저 확인해야 할 일입니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/boolean.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-boolean.webp" alt=""><div><span>3D 설계</span><h3>더하고 빼서 만드는 형상</h3><p>복잡한 부품도 대부분 단순한 덩어리를 합치고 빼서 만듭니다. 불리언 연산의 원리와 자주 실패하는 이유, 실패했을 때 고치는 순서를 정리했습니다.</p></div></a><a class="post " href="blog/linkage.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-fourbar.webp" alt=""><div><span>3D 설계</span><h3>막대 네 개로 만드는 움직임</h3><p>와이퍼, 찬장 문, 걷는 로봇의 다리에 모두 같은 구조가 들어 있습니다. 네 막대 기구가 도는지 흔들리는지 판별하는 법과 설계 순서를 설명합니다.</p></div></a><a class="post " href="blog/thread.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-thread.webp" alt=""><div><span>3D 설계</span><h3>나사는 어떻게 힘을 키우는가</h3><p>5kg으로 돌린 렌치가 볼트를 380kg으로 조입니다. 나사의 원리와 실제로 쓰이는 힘의 비율, 3D 프린터로 나사를 만들 때의 기준을 설명합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>넘어지지 않는 물건</h1><p>거치대와 화분과 책장은 모두 같은 규칙으로 서 있습니다. 점 하나와 바닥의 넓이만 알면 언제 넘어질지 미리 알 수 있습니다.</p><p>직접 만든 휴대폰 거치대가 화면을 누를 때마다 뒤로 넘어간다면 무엇을 고쳐야 할까요. 더 무겁게, 더 크게, 아니면 다른 모양으로. 만들어 보기 전에 알 수 있는 방법이 있습니다.</p>
-
-<h2>점 하나로 모으기</h2>
-<p>물건의 모든 부분은 저마다 아래로 당겨집니다. 이 힘을 모두 합치면 한 점에서 당기는 것과 같습니다. 그 점이 무게중심입니다. 아무리 복잡한 모양이라도 넘어지는지 알아볼 때는 이 점 하나만 보면 됩니다.</p>
-<p>무게중심에서 곧게 아래로 선을 내립니다. 선이 바닥에 닿은 부분 안쪽에 떨어지면 서 있고, 바깥에 떨어지면 넘어집니다. 이것이 전부입니다. 피사의 사탑이 기울어도 서 있는 까닭도, 짐을 높이 실은 트럭이 굽은 길에서 위험한 까닭도 같습니다.</p>
-<h2>두 가지를 바꿀 수 있습니다</h2>
-<p>넘어지지 않게 하는 방법은 둘뿐입니다. 바닥을 넓히거나 무게중심을 낮추는 것입니다. 위의 그림에서 둘을 바꾸어 보면 얼마나 더 기울일 수 있는지 숫자로 나옵니다.</p>
-<p>무겁게 만드는 것만으로는 달라지지 않습니다. 같은 모양이라면 쇠로 만들든 나무로 만들든 넘어지는 각도는 같습니다. 무거우면 넘어뜨리는 데 힘이 더 들 뿐입니다. 거치대를 고칠 때는 전체를 무겁게 하기보다 아래쪽만 무겁게 하는 편이 낫습니다. 속을 비울 수 있는 3D 프린터라면 아래쪽은 채우고 위쪽은 비우면 됩니다.</p>
-<p>바닥이 닿는 넓이도 생각과 다를 때가 있습니다. 다리가 넷인 의자의 바닥은 다리 네 개의 넓이가 아니라, 네 다리를 이은 네모 전체입니다. 가운데는 비어 있어도 됩니다. 그래서 얇은 다리를 넓게 벌리는 것이 두꺼운 기둥 하나보다 잘 섭니다.</p>
-<h2>휴대폰을 올려놓으면</h2>
-<p>거치대는 혼자 서 있을 때가 아니라 휴대폰을 올려놓았을 때 넘어지지 않아야 합니다. 무게중심은 둘을 합친 것으로 다시 구해야 합니다. 요즘 휴대폰은 200그램이 넘고 거치대는 50그램 남짓이니, 합친 무게중심은 거의 휴대폰의 자리에 있습니다. 게다가 화면을 손가락으로 누릅니다. 위쪽을 누를수록 넘어뜨리는 힘이 커집니다.</p>
-<p><a class="lk" href="blog/params.html">숫자 하나로 모양이 바뀌는 설계</a>에서 이 계산을 실제 물건에 써 보았습니다. 순수3D로 부피와 무게를 재면 만들기 전에 넘어지는 각도를 어림할 수 있습니다.</p>
-<h2>서랍을 열었을 때</h2>
-<p>가구에서는 이 문제가 목숨과 이어집니다. 서랍장은 닫혀 있을 때는 튼튼하게 서 있습니다. 아래의 서랍을 모두 열고 아이가 올라서면 무게중심이 앞으로 나옵니다. 선이 바닥 바깥으로 나가는 순간 서랍장 전체가 넘어집니다. 실제로 여러 나라에서 아이들이 다쳤고, 2016년에는 한 가구 회사가 미국에서 서랍장 2,900만 개를 회수했습니다.</p>
-<p>지금은 벽에 고정하는 부품이 함께 들어 있습니다. 귀찮아서 달지 않는 집이 많습니다. 아이가 있는 집이라면 오늘 확인해 보시기를 권합니다. 이 글에서 하나만 실천하신다면 이것이면 좋겠습니다.</p>
-<h2>넘어져도 되는 물건</h2>
-<p>오뚝이는 넘어뜨려도 일어납니다. 바닥이 둥글고 무게중심이 아주 낮아서, 기울일수록 무게중심이 올라가기 때문입니다. 올라간 것은 다시 내려오려고 합니다. 서 있는 자세가 가장 낮은 자세인 물건은 저절로 섭니다.</p>
-<p>안정은 움직이지 않는 것과 다릅니다. 흔들려도 돌아올 수 있으면 안정된 것입니다. 물건을 만들 때도, 일을 꾸릴 때도 절대로 넘어지지 않게 하려고 애쓰는 것보다 넘어진 뒤에 돌아올 길을 마련하는 편이 나을 때가 있습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

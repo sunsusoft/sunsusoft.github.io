@@ -3,75 +3,87 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-api-key">
-<title>사용자의 키로 AI를 연결하는 이유 | 순수소프트</title>
+<title>내 API 키로 AI를 쓰는 앱, 비용과 안전 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="순수3D의 AI 기능은 사용자 자신의 키로 움직입니다. 조금 번거로운 이 방식을 고른 까닭과 드는 비용을 숫자로 보여 드립니다.">
+<meta name="description" content="순수3D의 AI는 사용자가 직접 받은 키로 움직입니다. 한 달에 얼마가 드는지, 구독과 무엇이 다른지, 키를 안전하게 다루는 방법을 정리합니다. 순수3D에서 AI에게 설계를 부탁하려면 AI 회사에서 받은 API 키를 넣어야 합니다. 구독 버튼 하나보다 번거롭습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/api-key.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="사용자의 키로 AI를 연결하는 이유">
-<meta property="og:description" content="순수3D의 AI 기능은 사용자 자신의 키로 움직입니다. 조금 번거로운 이 방식을 고른 까닭과 드는 비용을 숫자로 보여 드립니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/api-key.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"사용자의 키로 AI를 연결하는 이유","description":"순수3D의 AI 기능은 사용자 자신의 키로 움직입니다. 조금 번거로운 이 방식을 고른 까닭과 드는 비용을 숫자로 보여 드립니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-api-key.jpg","url":"https://sunsusoft.github.io/blog/api-key.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="내 API 키로 AI를 쓰는 앱, 비용과 안전">
+<meta property="og:description" content="순수3D의 AI는 사용자가 직접 받은 키로 움직입니다. 한 달에 얼마가 드는지, 구독과 무엇이 다른지, 키를 안전하게 다루는 방법을 정리합니다. 순수3D에서 AI에게 설계를 부탁하려면 AI 회사에서 받은 API 키를 넣어야 합니다. 구독 버튼 하나보다 번거롭습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/api-key.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-api-key.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내 API 키로 AI를 쓰는 앱, 비용과 안전">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="AI">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/api-key.html#post","headline":"내 API 키로 AI를 쓰는 앱, 비용과 안전","description":"순수3D의 AI는 사용자가 직접 받은 키로 움직입니다. 한 달에 얼마가 드는지, 구독과 무엇이 다른지, 키를 안전하게 다루는 방법을 정리합니다.","image":"https://sunsusoft.github.io/og/c-api-key.jpg","url":"https://sunsusoft.github.io/blog/api-key.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/api-key.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"AI","wordCount":393,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"AI","item":"https://sunsusoft.github.io/blog-ai.html"},{"@type":"ListItem","position":4,"name":"내 API 키로 AI를 쓰는 앱, 비용과 안전","item":"https://sunsusoft.github.io/blog/api-key.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-ai.html">AI</a></p><h1>내 API 키로 AI를 쓰는 앱, 비용과 안전</h1><p class="lead">순수3D의 AI는 사용자가 직접 받은 키로 움직입니다. 한 달에 얼마가 드는지, 구독과 무엇이 다른지, 키를 안전하게 다루는 방법을 정리합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 3분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>순수3D에서 AI에게 설계를 부탁하려면 AI 회사에서 받은 API 키를 넣어야 합니다. 구독 버튼 하나보다 번거롭습니다. 대신 앱 값에 AI 요금이 섞이지 않고, 보낸 내용이 저희 서버를 거치지 않습니다. 저희에게는 받을 서버가 없습니다.</p>
+<h2>보낸 내용이 지나가는 길</h2>
+</div><div class="art bd ">
+<p>앱 회사가 AI를 대신 사서 나누어 주는 방식에서는 질문과 자료가 앱 회사의 서버를 먼저 지납니다. 저장하지 않는다는 약속을 사용자가 확인하기는 어렵습니다. 사용자의 키를 쓰면 휴대폰에서 고른 AI 회사로 바로 갑니다. 키는 기기에만 저장됩니다.</p>
+<h2>한 달에 얼마나 들까</h2>
+<p>AI 요금은 읽은 양과 쓴 양을 토큰으로 세어 매깁니다. 한글 한 쪽은 대략 700토큰입니다.</p>
+</div><div class="art bd ">
+<p>100만 토큰을 읽는 데 3달러, 쓰는 데 15달러인 모델에 하루 다섯 번, 한 번에 세 쪽을 읽히고 한 쪽을 받는다고 가정하면 다음과 같습니다.</p>
+<div class="fx">읽기: 5번 × 30일 × 3쪽 × 700토큰 = 315,000토큰, 약 1,323원</div>
+<div class="fx">쓰기: 5번 × 30일 × 1쪽 × 700토큰 = 105,000토큰, 약 2,205원</div>
+<p>한 달에 3,500원쯤입니다. 쓰는 양이 적으면 구독보다 싸고, 하루 종일 긴 자료를 넣는다면 구독이 유리합니다. 가격은 모델마다 열 배 넘게 차이가 나고 자주 바뀌므로 쓰는 회사의 요금표를 확인하세요.</p>
+<table><tr><th></th><th>내 키로 쓰기</th><th>앱의 구독</th></tr><tr><td>요금</td><td>쓴 만큼</td><td>매달 일정</td></tr><tr><td>내용을 받는 곳</td><td>AI 회사</td><td>앱 회사와 AI 회사</td></tr><tr><td>모델 고르기</td><td>자유로움</td><td>앱이 정함</td></tr><tr><td>시작하기</td><td>가입과 키 발급 필요</td><td>바로</td></tr><tr><td>그만두기</td><td>키를 지우면 됨</td><td>해지 절차</td></tr></table>
+<h2>키를 안전하게 쓰는 법</h2>
+<p>키는 비밀번호이면서 결제 수단입니다. 다른 사람이 알면 내 돈으로 AI를 쓸 수 있습니다.</p>
+<ol><li>앱마다 키를 따로 만듭니다. 문제가 생기면 그 키만 지우면 됩니다.</li><li>AI 회사의 설정에서 한 달 사용 한도를 정합니다. 처음에는 5달러 정도로 충분합니다.</li><li>선불로 충전하는 방식이라면 자동 충전을 끕니다.</li><li>메신저, 메일, 화면 사진으로 키를 보내지 않습니다.</li><li>휴대폰을 바꾸거나 잃어버리면 AI 회사의 화면에서 키를 지우고 새로 만듭니다.</li><li>처음 보는 앱이 키를 요구한다면 키가 어디에 저장되고 어디로 전송되는지 설명을 찾아봅니다.</li></ol>
+<h2>남는 한계</h2>
+<p>저희를 거치지 않는다고 아무도 보지 않는 것은 아닙니다. 고른 AI 회사는 보낸 내용을 받습니다. 보관 기간과 학습에 쓰는지 여부는 회사와 요금제마다 다르므로 확인해야 합니다. 밖으로 나가면 안 되는 설계라면 넣지 않는 것이 맞습니다.</p>
+<p>키를 받는 과정이 어려운 것도 사실입니다. 가입하고, 결제 수단을 등록하고, 개발자용 화면에서 키를 만들어야 합니다. 이 과정이 부담스러우면 키 없이도 순수3D의 나머지 기능을 모두 쓸 수 있습니다. 순수오피스와 순수CAD에는 AI 기능도 인터넷 권한도 없습니다.</p>
+<h2>이 방식을 고른 이유</h2>
+<p>앱에서 AI를 무료로 나누어 주면 쓰는 사람이 늘수록 비용이 커지고, 결국 구독이나 광고가 필요해집니다. 사용자의 키를 쓰면 앱에 광고를 넣지 않아도 됩니다. 더 좋은 모델이 나왔을 때 사용자가 스스로 바꿀 수도 있습니다. <a class="lk" href="blog/on-device.html">기기 안에서 움직이는 AI</a>가 충분히 좋아지면 키가 필요 없는 기능도 만들 수 있을 것으로 봅니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/question.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-question.webp" alt=""><div><span>AI</span><h3>AI에게 좋은 질문을 하는 방법, 세 번 더 묻기</h3><p>답을 얻기는 쉬워졌지만 첫 답에서 멈추기도 쉬워졌습니다. 질문의 세 종류와, 답의 확실한 곳과 짐작을 가려내는 후속 질문 다섯 가지를 예와 함께 정리했습니다.</p></div></a><a class="post " href="blog/delegate.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-delegate.webp" alt=""><div><span>AI</span><h3>AI에게 맡길 일과 직접 할 일을 나누는 네 가지 질문</h3><p>되돌릴 수 있는가, 확인할 수 있는가, 배우는 것이 있는가, 하는 것 자체에 의미가 있는가. 네 질문으로 실제 업무 여덟 가지를 나누어 보았습니다.</p></div></a><a class="post " href="blog/benchmark.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-benchmark.webp" alt=""><div><span>AI</span><h3>AI 벤치마크 점수 보는 법, 몇 점 차이부터 믿을 수 있을까</h3><p>점수표의 1점 차이는 우연일 때가 많습니다. 문제 수에 따른 오차 범위를 계산하고, 점수가 부풀려지는 이유와 나만의 시험을 만드는 방법을 정리했습니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>사용자의 키로 AI를 연결하는 이유</h1><p>순수3D의 AI 기능은 사용자 자신의 키로 움직입니다. 조금 번거로운 이 방식을 고른 까닭과 드는 비용을 숫자로 보여 드립니다.</p><p>순수3D에서 AI에게 설계를 부탁하려면 먼저 키를 넣어야 합니다. AI 회사의 홈페이지에서 받은 긴 글자를 붙여 넣어야 합니다. 월 9,900원에 AI 무제한이라고 적힌 단추 하나가 훨씬 편할 것입니다. 그런데도 이렇게 만든 데는 이유가 있습니다.</p>
-<h2>누구를 거쳐 가는가</h2>
-
-<p>AI 기능이 있는 많은 앱에서 사용자가 보낸 내용은 앱을 만든 회사의 서버를 먼저 거칩니다. 회사가 받아서 AI에게 보내고, 답을 받아 다시 돌려줍니다. 그래서 회사는 요금을 붙일 수 있고, 원한다면 내용을 저장할 수도 있습니다. 저장하지 않는다고 약속하더라도 사용자는 확인할 방법이 없습니다.</p>
-<p>사용자의 키를 쓰면 가운데가 사라집니다. 부탁한 내용은 휴대폰에서 사용자가 고른 AI 회사로 바로 갑니다. 우리는 설계도, 질문도, 키도 받지 않습니다. 키는 기기에만 저장됩니다. 약속을 지키고 있는지 믿어 달라고 할 필요가 없습니다. 받을 서버를 두지 않았기 때문입니다.</p>
-<h2>실제로 드는 비용</h2>
-<p>AI를 쓰는 값은 글의 양에 따라 정해집니다. 회사와 모델에 따라 크게 다르고 자주 바뀝니다. 대략 어느 정도인지 직접 움직여 보시라고 계산기를 만들었습니다.</p>
-
-<p>가끔 부탁하는 정도라면 한 달에 몇백 원에서 몇천 원 안에 들어오는 경우가 많습니다. 매달 정해진 금액을 내는 구독보다 적을 수 있습니다. 반대로 하루 종일 긴 글을 넣고 쓴다면 구독이 더 쌀 것입니다. 쓴 만큼 낸다는 것은 많이 쓰면 많이 낸다는 뜻이기도 합니다.</p>
-<h2>회사에게 좋은 점, 사용자에게 좋은 점</h2>
-<p>솔직하게 말하면 이 방식은 우리에게도 좋습니다. AI를 우리가 대신 사서 나누어 주면 매달 큰돈이 들고, 그 돈을 마련하려면 구독료를 받거나 광고를 붙여야 합니다. 쓰는 사람이 늘수록 비용이 늘어나니 공짜로 줄 수 없습니다. 사용자의 키를 쓰면 앱은 광고 없이 남아 있을 수 있습니다.</p>
-<p>사용자에게는 고를 자유가 생깁니다. 더 좋은 모델이 나오면 바꾸면 됩니다. 회사가 어느 AI와 계약했는지에 묶이지 않습니다. 마음에 들지 않으면 키를 지우면 끝납니다. AI를 전혀 쓰지 않는 사람은 아무것도 넣지 않으면 되고, 앱의 나머지 기능은 그대로 움직입니다.</p>
-<h2>불편한 점</h2>
-<p>키를 받는 과정은 어렵습니다. 가입하고, 결제 방법을 등록하고, 낯선 화면에서 키를 만들어야 합니다. 컴퓨터에 익숙하지 않은 분에게는 넘기 힘든 문턱입니다. 이 방식이 모두에게 가장 좋다고 말할 수 없는 까닭입니다.</p>
-<p>키는 비밀번호와 같습니다. 다른 사람이 알게 되면 내 돈으로 AI를 쓸 수 있습니다. 메신저로 보내거나 화면 사진에 담기지 않게 조심해야 합니다. 대부분의 회사는 한 달에 쓸 수 있는 금액의 한도를 정할 수 있게 해 두었으니, 키를 만들 때 작은 금액으로 정해 두시기를 권합니다.</p>
-<p>그리고 우리를 거치지 않는다고 해서 아무도 보지 않는 것은 아닙니다. 고른 AI 회사는 보낸 내용을 받습니다. 그 회사가 얼마 동안 보관하는지, 학습에 쓰는지는 회사마다 다르니 확인하셔야 합니다. 밖으로 나가면 안 되는 자료는 어떤 AI에도 넣지 않는 것이 맞습니다. 순수오피스와 순수CAD에 AI를 넣지 않은 것도 그래서입니다. 두 앱에는 인터넷 권한 자체가 없습니다.</p>
-<h2>번거로움의 값</h2>
-<p>편한 방식을 고르면 우리가 가운데에 서게 됩니다. 가운데에 서면 언젠가 그 자리를 이용하고 싶어질지도 모릅니다. 지금의 우리는 그러지 않겠다고 생각하지만, 생각보다 구조가 오래갑니다. 처음부터 그 자리에 서지 않으면 유혹도 없습니다.</p>
-<p>앞으로 키를 넣는 일이 더 쉬워질 방법을 찾고 있습니다. <a class="lk" href="blog/on-device.html">기기 안에서 움직이는 AI</a>가 충분히 좋아지면 키도 필요 없게 될 것입니다. 그때까지는 조금 번거로운 문을 열어 두겠습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

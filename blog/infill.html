@@ -3,73 +3,84 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-infill">
 <title>속을 얼마나 채워야 할까 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 재료와 시간과 강도 사이에서 알맞은 값을 찾아봅니다.">
+<meta name="description" content="3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 무게, 시간, 강도를 비교하고 용도에 맞는 값을 고르는 기준을 정리했습니다. 출력 설정에서 가장 먼저 만지게 되는 값이 속 채움입니다. 튼튼해야 하니 80%, 100%로 올리는 분들이 많습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/infill.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="속을 얼마나 채워야 할까">
-<meta property="og:description" content="3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 재료와 시간과 강도 사이에서 알맞은 값을 찾아봅니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/infill.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"속을 얼마나 채워야 할까","description":"3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 재료와 시간과 강도 사이에서 알맞은 값을 찾아봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-infill.jpg","url":"https://sunsusoft.github.io/blog/infill.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="속을 얼마나 채워야 할까">
+<meta property="og:description" content="3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 무게, 시간, 강도를 비교하고 용도에 맞는 값을 고르는 기준을 정리했습니다. 출력 설정에서 가장 먼저 만지게 되는 값이 속 채움입니다. 튼튼해야 하니 80%, 100%로 올리는 분들이 많습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/infill.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-infill.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="속을 얼마나 채워야 할까">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/infill.html#post","headline":"속을 얼마나 채워야 할까","description":"3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 무게, 시간, 강도를 비교하고 용도에 맞는 값을 고르는 기준을 정리했습니다.","image":"https://sunsusoft.github.io/og/b-infill.jpg","url":"https://sunsusoft.github.io/blog/infill.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/infill.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":390,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"속을 얼마나 채워야 할까","item":"https://sunsusoft.github.io/blog/infill.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>속을 얼마나 채워야 할까</h1><p class="lead">3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 무게, 시간, 강도를 비교하고 용도에 맞는 값을 고르는 기준을 정리했습니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>출력 설정에서 가장 먼저 만지게 되는 값이 속 채움입니다. 튼튼해야 하니 80%, 100%로 올리는 분들이 많습니다. 그런데 재료와 시간은 비례해서 늘어나는 반면 강도는 그만큼 늘지 않습니다. 같은 재료를 벽에 쓰는 편이 훨씬 효과적인 경우가 대부분입니다.</p>
+</div><div class="art bd ">
+<h2>바깥쪽 재료가 더 많은 일을 합니다</h2>
+<p>막대를 구부리면 바깥 면은 늘어나고 안쪽 면은 줄어들며, 가운데는 길이가 거의 변하지 않습니다. 힘에 저항하는 정도는 가운데에서 떨어진 거리의 제곱에 비례합니다. 그래서 같은 양의 재료라면 바깥에 있을수록 단단합니다. 건축에 쓰는 철골이 H자 모양이고, 자전거의 뼈대가 속이 빈 관인 이유입니다.</p>
+<p>숫자로 확인할 수 있습니다. 한 변이 20mm인 꽉 찬 막대와, 벽 두께가 2mm인 빈 막대를 비교합니다. 재료는 36%만 쓰지만 굽힘에 버티는 정도는 59%가 됩니다. 벽을 3mm로 늘리면 재료 51%로 76%까지 올라갑니다. 가운데를 모두 채우는 데 쓴 나머지 절반의 재료가 더해 주는 것은 24%뿐입니다.</p>
+<h2>용도별 출발점</h2>
+<table><tr><th>용도</th><th>벽</th><th>속 채움</th></tr><tr><td>모형, 장식품</td><td>2겹</td><td>5~10%</td></tr><tr><td>정리함, 케이스</td><td>2~3겹</td><td>10~15%</td></tr><tr><td>거치대, 손잡이</td><td>3~4겹</td><td>15~25%</td></tr><tr><td>힘을 받는 받침, 공구</td><td>5~6겹</td><td>25~40%</td></tr><tr><td>나사산, 얇은 걸쇠</td><td>단면이 모두 벽이 되도록</td><td>상관없음</td></tr></table>
+<p>노즐이 0.4mm라면 벽 한 겹은 0.4mm를 조금 넘습니다. 네 겹이면 1.7mm 안팎입니다. 두께가 4mm인 판이라면 벽과 위아래 면만으로 이미 거의 채워져 속 채움 값은 의미가 없습니다.</p>
+<h2>부러졌을 때 무엇을 먼저 바꿀까</h2>
+<ol><li>힘에 유리한 <a class="lk" href="blog/layer.html">출력 방향</a>인지 확인합니다.</li><li>벽을 한두 겹 늘립니다.</li><li>부러진 곳의 두께를 키우거나 모서리에 살을 붙입니다.</li><li>그다음에 속 채움을 올립니다. 40%를 넘기면 다른 방법을 찾는 편이 낫습니다.</li></ol>
+<p>두께의 효과는 특히 큽니다. 굽힘에 버티는 정도는 두께의 세제곱에 비례하므로, 5mm를 6mm로 1mm만 늘려도 1.7배가 됩니다. 속 채움을 아무리 올려도 얻기 어려운 차이입니다.</p>
+<h2>무늬는 무엇을 고를까</h2>
+<ul><li>격자: 빠르고 무난합니다. 선이 겹치는 곳에서 노즐이 걸리는 소리가 나기도 합니다.</li><li>자이로이드(물결): 모든 방향으로 비슷하게 버티고 선이 겹치지 않습니다. 특별한 이유가 없다면 무난한 선택입니다.</li><li>벌집: 위에서 누르는 힘에 강하지만 시간이 더 걸립니다.</li><li>라이트닝: 윗면을 받치는 최소한만 채웁니다. 힘을 받지 않는 모형에 알맞습니다.</li><li>동심원: 휘어지는 고무 재질에 어울립니다.</li></ul>
+<p>같은 비율이라면 무늬에 따른 차이보다 벽의 두께에 따른 차이가 훨씬 큽니다. 무늬를 고르느라 오래 고민할 필요는 없습니다.</p>
+<h2>100%를 피해야 하는 이유</h2>
+<p>모두 채우면 식으면서 줄어드는 힘도 커져서 바닥이 들뜨고 모서리가 휩니다. 안쪽에 열이 남아 표면이 거칠어지기도 하고, 재료가 조금만 많이 나와도 갈 곳이 없어 치수가 커집니다. 출력 시간도 크게 늘어납니다. 그림의 40mm 상자는 15%로 채우면 약 23g이지만 모두 채우면 80g에 가깝습니다.</p>
+<p>100%가 필요한 경우도 있습니다. 지름이 작은 핀, 물이 새면 안 되는 얇은 벽, 금속처럼 무게감이 필요한 추 정도입니다. 이때도 속 채움을 올리는 대신 벽의 수를 늘려 단면을 벽으로 채우는 방법이 더 튼튼합니다. 벽은 물체의 모양을 따라 이어지지만 속 채움은 안에서 끊어지기 때문입니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/fit.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-fit.webp" alt=""><div><span>3D 설계</span><h3>끼워 맞춤의 틈</h3><p>10mm 구멍에는 10mm 축이 들어가지 않습니다. 움직이는 맞춤과 고정되는 맞춤에 필요한 틈을 표로 정리하고, 내 프린터의 값을 찾는 방법을 설명합니다.</p></div></a><a class="post " href="blog/layer.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-layerstr.webp" alt=""><div><span>3D 설계</span><h3>출력물은 왜 층을 따라 부러지는가</h3><p>3D 프린터로 만든 고리가 쉽게 부러졌다면 재료보다 출력 방향을 먼저 의심해야 합니다. 층 방향에 따른 강도 차이와 대책을 정리했습니다.</p></div></a><a class="post " href="blog/threemf.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-threemf.webp" alt=""><div><span>3D 설계</span><h3>STL과 3MF의 차이, 무엇으로 저장할까</h3><p>3D 출력에 쓰는 두 형식을 비교합니다. STL에 단위가 없어서 생기는 문제, 3MF에 들어 있는 정보, 파일 크기, 상황에 맞는 선택까지 정리합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>속을 얼마나 채워야 할까</h1><p>3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 재료와 시간과 강도 사이에서 알맞은 값을 찾아봅니다.</p><p>3D 프린터로 만든 물건을 잘라 보면 속이 비어 있습니다. 정확히는 그물 모양의 얇은 벽이 채우고 있습니다. 출력하기 전에 이 그물을 얼마나 촘촘하게 할지 정하는 칸이 있는데, 처음에는 얼마로 해야 할지 알 수 없습니다. 튼튼한 게 좋으니 100%로 하면 될 것 같습니다.</p>
-
-<h2>바깥이 일합니다</h2>
-<p>막대를 구부리면 바깥쪽은 늘어나고 안쪽은 눌립니다. 가운데는 거의 아무 일도 하지 않습니다. 그래서 가운데에 있는 재료는 무게만 보탤 뿐 버티는 데에는 별로 도움이 되지 않습니다. 대나무가 속이 비었는데도 태풍을 견디고, 건물의 철골이 알파벳 I 모양인 것도 같은 이유입니다.</p>
-<p>그림에서 숫자를 올려 보면 처음에는 강도가 빠르게 늘다가 점점 느려지는 것을 볼 수 있습니다. 무게와 시간은 꾸준히 늘어납니다. 20%에서 40%로 올리는 것과 60%에서 80%로 올리는 것은 같은 재료를 쓰지만 얻는 것이 다릅니다.</p>
-<h2>벽을 먼저</h2>
-<p>같은 재료를 더 쓸 수 있다면 속보다 벽에 쓰는 편이 낫습니다. 벽을 두 겹에서 네 겹으로 늘리면 속을 크게 채우는 것보다 튼튼해지는 경우가 많습니다. 힘을 받는 바깥에 재료를 놓기 때문입니다. 나사를 조이는 자리처럼 눌리는 곳에서는 더욱 그렇습니다.</p>
-<table><tr><th>물건</th><th>속 채움</th><th>벽</th></tr><tr><td>장식품, 모형</td><td>10% 안팎</td><td>두 겹</td></tr><tr><td>손으로 쓰는 물건</td><td>15에서 25%</td><td>세 겹</td></tr><tr><td>힘을 받는 부품</td><td>30에서 50%</td><td>네 겹 이상</td></tr></table>
-<p>이 값도 출발점일 뿐입니다. 모양과 재료에 따라 달라집니다.</p>
-<h2>무늬의 차이</h2>
-<p>속을 채우는 무늬도 여러 가지입니다. 격자는 빠르고 단순합니다. 삼각형은 찌그러지지 않습니다. 벌집 모양은 적은 재료로 넓은 곳을 받칩니다. 요즘 많이 쓰는 자이로이드라는 무늬는 물결치는 면이 끝없이 이어진 모양입니다. 1970년에 미국 항공우주국의 과학자가 발견했고, 나중에 나비의 날개에서도 같은 구조가 발견되었습니다. 어느 방향으로 눌러도 비슷하게 버티고, 선이 서로 엇갈리지 않아 프린터가 부드럽게 움직입니다.</p>
-<h2>100%가 나쁜 경우</h2>
-<p>모두 채우면 오히려 나빠지기도 합니다. 플라스틱은 식으면서 줄어드는데, 속이 꽉 차면 줄어드는 힘이 커져서 모서리가 바닥에서 들립니다. 출력하는 시간은 몇 배로 늘어나고, 실패했을 때 버리는 재료도 늘어납니다. 물에 뜨거나 가벼워야 하는 물건이라면 더 말할 것도 없습니다.</p>
-<p>그래도 꽉 채워야 하는 때가 있습니다. 아주 얇은 부품, 작은 톱니의 이처럼 벽만으로 거의 다 차는 곳, 물이 새면 안 되는 곳입니다.</p>
-<h2>빈 곳의 쓸모</h2>
-<p>속이 비었다고 하면 속였다는 느낌이 듭니다. 우리는 꽉 찬 것이 정직하고 빈 것은 모자란다고 배웠습니다. 그런데 뼈의 속도, 식물의 줄기도, 새의 깃털도 비어 있습니다. 자연은 아끼려고 비운 것이 아니라 비워야 할 곳을 알았습니다. 필요한 곳에 필요한 만큼 두는 것이 튼튼함입니다.</p>
-<p>출력을 시작하기 전에 이 물건이 어디에서 힘을 받는지 손가락으로 한 번 짚어 보세요. 그곳을 두껍게 하고 나머지는 비워 두면 됩니다. 재료의 양이 아니라 재료의 자리를 정하는 일입니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

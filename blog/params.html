@@ -3,70 +3,90 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-params">
 <title>숫자 하나로 모양이 바뀌는 설계 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.">
+<meta name="description" content="휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다. 휴대폰 거치대를 설계했는데 휴대폰을 바꿨다고 가정해 보겠습니다. 두께가 9mm에서 11mm로 늘었습니다. 모든 선을 다시 그려야 할까요, 아니면 숫자 하나만 바꾸면 될까요.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/params.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="숫자 하나로 모양이 바뀌는 설계">
-<meta property="og:description" content="휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/params.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"숫자 하나로 모양이 바뀌는 설계","description":"휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-stand.jpg","url":"https://sunsusoft.github.io/blog/params.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="숫자 하나로 모양이 바뀌는 설계">
+<meta property="og:description" content="휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다. 휴대폰 거치대를 설계했는데 휴대폰을 바꿨다고 가정해 보겠습니다. 두께가 9mm에서 11mm로 늘었습니다. 모든 선을 다시 그려야 할까요, 아니면 숫자 하나만 바꾸면 될까요.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/params.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-stand.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="숫자 하나로 모양이 바뀌는 설계">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/params.html#post","headline":"숫자 하나로 모양이 바뀌는 설계","description":"휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.","image":"https://sunsusoft.github.io/og/b-stand.jpg","url":"https://sunsusoft.github.io/blog/params.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/params.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":463,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"숫자 하나로 모양이 바뀌는 설계","item":"https://sunsusoft.github.io/blog/params.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>숫자 하나로 모양이 바뀌는 설계</h1><p>휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.</p><p>휴대폰 거치대를 설계했는데 휴대폰을 바꿨다고 가정해 보겠습니다. 두께가 9mm에서 11mm로 늘었습니다. 모든 선을 다시 그려야 할까요, 아니면 숫자 하나만 바꾸면 될까요. 설계를 어떻게 시작했는지에 따라 답이 달라집니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>숫자 하나로 모양이 바뀌는 설계</h1><p class="lead">휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>휴대폰 거치대를 설계했는데 휴대폰을 바꿨다고 가정해 보겠습니다. 두께가 9mm에서 11mm로 늘었습니다. 모든 선을 다시 그려야 할까요, 아니면 숫자 하나만 바꾸면 될까요. 설계를 어떻게 시작했는지에 따라 답이 달라집니다.</p>
 <h2>값에 이름을 붙이기</h2>
 <p>변수 설계는 치수에 이름을 붙이는 데서 시작합니다. 휴대폰 두께를 9라고 적는 대신 '두께'라는 이름을 만들고, 틈은 '두께 + 1.5'라고 정합니다. 받침의 길이는 기울기와 높이에서 계산합니다. 이제 바꿔야 하는 값은 하나뿐입니다.</p>
-
+</div><div class="art bd ">
 <h2>무엇을 변수로 둘 것인가</h2>
 <p>모든 치수를 변수로 만들면 오히려 다루기 어렵습니다. 기준은 두 가지입니다. 나중에 바뀔 수 있는 값인지, 그리고 다른 치수가 그 값에 의존하는지입니다. 휴대폰의 두께와 폭, 재료의 두께, 나사의 지름이 대표적입니다. 모서리를 둥글린 정도처럼 보기 좋게 정한 값은 그대로 두어도 됩니다.</p>
 <p>관계를 식으로 적어 두면 설계의 근거가 남습니다. 틈이 왜 10.5mm인지 몇 달 뒤에 다시 보더라도 두께에 여유 1.5mm를 더한 값이라는 것을 알 수 있습니다.</p>
 <h2>거치대를 식으로 적으면</h2>
 <table><tr><th>이름</th><th>식</th><th>두께 9mm</th><th>두께 11mm</th></tr><tr><td>두께</td><td>직접 입력</td><td>9</td><td>11</td></tr><tr><td>여유</td><td>1.5</td><td>1.5</td><td>1.5</td></tr><tr><td>틈</td><td>두께 + 여유</td><td>10.5</td><td>12.5</td></tr><tr><td>벽</td><td>4</td><td>4</td><td>4</td></tr><tr><td>받침 앞쪽 폭</td><td>틈 + 벽 × 2</td><td>18.5</td><td>20.5</td></tr></table>
 <p>직접 입력한 값은 두께 하나이고 나머지는 따라옵니다. 이름은 짧고 구체적인 것이 좋습니다. a, b처럼 줄이면 며칠 뒤에 뜻을 잊습니다. 케이스를 씌운 휴대폰이라면 두께에 케이스까지 포함해 재야 합니다. 변수의 이름을 '케이스를 포함한 두께'로 적어 두면 다른 사람도 실수하지 않습니다.</p>
+<h2>각도를 바꾸면 따라오는 길이</h2>
+<p>기댄 면의 높이를 90mm로 정하면, 받침이 뒤로 뻗어야 하는 길이는 기울기에서 나옵니다.</p>
+<div class="fx">뒤로 뻗는 길이 = 높이 ÷ tan(기울기)</div>
+<table><tr><th>기울기</th><th>뒤로 뻗는 길이</th><th>쓰임</th></tr><tr><td>50도</td><td>75.5mm</td><td>내려다보며 글을 읽을 때</td></tr><tr><td>65도</td><td>42.0mm</td><td>책상 위에 세워 두고 볼 때</td></tr><tr><td>80도</td><td>15.9mm</td><td>눈높이에 두고 볼 때. 뒤로 넘어지기 쉽습니다</td></tr></table>
+<p>식으로 적어 두면 기울기를 바꿀 때마다 받침을 다시 그리지 않아도 됩니다. 80도에서 받침이 16mm로 짧아진다는 사실도 숫자로 바로 보입니다. 이 값이 휴대폰의 무게를 버티기에 부족하다면 '40mm보다 짧아지지 않게'라는 조건을 식에 넣습니다.</p>
+<div class="fx">받침의 길이 = max(40, 높이 ÷ tan(기울기))</div>
 <h2>무너지지 않는 범위</h2>
 <p>기울기를 80도까지 세우면 거치대는 뒤로 넘어지기 쉽고, 50도까지 눕히면 받침이 길어집니다. 변수를 바꿔도 형상이 성립하는 범위를 생각해 두어야 합니다. 구멍의 지름이 판의 폭보다 커지는 경우처럼, 값의 조합에 따라 설계 자체가 불가능해지기도 합니다.</p>
+<h2>변수를 시험하는 방법</h2>
+<p>설계를 마쳤다면 가장 작은 값과 가장 큰 값을 넣어 봅니다. 두께가 7mm인 휴대폰과 14mm인 휴대폰에서 모두 모양이 유지되는지, 케이블 구멍이 벽을 뚫고 나오지 않는지 확인합니다. 평소에 쓰는 값 하나만으로는 식이 맞는지 알 수 없습니다. 0이나 음수처럼 말이 되지 않는 값을 넣었을 때 어떤 단계가 실패하는지도 한 번 봐 두면, 나중에 문제가 생겼을 때 원인을 빨리 찾습니다.</p>
+<p>출력하기 전에는 전체 대신 휴대폰이 끼워지는 부분만 5mm 높이로 잘라 시험해 보는 방법도 있습니다. 재료와 시간을 거의 쓰지 않고 틈이 맞는지 알 수 있습니다. 여유 1.5mm가 헐겁다면 변수 하나를 1.0으로 고치면 됩니다.</p>
 <h2>하나의 설계, 여러 개의 물건</h2>
-<p>변수로 만든 설계는 다른 사람도 자신의 값으로 바꿔 쓸 수 있습니다. 같은 거치대가 태블릿용이 되고, 책을 받치는 독서대가 됩니다. 순수3D에서는 값에 이름을 붙이고 변수 하나로 모델 전체의 크기를 조절할 수 있습니다. 필요한 물건을 스스로 설계하는 일은 백지에서 시작하지 않아도 됩니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>변수로 만든 설계는 다른 사람도 자신의 값으로 바꿔 쓸 수 있습니다. 같은 거치대가 태블릿용이 되고, 책을 받치는 독서대가 됩니다. 순수3D에서는 값에 이름을 붙이고 변수 하나로 모델 전체의 크기를 조절할 수 있습니다. 필요한 물건을 스스로 설계하는 일은 백지에서 시작하지 않아도 됩니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/history.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/r-three-d.webp" alt=""><div><span>3D 설계</span><h3>AI가 설계하고 사람이 완성하는 방법</h3><p>순수3D는 AI가 만든 결과를 수정할 수 있는 과정으로 남깁니다.</p></div></a><a class="post " href="blog/beam.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-beam.webp" alt=""><div><span>3D 설계</span><h3>두께를 두 배로 하면 여덟 배 단단해집니다</h3><p>선반이 휘는 정도를 계산하는 짧은 식으로, 재료를 어디에 더해야 튼튼해지는지 알아봅니다.</p></div></a><a class="post " href="blog/balance.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-cog.webp" alt=""><div><span>3D 설계</span><h3>넘어지지 않는 물건을 설계하는 법</h3><p>거치대가 왜 뒤로 넘어가는지 무게중심으로 계산합니다. 넘어지는 각도를 구하는 식과 설계를 고치는 순서, 가구 전도 사고까지 다룹니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -3,60 +3,66 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-notification">
 <title>알림을 보내지 않는다는 결정 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.">
+<meta name="description" content="알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다. 우리 앱은 알림을 보내지 않습니다. 새 기능이 나왔다거나, 오랫동안 쓰지 않았다거나, 오늘의 문서를 써 보라고 권하지 않습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/notification.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="알림을 보내지 않는다는 결정">
-<meta property="og:description" content="알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/notification.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"알림을 보내지 않는다는 결정","description":"알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-notification.jpg","url":"https://sunsusoft.github.io/blog/notification.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="알림을 보내지 않는다는 결정">
+<meta property="og:description" content="알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다. 우리 앱은 알림을 보내지 않습니다. 새 기능이 나왔다거나, 오랫동안 쓰지 않았다거나, 오늘의 문서를 써 보라고 권하지 않습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/notification.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-notification.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="알림을 보내지 않는다는 결정">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="시간과 주의">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/notification.html#post","headline":"알림을 보내지 않는다는 결정","description":"알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.","image":"https://sunsusoft.github.io/og/c-notification.jpg","url":"https://sunsusoft.github.io/blog/notification.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/notification.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"시간과 주의","wordCount":489,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"시간과 주의","item":"https://sunsusoft.github.io/blog-mind.html"},{"@type":"ListItem","position":4,"name":"알림을 보내지 않는다는 결정","item":"https://sunsusoft.github.io/blog/notification.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>알림을 보내지 않는다는 결정</h1><p>알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.</p><p>우리 앱은 알림을 보내지 않습니다. 새 기능이 나왔다거나, 오랫동안 쓰지 않았다거나, 오늘의 문서를 써 보라고 권하지 않습니다. 기술적으로는 어렵지 않은 기능이고, 앱을 만드는 사람들 사이에서는 사용자를 돌아오게 하는 기본적인 방법으로 통합니다. 그것을 넣지 않기로 한 이유를 적습니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-mind.html">시간과 주의</a></p><h1>알림을 보내지 않는다는 결정</h1><p class="lead">알림 한 번이 빼앗는 시간은 알림을 읽는 시간보다 깁니다. 보내지 않기로 정하면서 생각한 것들입니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>우리 앱은 알림을 보내지 않습니다. 새 기능이 나왔다거나, 오랫동안 쓰지 않았다거나, 오늘의 문서를 써 보라고 권하지 않습니다. 기술적으로는 어렵지 않은 기능이고, 앱을 만드는 사람들 사이에서는 사용자를 돌아오게 하는 기본적인 방법으로 통합니다. 그것을 넣지 않기로 한 이유를 적습니다.</p>
 <h2>알림의 실제 비용</h2>
 <p>알림을 확인하는 데는 5초면 됩니다. 이 5초만 비용으로 계산하면 알림은 거의 공짜입니다. 실제 비용은 그다음에 있습니다. 하던 일로 돌아가려면 어디까지 했는지 떠올려야 하고, 흐름을 다시 만들어야 합니다. 이 시간은 하던 일이 어려울수록 길어집니다.</p>
-
+</div><div class="art bd ">
 <p>위 계산에서 돌아가는 데 드는 시간을 바꾸어 보시기 바랍니다. 단순한 일을 하던 중이라면 1분도 걸리지 않지만, 복잡한 도면을 읽거나 글을 쓰던 중이라면 10분이 넘을 수도 있습니다. 하루에 열 번 끊긴다면 한두 시간이 사라집니다. 알림을 보낸 쪽은 이 시간을 알지 못합니다. 열어 본 비율만 보일 뿐입니다.</p>
 <h2>급한 것과 급해 보이는 것</h2>
 <p>모든 알림이 불필요하지는 않습니다. 가족의 전화, 약 먹을 시간, 내 계좌에서 돈이 나갔다는 소식은 바로 알아야 합니다. 이런 알림의 공통점은 지금 알지 못하면 손해가 생긴다는 것입니다. 기준으로 삼기에 좋은 질문입니다. 이 사실을 세 시간 뒤에 알면 무엇이 나빠지는가.</p>
@@ -71,7 +77,12 @@
 <p>마지막 항목 때문에 어떤 사용자는 새 기능이 생긴 것을 오랫동안 모를 수 있습니다. 아쉽지만 받아들이기로 했습니다. 모르는 사람이 잃는 것보다, 원하지 않는 사람이 방해받는 것이 더 크다고 판단했습니다.</p>
 <h2>조용한 도구</h2>
 <p>휴대폰을 새로 사면 처음에는 조용합니다. 앱을 하나씩 설치할 때마다 말을 거는 것이 늘어납니다. 1년이 지나면 하루에 백 번 가까이 울리는 기계가 되어 있습니다. 아무도 그런 기계를 사려고 하지 않았습니다. 앱을 만드는 사람들이 각자 한 번씩만 말을 걸었을 뿐입니다.</p>
-<p>우리가 말을 걸지 않는다고 해서 전체가 조용해지지는 않습니다. 하지만 전체는 각자의 합입니다. 사용자의 휴대폰에 우리 앱이 들어갈 때 시끄러움이 조금도 늘지 않기를 바랍니다. 설치되어 있다는 사실을 잊고 지내다가 필요할 때 제자리에 있는 도구, 그 정도의 관계가 문서 앱에게는 알맞은 거리라고 생각합니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>우리가 말을 걸지 않는다고 해서 전체가 조용해지지는 않습니다. 하지만 전체는 각자의 합입니다. 사용자의 휴대폰에 우리 앱이 들어갈 때 시끄러움이 조금도 늘지 않기를 바랍니다. 설치되어 있다는 사실을 잊고 지내다가 필요할 때 제자리에 있는 도구, 그 정도의 관계가 문서 앱에게는 알맞은 거리라고 생각합니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/boredom.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-boredom.webp" alt=""><div><span>시간과 주의</span><h3>지루함을 없앤 대가</h3><p>기다리는 시간마다 휴대폰을 꺼내면서 우리는 지루함을 거의 없앴습니다. 지루함이 하던 일도 함께 사라졌습니다.</p></div></a><a class="post " href="blog/attention.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-attention.webp" alt=""><div><span>시간과 주의</span><h3>주의는 가장 희소한 자원입니다</h3><p>정보가 늘어날수록 부족해지는 것은 정보를 읽을 사람의 주의입니다. 주의를 사고파는 시장이 어떻게 움직이는지 살펴봅니다.</p></div></a><a class="post " href="blog/shorts.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-shorts.webp" alt=""><div><span>시간과 주의</span><h3>쇼츠가 바꾼 것</h3><p>짧은 영상은 내용이 짧아진 것보다 고르는 일이 사라진 것이 더 큰 변화입니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

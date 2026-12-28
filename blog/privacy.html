@@ -3,60 +3,69 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-privacy">
 <title>개인정보를 찾는 규칙과 그 한계 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.">
+<meta name="description" content="주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다. 문서에서 개인정보를 자동으로 찾는 일은 두 단계로 나눌 수 있습니다. 모양이 비슷한 숫자를 모두 찾고, 그중 진짜일 가능성이 낮은 것을 걸러 냅니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/privacy.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="개인정보를 찾는 규칙과 그 한계">
-<meta property="og:description" content="주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/privacy.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"개인정보를 찾는 규칙과 그 한계","description":"주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-privacy.jpg","url":"https://sunsusoft.github.io/blog/privacy.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="개인정보를 찾는 규칙과 그 한계">
+<meta property="og:description" content="주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다. 문서에서 개인정보를 자동으로 찾는 일은 두 단계로 나눌 수 있습니다. 모양이 비슷한 숫자를 모두 찾고, 그중 진짜일 가능성이 낮은 것을 걸러 냅니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/privacy.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-privacy.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="개인정보를 찾는 규칙과 그 한계">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="스캔">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/privacy.html#post","headline":"개인정보를 찾는 규칙과 그 한계","description":"주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.","image":"https://sunsusoft.github.io/og/b-privacy.jpg","url":"https://sunsusoft.github.io/blog/privacy.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/privacy.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"스캔","wordCount":497,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"스캔","item":"https://sunsusoft.github.io/blog-scan.html"},{"@type":"ListItem","position":4,"name":"개인정보를 찾는 규칙과 그 한계","item":"https://sunsusoft.github.io/blog/privacy.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>개인정보를 찾는 규칙과 그 한계</h1><p>주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.</p><p>문서에서 개인정보를 자동으로 찾는 일은 두 단계로 나눌 수 있습니다. 모양이 비슷한 숫자를 모두 찾고, 그중 진짜일 가능성이 낮은 것을 걸러 냅니다. 두 단계 모두 완벽할 수 없으며, 어디에서 실패하는지 아는 것이 중요합니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-scan.html">스캔</a></p><h1>개인정보를 찾는 규칙과 그 한계</h1><p class="lead">주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 5분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>문서에서 개인정보를 자동으로 찾는 일은 두 단계로 나눌 수 있습니다. 모양이 비슷한 숫자를 모두 찾고, 그중 진짜일 가능성이 낮은 것을 걸러 냅니다. 두 단계 모두 완벽할 수 없으며, 어디에서 실패하는지 아는 것이 중요합니다.</p>
 <h2>모양으로 찾기</h2>
 <p>주민등록번호는 숫자 여섯 자리와 일곱 자리가 줄표로 이어진 모양입니다. 카드 번호는 네 자리씩 네 묶음입니다. 이런 규칙은 빠르고 설명하기 쉽습니다. 아래 글을 고치면서 무엇이 잡히고 무엇이 빠지는지 확인해 보세요.</p>
-
+</div><div class="art bd ">
+<h2>번호마다 모양이 다릅니다</h2>
+<table><tr><th>정보</th><th>모양</th><th>헷갈리는 것</th></tr><tr><td>주민등록번호</td><td>숫자 6자리, 줄표, 7자리</td><td>외국인등록번호도 같은 모양입니다</td></tr><tr><td>사업자등록번호</td><td>3자리, 2자리, 5자리</td><td>개인정보가 아닌 경우가 많지만 개인사업자라면 다릅니다</td></tr><tr><td>운전면허 번호</td><td>2자리, 2자리, 6자리, 2자리</td><td>문서 번호와 모양이 비슷합니다</td></tr><tr><td>휴대전화 번호</td><td>010으로 시작하는 11자리</td><td>줄표 없이 붙여 쓰거나 +82로 시작하기도 합니다</td></tr><tr><td>카드 번호</td><td>대개 16자리</td><td>15자리인 카드도 있습니다</td></tr><tr><td>계좌번호</td><td>은행마다 10자리에서 14자리</td><td>모양만으로는 거의 구별할 수 없습니다</td></tr></table>
+<p>계좌번호는 '계좌', '입금', '은행'처럼 옆에 적힌 말을 함께 보아야 찾을 수 있습니다. 번호 자체보다 번호가 놓인 자리가 더 많은 것을 알려 줍니다.</p>
 <h2>검증 번호로 걸러 내기</h2>
 <p>카드 번호의 마지막 숫자는 앞의 숫자들로 계산한 값입니다. 숫자 하나를 잘못 적으면 계산이 맞지 않습니다. 이 성질을 이용하면 우연히 모양만 같은 주문 번호를 걸러 낼 수 있습니다.</p>
 <p>주민등록번호에도 같은 용도의 숫자가 있었습니다. 그런데 2020년 10월부터 새로 부여하거나 변경하는 번호는 뒷자리에서 성별을 나타내는 첫 숫자를 뺀 여섯 자리를 임의의 숫자로 정합니다. 예전 계산식이 맞지 않는 진짜 번호가 생긴 것입니다. 계산이 맞지 않는다고 해서 후보에서 빼면 최근에 발급된 번호를 놓치게 됩니다.</p>
@@ -66,9 +75,17 @@
 <p>숫자 하나를 바꾸면 합이 10으로 나누어떨어지지 않습니다. 다만 아무 숫자나 적어도 열 번 중 한 번은 통과합니다. 검증은 가능성을 좁혀 줄 뿐이고 진짜 카드인지 알려 주지는 않습니다. 위의 글에서 숫자를 고쳐 확인해 보세요.</p>
 <h2>놓치는 것과 잘못 잡는 것</h2>
 <p>기준을 엄격하게 하면 진짜를 놓치고, 느슨하게 하면 엉뚱한 숫자까지 잡습니다. 두 오류의 비용은 같지 않습니다. 부품 번호 하나를 잘못 가리면 사용자가 취소하면 되지만, 주민등록번호 하나를 놓치면 이미 공유한 문서에서 되돌릴 수 없습니다. 그래서 개인정보를 찾는 도구는 의심스러우면 제안하는 쪽을 택해야 합니다.</p>
+<p>숫자로 보면 차이가 분명합니다. 진짜 개인정보가 40개 있는 문서 묶음을 두 가지 기준으로 검사했다고 하겠습니다.</p>
+<table><tr><th>기준</th><th>찾은 수</th><th>그중 진짜</th><th>놓친 것</th><th>잘못 잡은 것</th></tr><tr><td>느슨하게</td><td>50</td><td>38</td><td>2</td><td>12</td></tr><tr><td>엄격하게</td><td>30</td><td>29</td><td>11</td><td>1</td></tr></table>
+<p>엄격한 기준은 잘못 잡은 것이 하나뿐이라 깔끔해 보입니다. 그러나 11개를 놓쳤습니다. 화면에 보이는 것은 잘못 잡은 것이고, 놓친 것은 보이지 않습니다. 개인정보를 찾는 도구를 평가할 때는 무엇을 찾았는지보다 무엇을 못 찾았는지를 먼저 확인해야 합니다.</p>
 <h2>규칙이 읽지 못하는 것</h2>
 <p>마지막 줄의 '공일공에 천이백삼십사'는 사람이라면 전화번호인 것을 바로 압니다. 규칙은 알지 못합니다. 이름과 주소처럼 모양이 정해지지 않은 정보는 문맥을 이해해야 찾을 수 있고, 그 방법도 틀릴 수 있습니다.</p>
-<p>순수스캐너가 가릴 위치를 제안하기만 하고 적용은 사용자가 결정하도록 한 이유입니다. 자동으로 모두 처리했다고 안내하는 편이 편리해 보이지만, 그 말을 믿고 확인하지 않은 문서가 가장 위험합니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>순수스캐너가 가릴 위치를 제안하기만 하고 적용은 사용자가 결정하도록 한 이유입니다. 자동으로 모두 처리했다고 안내하는 편이 편리해 보이지만, 그 말을 믿고 확인하지 않은 문서가 가장 위험합니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="scanner.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-scanner.webp" alt="순수스캐너"><div><b>순수스캐너</b><span>종이 문서를 PDF로 변환하고, 개인정보를 가린 뒤 공유합니다.</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/redact.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-redact.webp" alt=""><div><span>스캔</span><h3>검은 상자로 덮은 글자는 지워지지 않습니다</h3><p>문서의 개인정보를 가릴 때 파일 안에서 실제로 일어나는 일과 제대로 가리는 방법입니다.</p></div></a><a class="post " href="blog/threshold.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-threshold.webp" alt=""><div><span>스캔</span><h3>그림자 속의 글자를 되살리는 방법</h3><p>기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.</p></div></a><a class="post " href="blog/flatten.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-flatten.webp" alt=""><div><span>스캔</span><h3>비스듬히 찍은 종이를 반듯하게 펴는 방법</h3><p>모서리 네 개의 위치만 알면 사다리꼴로 찍힌 종이를 직사각형으로 되돌릴 수 있습니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

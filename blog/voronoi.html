@@ -3,72 +3,83 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-voronoi">
 <title>가장 가까운 곳으로 나누기 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="점 몇 개를 찍고 가장 가까운 점끼리 땅을 나누면 기린의 무늬와 벌집이 나타납니다. 콜레라를 막은 지도에도 같은 생각이 있었습니다.">
+<meta name="description" content="편의점의 상권, 기지국의 범위, 기린의 무늬가 같은 규칙으로 그려집니다. 보로노이 다이어그램의 뜻과 실제로 쓰는 방법을 설명합니다. 도시에 구급차 대기소가 다섯 곳 있습니다. 신고가 들어오면 가장 가까운 곳에서 출발합니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/voronoi.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="가장 가까운 곳으로 나누기">
-<meta property="og:description" content="점 몇 개를 찍고 가장 가까운 점끼리 땅을 나누면 기린의 무늬와 벌집이 나타납니다. 콜레라를 막은 지도에도 같은 생각이 있었습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/voronoi.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"가장 가까운 곳으로 나누기","description":"점 몇 개를 찍고 가장 가까운 점끼리 땅을 나누면 기린의 무늬와 벌집이 나타납니다. 콜레라를 막은 지도에도 같은 생각이 있었습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-voronoi.jpg","url":"https://sunsusoft.github.io/blog/voronoi.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="가장 가까운 곳으로 나누기">
+<meta property="og:description" content="편의점의 상권, 기지국의 범위, 기린의 무늬가 같은 규칙으로 그려집니다. 보로노이 다이어그램의 뜻과 실제로 쓰는 방법을 설명합니다. 도시에 구급차 대기소가 다섯 곳 있습니다. 신고가 들어오면 가장 가까운 곳에서 출발합니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/voronoi.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-voronoi.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="가장 가까운 곳으로 나누기">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="기술">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/voronoi.html#post","headline":"가장 가까운 곳으로 나누기","description":"편의점의 상권, 기지국의 범위, 기린의 무늬가 같은 규칙으로 그려집니다. 보로노이 다이어그램의 뜻과 실제로 쓰는 방법을 설명합니다.","image":"https://sunsusoft.github.io/og/b-voronoi.jpg","url":"https://sunsusoft.github.io/blog/voronoi.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/voronoi.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"기술","wordCount":436,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"기술","item":"https://sunsusoft.github.io/blog-tech.html"},{"@type":"ListItem","position":4,"name":"가장 가까운 곳으로 나누기","item":"https://sunsusoft.github.io/blog/voronoi.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-tech.html">기술</a></p><h1>가장 가까운 곳으로 나누기</h1><p class="lead">편의점의 상권, 기지국의 범위, 기린의 무늬가 같은 규칙으로 그려집니다. 보로노이 다이어그램의 뜻과 실제로 쓰는 방법을 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>도시에 구급차 대기소가 다섯 곳 있습니다. 신고가 들어오면 가장 가까운 곳에서 출발합니다. 어디에서 신고하면 어느 대기소가 맡는지 지도에 선으로 그으면 다각형 다섯 개가 도시를 빈틈없이 채웁니다. 이 그림을 보로노이 다이어그램이라고 합니다. 규칙은 가장 가까운 점에 속한다는 것 하나뿐입니다.</p>
+</div><div class="art bd ">
+<h2>선과 꼭짓점이 알려 주는 것</h2>
+<p>경계선 위에서는 양쪽 두 점까지의 거리가 같습니다. 선은 두 점을 이은 선분의 한가운데를 수직으로 지납니다. 세 선이 만나는 꼭짓점에서는 세 점까지의 거리가 같습니다.</p>
+<p>여기에서 쓸모 있는 사실이 나옵니다. 모든 대기소에서 가장 먼 곳은 언제나 꼭짓점 가운데 하나이거나 도시의 경계 위에 있습니다. 새 대기소를 어디에 두어야 가장 취약한 곳이 줄어드는지 알고 싶다면 지도 전체가 아니라 꼭짓점 몇 개만 비교하면 됩니다.</p>
+<table><tr><th>질문</th><th>다이어그램에서 보는 곳</th></tr><tr><td>여기는 어느 지점이 맡는가</td><td>점이 속한 칸</td></tr><tr><td>서비스가 가장 닿기 어려운 곳은</td><td>가장 먼 꼭짓점</td></tr><tr><td>어느 지점의 부담이 큰가</td><td>칸의 넓이에 인구를 곱한 값</td></tr><tr><td>한 곳이 쉬면 누가 대신하는가</td><td>그 칸과 맞닿은 이웃</td></tr><tr><td>두 지점이 서로 겹치는가</td><td>칸이 지나치게 좁은 곳</td></tr></table>
+<h2>콜레라를 추적한 지도</h2>
+<p>1854년 런던 소호에서 콜레라가 번졌을 때 많은 사람은 나쁜 공기를 원인으로 여겼습니다. 의사 존 스노는 사망자의 집을 지도에 표시하고, 브로드가의 펌프가 다른 펌프보다 가까운 지역의 경계를 그렸습니다. 직선거리 대신 골목을 걸어가는 거리로 계산했다는 점이 특히 뛰어났습니다. 사망자는 대부분 그 경계 안에 있었습니다.</p>
+<p>펌프의 손잡이를 떼어 낸 것은 널리 알려진 이야기입니다. 그때는 이미 유행이 잦아들고 있었다는 사실도 함께 알아 두면 좋습니다. 스노의 업적은 손잡이 하나보다, 물이 원인이라는 주장을 지도와 숫자로 검증한 방법에 있습니다.</p>
+<h2>자연에서 같은 무늬가 나타나는 이유</h2>
+<p>기린의 무늬, 잠자리의 날개, 갈라진 논바닥, 비누 거품에서 비슷한 모양이 보입니다. 만들어지는 과정은 저마다 다르지만 공통점이 있습니다. 여러 중심에서 비슷한 속도로 무언가가 퍼지다가 서로 만나는 곳에서 멈춥니다. 비슷한 속도로 자랐다면 만나는 곳은 두 중심에서 같은 거리에 있습니다.</p>
+<p>그림에서 고르게 퍼뜨리기를 누르면 점을 자기 칸의 무게중심으로 옮기고 다시 나누는 일을 되풀이합니다. 몇십 번이면 칸이 육각형에 가까워집니다. 평면을 같은 넓이로 나누면서 경계의 길이를 가장 줄이는 모양이 정육각형이기 때문이고, 벌집이 육각형인 것도 재료를 적게 쓰는 방향과 맞아떨어집니다.</p>
+<h2>실제로 쓰는 곳</h2>
+<ul><li>지도: 관측소의 강수량을 지역에 나누어 줄 때 각 관측소의 칸 넓이를 무게로 씁니다. 티센 다각형이라는 이름으로 수문학 교과서에 나옵니다.</li><li>통신: 휴대폰이 어느 기지국에 연결될지 대략의 범위를 봅니다. 실제로는 건물과 출력의 영향을 더합니다.</li><li>그림: 어두운 곳에 점을 많이 뿌리고 고르게 퍼뜨리면 점으로 된 초상화가 됩니다.</li><li>3D 프린팅: 경계선만 남겨 살로 만들면 가볍고 바람이 통하는 덮개가 됩니다. 얇은 살은 <a class="lk" href="blog/layer.html">층 방향</a>에 약하므로 두께를 2mm 이상으로 둡니다.</li><li>게임: 지역마다 다른 지형을 배치하거나 깨지는 유리 조각을 만듭니다.</li></ul>
+<h2>쓸 때 주의할 점</h2>
+<p>직선거리가 실제의 가까움과 다를 때가 많습니다. 강이 있으면 다리까지 돌아가야 하고, 산 너머의 병원은 지도에서만 가깝습니다. 스노가 걷는 거리를 쓴 것처럼 이동 시간으로 바꾸어 계산해야 결과를 믿을 수 있습니다. 지점마다 처리할 수 있는 양이 다르다면 거리에 무게를 주는 방식도 있습니다. 규칙 하나로 복잡한 결과가 나오는 또 다른 예는 <a class="lk" href="blog/life.html">생명 게임</a>에서 보실 수 있습니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/snell.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/b-snell.webp" alt=""><div><span>기술</span><h3>물속의 빛은 왜 휘는가</h3><p>빨대가 꺾여 보이고, 수영장이 얕아 보이고, 물 밖이 동그란 창처럼 보이는 이유. 굴절 법칙 하나로 설명하고 화면 속의 물에 적용합니다.</p></div></a><a class="post " href="blog/blue.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-blue.webp" alt=""><div><span>기술</span><h3>파란색을 고르는 방법</h3><p>밝기 숫자가 같은 색이 왜 다르게 보이는지, 화면의 강조색을 어떤 순서로 정하는지. 순수소프트의 파란색 #1B64FF를 고른 과정으로 설명합니다.</p></div></a><a class="post " href="blog/chaos.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-chaos.webp" alt=""><div><span>기술</span><h3>예측할 수 없는 진자</h3><p>규칙을 완벽하게 알아도 먼 앞날을 계산할 수 없는 것이 있습니다. 이중 진자로 혼돈의 뜻을 확인하고, 날씨 예보가 한계를 다루는 방법을 살펴봅니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>가장 가까운 곳으로 나누기</h1><p>점 몇 개를 찍고 가장 가까운 점끼리 땅을 나누면 기린의 무늬와 벌집이 나타납니다. 콜레라를 막은 지도에도 같은 생각이 있었습니다.</p><p>마을에 우물이 여러 개 있습니다. 사람들은 가장 가까운 우물로 갑니다. 어느 집이 어느 우물에 속하는지 지도에 선을 그으면 다각형들이 땅을 빈틈없이 채웁니다. 계획한 사람은 없는데 질서가 생깁니다.</p>
-
-<h2>선이 뜻하는 것</h2>
-<p>경계선 위에서는 두 우물까지의 거리가 정확히 같습니다. 세 선이 만나는 점에서는 세 우물까지의 거리가 같습니다. 새 우물을 하나 판다면 어디가 좋을까요. 지금 우물에서 가장 먼 곳은 언제나 세 선이 만나는 점들 가운데 하나입니다. 지도를 다 뒤지지 않아도 몇 군데만 살피면 됩니다.</p>
-<p>편의점을 낼 자리, 구급차를 세워 둘 자리, 기지국을 세울 자리를 정할 때 같은 계산을 합니다. 휴대폰이 어느 기지국에 붙을지도 대략 이렇게 정해집니다.</p>
-<h2>한 우물의 손잡이</h2>
-<p>1854년 런던의 소호에서 콜레라가 번졌습니다. 사람들은 나쁜 공기 때문이라고 믿었습니다. 의사 존 스노는 숨진 사람의 집을 지도에 점으로 찍고, 어느 펌프가 가장 가까운지 선을 그었습니다. 점들은 브로드가의 펌프에 속한 구역에 몰려 있었습니다.</p>
-<p>그는 곧은 거리가 아니라 골목을 걸어가는 시간으로 가까움을 따졌습니다. 사람은 벽을 뚫고 걷지 않기 때문입니다. 그 펌프의 손잡이를 떼어 냈고, 병이 물로 옮는다는 사실이 밝혀지는 계기가 되었습니다. 점을 찍고 선을 긋는 일이 사람을 살린 셈입니다.</p>
-<h2>자연에도 있습니다</h2>
-<p>기린의 무늬, 잠자리 날개의 그물, 마른 논바닥, 비누 거품. 모두 이 그림과 닮았습니다. 까닭은 저마다 다르지만 공통점이 있습니다. 여러 곳에서 같은 속도로 자라다가 서로 만나는 곳에서 멈춘다는 것입니다. 점마다 동그란 물결이 퍼져 나가 옆의 물결과 만나는 자리에 선이 생긴다고 생각하면 됩니다.</p>
-<p>위의 그림에서 고르게 퍼뜨리기를 눌러 보세요. 우물을 저마다 자기 마을의 한가운데로 옮기고 다시 나누기를 되풀이합니다. 조금 지나면 거의 육각형이 됩니다. 벌이 수학을 배운 것이 아니라, 고르게 나누려고 하면 육각형에 가까워지는 것입니다.</p>
-<h2>화가와 개발자의 도구</h2>
-<p>이 방법은 그림에도 쓰입니다. 사진의 어두운 곳에 점을 많이, 밝은 곳에 적게 뿌린 뒤 위의 과정을 되풀이하면 점만으로 된 초상화가 됩니다. 펜으로 점을 찍어 그리는 화가의 솜씨와 비슷합니다. 3D 프린터로 뼈처럼 구멍이 숭숭한 가벼운 물건을 만들 때도 씁니다.</p>
-<h2>가깝다는 것</h2>
-<p>이 그림이 재미있는 까닭은 규칙이 하나뿐이라는 데 있습니다. 가장 가까운 곳으로 간다. 그 하나에서 마을의 모양과 벌집과 기린이 나옵니다. <a class="lk" href="blog/life.html">네 가지 규칙으로 움직이는 세계</a>에서도 비슷한 이야기를 했습니다.</p>
-<p>경계는 처음부터 있는 것이 아니라 중심이 정해지면 저절로 생깁니다. 무엇을 하지 않을지 고민하느라 막막할 때는 무엇을 한가운데에 둘지 먼저 정하면 됩니다. 나머지 선은 따라옵니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

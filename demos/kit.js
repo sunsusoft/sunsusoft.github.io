@@ -1,4 +1,4 @@
-// kit.js: 글 안에서 직접 만져 보는 그림의 공통 부품. 캔버스 크기, 화면 배율, 끌기, 키보드, 정지 단추를 맡습니다.
+// kit.js: 글 안에서 직접 만져 보는 그림의 공통 부품. 캔버스 크기, 화면 배율, 끌기, 키보드, 정지 버튼을 맡습니다.
 export const C = { ink: '#061a3d', blue: '#1b64ff', sky: '#38a6ff', aqua: '#8ad4ff', pale: '#d9eefc', mist: '#eff7fd', line: '#b4cfe6', mute: '#56687e', red: '#e2483d', gold: '#f2a71b', green: '#1d9a63', white: '#ffffff' };
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -66,7 +66,7 @@ export function demo(el, o) {
   document.fonts?.ready.then(() => d.redraw()); if (calm.addEventListener) on(calm, 'change', () => { if (calm.matches) { d.playing = false; d.show?.(); } });
   d.destroy = () => { d.dead = true; cancelAnimationFrame(raf); ac.abort(); d.ends.forEach(f => f()); };
 
-  /* 조절 단추 */
+  /* 조절 버튼 */
   let bar = null; const ctl = () => bar || (bar = root.appendChild(make('div', 'dm-ctl')));
   d.range = (name, min, max, v, unit = '', step = 1, f) => {
     const id = 'dm' + ++uid, l = make('label', 'dm-rng', `<span>${name}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${v}"><output></output>`), i = l.children[1], u = l.children[2], dp = (String(step).split('.')[1] || '').length;

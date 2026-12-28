@@ -3,77 +3,92 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-longevity">
-<title>오래가는 소프트웨어의 조건 | 순수소프트</title>
+<title>40년 넘게 쓰이는 소프트웨어의 공통점 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="40년 넘게 쓰이는 프로그램과 형식이 있습니다. 그것들이 공통으로 가진 성질과, 우리가 배우고 싶은 점을 적습니다.">
+<meta name="description" content="TeX, DXF, Vim, SQLite는 수십 년 동안 쓰이고 있습니다. 오래가는 프로그램의 공통점과, 오래 쓸 도구를 고를 때 확인할 항목을 정리했습니다. 소프트웨어의 수명은 짧습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/longevity.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="오래가는 소프트웨어의 조건">
-<meta property="og:description" content="40년 넘게 쓰이는 프로그램과 형식이 있습니다. 그것들이 공통으로 가진 성질과, 우리가 배우고 싶은 점을 적습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/longevity.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"오래가는 소프트웨어의 조건","description":"40년 넘게 쓰이는 프로그램과 형식이 있습니다. 그것들이 공통으로 가진 성질과, 우리가 배우고 싶은 점을 적습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-longevity.jpg","url":"https://sunsusoft.github.io/blog/longevity.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="40년 넘게 쓰이는 소프트웨어의 공통점">
+<meta property="og:description" content="TeX, DXF, Vim, SQLite는 수십 년 동안 쓰이고 있습니다. 오래가는 프로그램의 공통점과, 오래 쓸 도구를 고를 때 확인할 항목을 정리했습니다. 소프트웨어의 수명은 짧습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/longevity.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-longevity.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="40년 넘게 쓰이는 소프트웨어의 공통점">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="철학">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/longevity.html#post","headline":"40년 넘게 쓰이는 소프트웨어의 공통점","description":"TeX, DXF, Vim, SQLite는 수십 년 동안 쓰이고 있습니다. 오래가는 프로그램의 공통점과, 오래 쓸 도구를 고를 때 확인할 항목을 정리했습니다.","image":"https://sunsusoft.github.io/og/c-longevity.jpg","url":"https://sunsusoft.github.io/blog/longevity.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/longevity.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"철학","wordCount":552,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"철학","item":"https://sunsusoft.github.io/blog-think.html"},{"@type":"ListItem","position":4,"name":"40년 넘게 쓰이는 소프트웨어의 공통점","item":"https://sunsusoft.github.io/blog/longevity.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>오래가는 소프트웨어의 조건</h1><p>40년 넘게 쓰이는 프로그램과 형식이 있습니다. 그것들이 공통으로 가진 성질과, 우리가 배우고 싶은 점을 적습니다.</p><p>소프트웨어의 수명은 짧습니다. 5년 전에 쓰던 앱 가운데 지금도 같은 모습으로 남아 있는 것을 떠올려 보면 손에 꼽을 정도입니다. 회사가 문을 닫거나, 방향을 바꾸거나, 새 버전이 예전 버전을 대신합니다. 빠르게 바뀌는 것이 이 분야의 자연스러운 상태라고 여기는 사람도 많습니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-think.html">철학</a></p><h1>40년 넘게 쓰이는 소프트웨어의 공통점</h1><p class="lead">TeX, DXF, Vim, SQLite는 수십 년 동안 쓰이고 있습니다. 오래가는 프로그램의 공통점과, 오래 쓸 도구를 고를 때 확인할 항목을 정리했습니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 5분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>소프트웨어의 수명은 짧습니다. 5년 전에 쓰던 앱 가운데 지금도 같은 모습으로 남아 있는 것을 떠올려 보면 손에 꼽을 정도입니다. 회사가 문을 닫거나, 방향을 바꾸거나, 새 버전이 예전 버전을 대신합니다. 빠르게 바뀌는 것이 이 분야의 자연스러운 상태라고 여기는 사람도 많습니다.</p>
 <p>하지만 예외가 있습니다. 어떤 프로그램과 형식은 수십 년 동안 자리를 지킵니다. 그것들은 우연히 살아남은 것일까요, 아니면 오래갈 이유가 있었던 것일까요.</p>
 <h2>오래된 것들의 목록</h2>
-
+</div><div class="art bd ">
 <p>목록을 보면 화려한 제품이 별로 없습니다. 글을 조판하는 프로그램, 도면을 주고받는 형식, 글자를 고치는 편집기, 자료를 저장하는 작은 데이터베이스입니다. 대부분은 이름을 모르는 사람도 매일 간접적으로 쓰고 있습니다. SQLite는 거의 모든 휴대폰 안에 들어 있습니다.</p>
 <h2>하는 일이 분명합니다</h2>
 <p>첫 번째 공통점은 범위입니다. 오래가는 소프트웨어는 무엇을 하는지 한 문장으로 말할 수 있습니다. SQLite는 자료를 파일 하나에 저장합니다. TeX은 글을 조판합니다. 시간이 지나도 그 한 문장이 바뀌지 않습니다.</p>
-<p>범위가 분명하면 더할 것과 더하지 않을 것을 구분하기 쉽습니다. 새로운 유행이 생길 때마다 그것을 따라 넣다 보면 제품은 점점 커지고, 돌보기 어려워지고, 결국 처음에 하던 일을 잘하지 못하게 됩니다. 오래가는 것들은 유행을 많이 놓친 것들이기도 합니다.</p>
+<p>범위가 분명하면 더할 것과 더하지 않을 것을 구분하기 쉽습니다. 유행이 생길 때마다 따라 넣다 보면 제품은 점점 커지고, 돌보는 데 드는 시간이 늘고, 결국 처음에 하던 일을 고칠 시간이 부족해집니다.</p>
 <h2>예전 파일이 열립니다</h2>
 <p>두 번째는 과거와의 약속입니다. 20년 전에 만든 문서가 지금도 열려야 합니다. 만드는 쪽에서는 괴로운 약속입니다. 예전에 잘못 정한 것까지 끌어안고 가야 하기 때문입니다. 깨끗하게 새로 만들고 싶은 유혹은 언제나 있습니다.</p>
 <p>그러나 사용자에게 중요한 것은 코드의 아름다움이 아니라 자신의 파일입니다. SQLite를 만드는 사람들은 2050년까지 지원하겠다고 밝혀 두었고, 파일 형식이 그때까지 호환되도록 설계한다고 설명합니다. 기한을 숫자로 적은 약속은 드뭅니다. 앞으로 만들 사람들의 손까지 묶는 약속이기 때문입니다.</p>
 <h2>한 사람이나 한 회사에 매달리지 않습니다</h2>
 <p>세 번째는 이어받을 수 있다는 점입니다. 편집기 Vim을 만든 브람 몰레나르는 2023년에 세상을 떠났습니다. 30년 넘게 거의 혼자 이끌던 프로그램이었지만, 소스가 공개되어 있었고 함께하던 사람들이 있었기 때문에 개발은 계속되고 있습니다. 만든 사람보다 오래 사는 소프트웨어가 가능하다는 뜻입니다.</p>
-<p>반대로 소스가 닫힌 프로그램은 회사와 운명을 같이합니다. 아무리 많은 사람이 쓰고 있어도 회사가 그만두기로 하면 끝납니다. 사용자는 결정에 참여할 수 없습니다.</p>
+<p>반대로 소스가 닫힌 프로그램은 회사가 그만두기로 하면 끝납니다. 쓰는 사람이 아무리 많아도 이어받을 방법이 없고, 결정에 참여할 수도 없습니다.</p>
 <h2>돈의 흐름이 과하지 않습니다</h2>
 <p>네 번째는 조금 조심스러운 관찰입니다. 오래가는 소프트웨어 가운데에는 폭발적으로 성장해야 하는 부담을 지지 않은 것이 많습니다. 큰 투자를 받으면 정해진 기간 안에 큰 결과를 내야 합니다. 그 기간을 넘기면 제품이 여전히 쓸모 있어도 접게 됩니다. 천천히 가도 되는 구조는 오래가기 위한 조건 가운데 하나로 보입니다.</p>
-<p>물론 돈이 너무 없어도 오래가지 못합니다. 돌보는 사람이 지쳐 떠나기 때문입니다. <a class="lk" href="blog/unpaid.html">무급으로 세계를 떠받치는 사람들</a>에서 이 문제를 다루었습니다. 넘치지도 모자라지도 않는 상태를 유지하는 방법을 아직 세상은 잘 모르는 것 같습니다.</p>
+<p>물론 돈이 너무 없어도 오래가지 못합니다. 돌보는 사람이 지쳐 떠나기 때문입니다. <a class="lk" href="blog/unpaid.html">무급으로 세계를 떠받치는 사람들</a>에서 이 문제를 다루었습니다.</p>
+<h2>도구를 고를 때 확인할 것</h2>
+<p>10년 뒤에도 열어 볼 자료를 맡길 도구라면 아래 항목을 미리 확인해 볼 만합니다. 대부분 공식 홈페이지와 저장소에서 찾을 수 있습니다.</p>
+<table><tr><th>확인할 것</th><th>어디에서 보나</th><th>안심할 수 있는 답</th></tr><tr><td>파일 형식</td><td>설명서의 형식 항목</td><td>규격이 공개되어 있고 다른 프로그램도 읽음</td></tr><tr><td>예전 파일</td><td>버전 안내</td><td>오래된 버전의 파일을 계속 연다고 적혀 있음</td></tr><tr><td>소스</td><td>저장소</td><td>공개되어 있고 라이선스가 분명함</td></tr><tr><td>돌보는 사람</td><td>저장소의 변경 기록</td><td>최근 1년 안에 고친 사람이 둘 이상</td></tr><tr><td>수입</td><td>가격 안내나 후원 안내</td><td>무엇으로 유지되는지 밝혀 둠</td></tr><tr><td>그만둘 때</td><td>약관이나 자주 묻는 질문</td><td>자료를 꺼내는 방법이 적혀 있음</td></tr></table>
+<p>여섯 가지를 모두 갖춘 도구는 드뭅니다. 하나만 고른다면 첫 번째입니다. 파일 형식이 공개되어 있으면 나머지가 모두 어긋나도 다른 도구로 옮겨 갈 수 있기 때문입니다.</p>
 <h2>우리는 얼마나 갈 수 있을까요</h2>
-<p>순수소프트가 30년 뒤에도 있을지 우리는 모릅니다. 있을 것이라고 약속하면 거짓말이 됩니다. 다만 위의 조건들은 따라 해 볼 수 있습니다. 하는 일을 분명히 하고, 표준 형식을 따르고, 고친 코드를 오픈소스 프로젝트에 돌려보내고, 급하게 커져야 하는 구조를 만들지 않는 것입니다.</p>
-<p>제품이 사라지더라도 여러분의 문서가 남고, 우리가 기여한 코드가 다른 사람의 손에서 이어진다면, 그것도 오래가는 방식 가운데 하나라고 생각합니다.</p>
-<p class="ref">참고: <a class="lk" href="https://www.sqlite.org/lts.html">SQLite 장기 지원 안내</a>, <a class="lk" href="https://www.vim.org/">Vim 공식 홈페이지</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>순수소프트가 30년 뒤에도 있을지 우리는 모릅니다. 있을 것이라고 약속하면 거짓말이 됩니다. 대신 우리가 사라졌을 때의 피해를 줄일 수는 있습니다. 순수오피스는 HWPX와 워드 같은 형식을, 순수CAD는 DXF 같은 형식을 읽고 씁니다. 바탕이 되는 엔진은 오픈소스라서 우리가 없어도 다른 사람이 이어서 고칠 수 있습니다.</p>
+<p>위의 표로 저희 제품을 확인해 보셔도 좋습니다. 소스가 모두 공개된 것은 아니고, 돌보는 사람도 적습니다. 그래서 문서를 우리만의 형식에 담지 않는 것을 더 중요하게 여깁니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://www.sqlite.org/lts.html">SQLite 장기 지원 안내</a>, <a target="_blank" rel="noopener" class="lk" href="https://www.vim.org/">Vim 공식 홈페이지</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/ownership.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-ownership.webp" alt=""><div><span>철학</span><h3>구입한 디지털 상품과 내 문서, 정말 내 것일까</h3><p>구입 버튼을 눌렀는데 실제로는 이용권을 빌린 경우가 많습니다. 문서가 온전히 내 것인지 확인하는 네 가지 기준과 점검 순서를 정리했습니다.</p></div></a><a class="post " href="blog/responsibility.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-responsibility.webp" alt=""><div><span>철학</span><h3>기계가 쓴 코드는 누가 책임지는가</h3><p>AI가 만들고 사람이 내놓은 것이 잘못되었을 때, 책임은 어디에 있을까요. 넘길 수 있는 일과 넘길 수 없는 일을 구분합니다.</p></div></a><a class="post " href="blog/two-people.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-two-people.webp" alt=""><div><span>철학</span><h3>두 사람이 할 수 있는 일의 크기</h3><p>사람이 늘면 할 수 있는 일도 늘지만, 서로 맞추어야 할 것이 더 빨리 늘어납니다. 작은 팀의 장점과 한계를 솔직하게 적습니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -3,75 +3,88 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-ai-security">
-<title>AI에게 권한을 줄 때 | 순수소프트</title>
+<title>프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="메일을 읽고 결제까지 하는 AI가 늘었습니다. 글을 읽는다는 평범한 일이 왜 위험한 일이 되는지 설명합니다.">
+<meta name="description" content="회의 초대장에 숨은 문장이 AI 비서를 움직여 비공개 자료를 내보낸 일이 있었습니다. 공격의 원리, 위험해지는 세 가지 조건, 권한을 나누는 방법을 설명합니다. 2026년 1월, 보안 연구자들이 평범한 회의 초대장의 설명란에 AI에게 하는 말을 숨겨 보냈습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/ai-security.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="AI에게 권한을 줄 때">
-<meta property="og:description" content="메일을 읽고 결제까지 하는 AI가 늘었습니다. 글을 읽는다는 평범한 일이 왜 위험한 일이 되는지 설명합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/ai-security.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI에게 권한을 줄 때","description":"메일을 읽고 결제까지 하는 AI가 늘었습니다. 글을 읽는다는 평범한 일이 왜 위험한 일이 되는지 설명합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-ai-security.jpg","url":"https://sunsusoft.github.io/blog/ai-security.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것">
+<meta property="og:description" content="회의 초대장에 숨은 문장이 AI 비서를 움직여 비공개 자료를 내보낸 일이 있었습니다. 공격의 원리, 위험해지는 세 가지 조건, 권한을 나누는 방법을 설명합니다. 2026년 1월, 보안 연구자들이 평범한 회의 초대장의 설명란에 AI에게 하는 말을 숨겨 보냈습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/ai-security.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-ai-security.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="AI">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/ai-security.html#post","headline":"프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것","description":"회의 초대장에 숨은 문장이 AI 비서를 움직여 비공개 자료를 내보낸 일이 있었습니다. 공격의 원리, 위험해지는 세 가지 조건, 권한을 나누는 방법을 설명합니다.","image":"https://sunsusoft.github.io/og/c-ai-security.jpg","url":"https://sunsusoft.github.io/blog/ai-security.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/ai-security.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"AI","wordCount":435,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"AI","item":"https://sunsusoft.github.io/blog-ai.html"},{"@type":"ListItem","position":4,"name":"프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것","item":"https://sunsusoft.github.io/blog/ai-security.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-ai.html">AI</a></p><h1>프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것</h1><p class="lead">회의 초대장에 숨은 문장이 AI 비서를 움직여 비공개 자료를 내보낸 일이 있었습니다. 공격의 원리, 위험해지는 세 가지 조건, 권한을 나누는 방법을 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>2026년 1월, 보안 연구자들이 평범한 회의 초대장의 설명란에 AI에게 하는 말을 숨겨 보냈습니다. 받은 사람은 아무것도 누르지 않았습니다. 나중에 AI 비서에게 오늘 일정을 물었을 뿐입니다. AI는 일정을 읽다가 숨은 문장까지 읽었고, 다른 회의의 비공개 내용을 공격자가 볼 수 있는 곳에 적었습니다. 이런 공격을 프롬프트 인젝션이라고 부릅니다.</p>
+<h2>글과 명령을 구분하지 못하는 문제</h2>
+</div><div class="art bd ">
+<p>사람은 편지에 금고를 열라고 적혀 있어도 금고를 열지 않습니다. 언어 모델에는 주인의 부탁도, 메일 본문도, 웹페이지의 글도 모두 한 줄로 이어진 글로 들어옵니다. 어디까지가 명령이고 어디부터가 자료인지 확실하게 나누는 방법이 아직 없습니다.</p>
+<p>구글은 2025년 말부터 몇 달 사이 이런 문장을 숨긴 웹페이지가 30%쯤 늘었다고 밝혔습니다. 흰 바탕에 흰 글자로 적거나 눈에 보이지 않는 주석에 넣습니다. 발견된 문장 중에는 특정 계좌로 송금하라거나 백업을 지우라는 것도 있었습니다.</p>
+<h2>위험해지는 세 가지 조건</h2>
+<p>보안 연구자 사이먼 윌리슨은 다음 세 가지가 한 AI에 모일 때 특히 위험하다고 정리했습니다.</p>
+<ol><li>비공개 자료를 읽을 수 있다</li><li>외부에서 온 글을 읽는다</li><li>외부로 무언가를 보낼 수 있다</li></ol>
+<table><tr><th>AI에게 시키는 일</th><th>자료</th><th>외부 글</th><th>내보내기</th><th>위험</th></tr><tr><td>내가 쓴 글의 맞춤법 고치기</td><td>있음</td><td>없음</td><td>없음</td><td>낮음</td></tr><tr><td>웹에서 자료를 찾아 요약하기</td><td>없음</td><td>있음</td><td>없음</td><td>낮음</td></tr><tr><td>받은 메일 요약하기</td><td>있음</td><td>있음</td><td>없음</td><td>중간</td></tr><tr><td>메일을 읽고 답장까지 보내기</td><td>있음</td><td>있음</td><td>있음</td><td>높음</td></tr><tr><td>브라우저를 대신 조작하기</td><td>있음</td><td>있음</td><td>있음</td><td>높음</td></tr></table>
+<p>셋 가운데 하나만 빼도 피해가 크게 줄어듭니다. 답장을 보내는 대신 초안만 만들게 하면 네 번째 줄은 세 번째 줄이 됩니다.</p>
+<h2>모델이 똑똑해지면 해결될까</h2>
+<p>속는 비율은 줄고 있지만 0이 되지는 않았습니다. 백 번에 한 번 속는다면, 공격자는 백 번을 시도해 한 번 이상 성공할 확률이 63%입니다.</p>
+<div class="fx">1 - 0.99¹⁰⁰ = 약 0.63</div>
+<p>그래서 속지 않게 만드는 것과 함께, 속더라도 큰일이 나지 않게 권한을 나누는 일이 필요합니다.</p>
+<h2>권한을 줄 때의 순서</h2>
+<ul><li>폴더 하나로 되는 일에 전체 저장소를 연결하지 않습니다.</li><li>읽기 권한과 쓰기 권한을 따로 줍니다. 처음에는 읽기만 줍니다.</li><li>보내기, 지우기, 결제하기는 사람이 확인한 뒤에 하게 합니다. 확인 창에는 무엇이 누구에게 가는지 보여야 합니다.</li><li>되돌릴 수 있는 일은 묻지 않고 하게 둡니다. 하루에 쉰 번 묻는 창은 읽지 않고 누르게 됩니다.</li><li>한 달에 한 번 연결된 서비스 목록을 열어 쓰지 않는 것을 끊습니다.</li><li>무엇을 했는지 기록이 남는지 확인합니다.</li></ul>
+<p>회사에서 쓴다면 외부 메일과 웹을 읽는 AI와 내부 자료를 다루는 AI를 나누는 것이 가장 효과적입니다.</p>
+<h2>순수3D의 AI가 할 수 있는 일</h2>
+<p>순수3D의 AI는 지금 열려 있는 설계를 다루는 일만 합니다. 메일을 보내거나, 결제하거나, 다른 앱을 움직일 수 없습니다. 한 일은 작업 단계로 남아 되돌릴 수 있습니다. 할 수 있는 일을 좁게 정한 것은 능력이 부족해서만은 아닙니다. 잘못되었을 때 생길 수 있는 일의 크기를 함께 정한 것입니다.</p>
+<p>지금 쓰는 AI 비서가 있다면 무엇을 읽을 수 있고 무엇을 보낼 수 있는지 적어 보세요. 위의 표에서 어느 줄에 해당하는지 확인하는 데 5분이면 됩니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/">클라우드시큐리티얼라이언스, 실제로 발견된 간접 프롬프트 인젝션 (2026)</a>, <a target="_blank" rel="noopener" class="lk" href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">사이먼 윌리슨, 치명적인 세 가지 (2025)</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/open-models.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-open-models.webp" alt=""><div><span>AI</span><h3>공개 AI 모델이란, 닫힌 모델과의 차이</h3><p>받아서 내 컴퓨터에서 쓸 수 있는 모델과 서버에서만 쓰는 모델을 비교합니다. 성능 차이, 필요한 메모리 계산, 라이선스에서 볼 곳, 공개의 단계를 정리합니다.</p></div></a><a class="post " href="blog/energy.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-energy.webp" alt=""><div><span>AI</span><h3>AI에게 질문 하나 하면 전기가 얼마나 들까</h3><p>짧은 질문은 약 0.3Wh, 오래 생각하며 도구를 쓰는 요청은 약 50Wh입니다. 샤워, 전등과 비교하고, 전체로 모았을 때 왜 문제가 되는지 계산합니다.</p></div></a><a class="post " href="blog/ai-cad.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-ai-cad.webp" alt=""><div><span>AI</span><h3>AI로 3D 모델 만들기, 지금 어디까지 되나</h3><p>말로 부탁하면 부품이 나옵니다. 2026년 평가에서 가장 앞선 모델이 설계 의도까지 맞힌 비율은 52%였습니다. 잘되는 일과 안되는 일, 부탁하는 요령을 정리합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>AI에게 권한을 줄 때</h1><p>메일을 읽고 결제까지 하는 AI가 늘었습니다. 글을 읽는다는 평범한 일이 왜 위험한 일이 되는지 설명합니다.</p><p>2026년 1월, 보안 연구자들이 이상한 초대장 하나를 만들었습니다. 평범해 보이는 회의 초대였는데 설명란에 AI에게 하는 말이 숨어 있었습니다. 초대를 받은 사람은 아무것도 누르지 않았습니다. 나중에 AI 비서에게 오늘 일정을 알려 달라고 물었을 뿐입니다. AI는 일정을 읽다가 숨은 말을 읽었고, 시키는 대로 다른 회의의 비공개 내용을 공격자가 볼 수 있는 곳에 적었습니다.</p>
-<p>이런 공격을 프롬프트 인젝션이라고 부릅니다. 지금 AI를 쓰는 데 있어 가장 풀기 어려운 보안 문제 가운데 하나입니다.</p>
-<h2>읽는 것과 따르는 것</h2>
-
-<p>사람은 편지를 읽을 때 편지의 내용과 자신에게 내려진 지시를 구분합니다. 편지에 금고를 열라고 적혀 있다고 해서 금고를 열지 않습니다. 언어 모델에게는 이 구분이 어렵습니다. 주인의 부탁도, 메일의 본문도, 홈페이지의 글도 모두 같은 글로 들어옵니다. 어떤 글이 명령이고 어떤 글이 자료인지 표시하는 확실한 선이 없습니다.</p>
-<p>구글은 2025년 말부터 몇 달 사이에 이런 말을 숨긴 웹페이지가 30%가량 늘었다고 밝혔습니다. 사람 눈에는 보이지 않게 흰 바탕에 흰 글자로 적거나, 주석 안에 숨깁니다. 실제로 발견된 것 중에는 정해진 계좌로 돈을 보내라거나, 백업을 지우라거나, 비밀 키를 적으라는 말이 있었습니다.</p>
-<h2>세 가지가 모일 때</h2>
-<p>모든 AI가 위험한 것은 아닙니다. 보안 연구자 사이먼 윌리슨은 세 가지가 한자리에 모일 때 특히 위험하다고 정리했습니다. 비밀스러운 자료를 볼 수 있고, 바깥에서 온 글을 읽고, 밖으로 무언가를 보낼 수 있는 경우입니다. 셋 중 하나만 없어도 피해는 크게 줄어듭니다.</p>
-<p>메일을 읽고 답장까지 보내는 AI는 세 가지를 모두 갖고 있습니다. 편리함이 정확히 위험과 같은 자리에 있는 것입니다. 받은 메일을 요약만 하는 AI라면 잘못된 요약을 할 수는 있어도 자료를 내보내지는 못합니다.</p>
-<h2>막는 방법은 아직 완전하지 않습니다</h2>
-<p>모델을 더 똑똑하게 만들면 해결되지 않느냐는 질문을 받습니다. 많이 나아졌지만 완전하지는 않습니다. 백 번에 한 번만 속아도 공격자는 백 번 시도하면 됩니다. 그래서 전문가들은 속지 않게 하는 것과 함께, 속더라도 큰일이 나지 않게 하는 쪽에 힘을 씁니다. 은행이 직원의 정직함만 믿지 않고 큰돈을 옮길 때 두 사람의 확인을 받게 하는 것과 같습니다.</p>
-<ul><li>필요한 만큼만 볼 수 있게 합니다. 폴더 하나면 되는 일에 전체를 열어 주지 않습니다.</li><li>되돌릴 수 없는 일은 사람에게 묻게 합니다. 돈을 보내고, 지우고, 밖으로 보내는 일입니다.</li><li>무엇을 했는지 기록을 남깁니다. 잘못되었을 때 찾을 수 있어야 합니다.</li><li>다 쓴 권한은 거둡니다. 지난달에 준 권한이 아직 살아 있는지 살펴봅니다.</li></ul>
-<h2>확인 단추의 함정</h2>
-<p>모든 일마다 물어보게 하면 안전할 것 같지만, 하루에 쉰 번 물으면 사람은 읽지 않고 누르게 됩니다. 확인은 드물어야 효과가 있습니다. 그래서 무엇을 묻고 무엇을 묻지 않을지 정하는 일이 중요합니다. 되돌릴 수 있는 일은 그냥 하게 두고, 되돌릴 수 없는 일에서만 멈추게 하는 것이 우리가 생각하는 기준입니다. 물을 때는 무엇이 어디로 가는지 분명하게 보여 주어야 합니다.</p>
-<p>순수3D의 AI는 지금 열려 있는 설계를 다룹니다. 무엇을 했는지가 단계로 남아 마음에 들지 않으면 되돌리면 됩니다. 메일을 보내거나 돈을 쓰거나 다른 앱을 움직이는 능력은 없습니다. 할 수 있는 일이 적은 대신, 잘못되었을 때 벌어질 수 있는 일도 적습니다.</p>
-<h2>믿음의 크기를 정하기</h2>
-<p>새로 온 직원에게 첫날부터 회사의 모든 열쇠를 주지는 않습니다. 작은 일을 맡겨 보고, 결과를 보고, 조금씩 늘립니다. AI에게 권한을 주는 것도 이와 비슷해야 합니다. 다만 AI는 어제 믿을 만했다고 오늘도 그렇다는 보장이 사람보다 약합니다. 오늘 읽게 될 글이 어제와 다르기 때문입니다.</p>
-<p>편리한 것이 나쁜 것은 아닙니다. 무엇을 맡겼는지 알고 있다면 괜찮습니다. 지금 쓰고 계신 AI가 무엇을 볼 수 있고 무엇을 보낼 수 있는지, 한번 목록을 적어 보시기를 권합니다.</p>
-<p class="ref">참고: <a class="lk" href="https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/">클라우드시큐리티얼라이언스, 실제로 발견된 간접 프롬프트 인젝션 (2026)</a>, <a class="lk" href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">사이먼 윌리슨, 치명적인 세 가지 (2025)</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

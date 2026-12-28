@@ -3,77 +3,92 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-report">
-<title>좋은 버그 보고서 | 순수소프트</title>
+<title>버그 보고서 쓰는 법과 바로 쓰는 양식 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="고장 났다는 한 줄과 고칠 수 있는 보고서 사이에는 큰 차이가 있습니다. 받는 사람의 자리에서 무엇이 필요한지 적어 봅니다.">
+<meta name="description" content="고장 났다는 한 줄과 바로 고칠 수 있는 보고서의 차이는 재현 순서에 있습니다. 여섯 줄 양식, 문제를 작게 줄이는 방법, 개인 정보를 빼는 방법을 설명합니다. 안 돼요라는 제보를 받으면 개발자는 어떤 기기에서 무엇을 하다가 어떻게 되었는지 되물어야 합니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/report.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="좋은 버그 보고서">
-<meta property="og:description" content="고장 났다는 한 줄과 고칠 수 있는 보고서 사이에는 큰 차이가 있습니다. 받는 사람의 자리에서 무엇이 필요한지 적어 봅니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/report.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"좋은 버그 보고서","description":"고장 났다는 한 줄과 고칠 수 있는 보고서 사이에는 큰 차이가 있습니다. 받는 사람의 자리에서 무엇이 필요한지 적어 봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-report.jpg","url":"https://sunsusoft.github.io/blog/report.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="버그 보고서 쓰는 법과 바로 쓰는 양식">
+<meta property="og:description" content="고장 났다는 한 줄과 바로 고칠 수 있는 보고서의 차이는 재현 순서에 있습니다. 여섯 줄 양식, 문제를 작게 줄이는 방법, 개인 정보를 빼는 방법을 설명합니다. 안 돼요라는 제보를 받으면 개발자는 어떤 기기에서 무엇을 하다가 어떻게 되었는지 되물어야 합니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/report.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-report.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="버그 보고서 쓰는 법과 바로 쓰는 양식">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="오픈소스">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/report.html#post","headline":"버그 보고서 쓰는 법과 바로 쓰는 양식","description":"고장 났다는 한 줄과 바로 고칠 수 있는 보고서의 차이는 재현 순서에 있습니다. 여섯 줄 양식, 문제를 작게 줄이는 방법, 개인 정보를 빼는 방법을 설명합니다.","image":"https://sunsusoft.github.io/og/c-report.jpg","url":"https://sunsusoft.github.io/blog/report.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/report.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"오픈소스","wordCount":447,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"오픈소스","item":"https://sunsusoft.github.io/blog-open.html"},{"@type":"ListItem","position":4,"name":"버그 보고서 쓰는 법과 바로 쓰는 양식","item":"https://sunsusoft.github.io/blog/report.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-open.html">오픈소스</a></p><h1>버그 보고서 쓰는 법과 바로 쓰는 양식</h1><p class="lead">고장 났다는 한 줄과 바로 고칠 수 있는 보고서의 차이는 재현 순서에 있습니다. 여섯 줄 양식, 문제를 작게 줄이는 방법, 개인 정보를 빼는 방법을 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>안 돼요라는 제보를 받으면 개발자는 어떤 기기에서 무엇을 하다가 어떻게 되었는지 되물어야 합니다. 답을 주고받는 데 며칠이 걸립니다. 순서가 적힌 보고서를 받으면 같은 날 고치기도 합니다. 글을 잘 쓰는 것과는 관계가 없습니다.</p>
+<h2>같은 문제를 전하는 세 가지 글</h2>
+</div><div class="art bd ">
+<p>세 번째 글은 두 번째보다 짧습니다. 차이는 받은 사람이 그대로 따라 해 볼 수 있는가에 있습니다.</p>
+<h2>여섯 줄 양식</h2>
+<p>그대로 복사해 채우시면 됩니다.</p>
+<ol><li>하려던 일: 표를 합쳐서 저장하려고 했습니다.</li><li>순서: 새 문서, 3줄 3칸 표 넣기, 첫 줄 합치기, 저장, 다시 열기</li><li>기대한 결과: 선이 그대로 있음</li><li>실제 결과: 합친 칸의 아래 선이 사라짐</li><li>기기와 버전: 휴대폰 모델, 운영체제 버전, 앱 버전</li><li>빈도: 언제나 / 가끔 / 한 번뿐</li></ol>
+<p>3번과 4번을 나누어 적는 것이 중요합니다. 개발자가 그것을 올바른 동작으로 알고 있을 수 있기 때문입니다. 그렇다면 고칠 것은 코드가 아니라 설계나 설명입니다. 원인을 짐작했다면 글꼴 때문인 것 같습니다처럼 짐작이라고 표시해 주세요.</p>
+<h2>문제를 작게 줄이기</h2>
+<p>100쪽 문서에서 표 하나가 깨진다면 절반씩 지워 봅니다. 앞의 50쪽을 지워도 깨지면 문제는 뒤에 있습니다. 100쪽은 일곱 번이면 한 쪽까지 좁혀집니다.</p>
+<div class="fx">100, 50, 25, 13, 7, 4, 2, 1쪽</div>
+<p>작은 파일로 같은 문제를 일으킬 수 있으면 원인은 거의 찾은 것이나 다름없습니다. 화면을 녹화할 수 있다면 앱을 여는 순간부터 문제가 보일 때까지 30초 안으로 찍는 것이 긴 설명보다 낫습니다.</p>
+<h2>가끔 일어나는 문제</h2>
+<p>언제나 일어나지 않는 문제는 고치기 어렵습니다. 이럴 때는 순서 대신 조건을 적습니다.</p>
+<table><tr><th>적을 것</th><th>예</th></tr><tr><td>시각</td><td>오늘 오후 3시 20분쯤</td></tr><tr><td>그 직전에 한 일</td><td>전화를 받고 돌아옴</td></tr><tr><td>저장 공간과 배터리</td><td>남은 공간 1GB, 절전 모드 켜짐</td></tr><tr><td>파일의 크기와 출처</td><td>48MB, 메신저로 받음</td></tr><tr><td>다시 했을 때</td><td>앱을 껐다 켜니 됨</td></tr></table>
+<h2>개인 정보를 빼는 방법</h2>
+<p>문서가 깨지는 문제는 그 문서가 있어야 고칠 수 있지만, 문서에는 이름과 금액이 들어 있습니다. 공개 게시판에 올린 파일은 누구나 받을 수 있습니다. 사본을 만들어 이름은 가나다로, 숫자는 1로 바꾼 뒤에도 문제가 남아 있는지 확인하고 그 사본을 보냅니다. 화면 사진에서는 알림과 연락처를 가립니다.</p>
+<p>순수소프트도 다른 오픈소스에 문제를 알릴 때 사용자에게 받은 문서를 그대로 전하지 않습니다. 같은 문제를 일으키는 빈 문서를 새로 만들어 보냅니다.</p>
+<h2>AI로 쓴 보고서</h2>
+<p>널리 쓰이는 통신 도구 curl은 보안 결함을 찾은 사람에게 상금을 주던 제도를 2026년 1월 31일에 끝냈습니다. 예전에는 보고의 15% 이상이 실제 결함이었는데 2025년부터 5% 아래로 떨어졌습니다. AI가 만든 그럴듯한 보고서가 쏟아져 확인하는 데 드는 노력을 감당할 수 없었기 때문입니다.</p>
+<p>AI로 문장을 다듬거나 번역하는 것은 괜찮습니다. 보내기 전에 적힌 순서를 직접 한 번 따라 해서 정말 그 문제가 일어나는지 확인하면 됩니다. 확인하지 못했다면 확인하지 못했다고 적습니다.</p>
+<h2>보내기 전에</h2>
+<p>이미 알려진 문제인지 저장소에서 검색해 보고, 있다면 새 글 대신 내 환경을 덧붙입니다. 여러 문제는 한 글에 하나씩 나눕니다. 보안 결함은 공개 게시판이 아니라 저장소의 보안 신고 창구나 메일로 보냅니다.</p>
+<p>순수소프트의 앱에 관한 문제는 여섯 줄 가운데 아는 만큼만 채워 메일로 보내 주셔도 됩니다. 한 줄뿐이어도 문제를 찾는 데 도움이 됩니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">다니엘 스텐베리, curl 버그 상금 제도의 끝 (2026)</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/worm.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-worm.webp" alt=""><div><span>오픈소스</span><h3>npm 웜 사건으로 보는 의존성 관리</h3><p>2026년 8월 400개가 넘는 npm 꾸러미가 스스로 퍼지는 악성 코드에 감염되었습니다. 어떻게 퍼졌는지, 새 버전을 며칠 기다리는 설정을 어떻게 켜는지 정리합니다.</p></div></a><a class="post " href="blog/pay.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-pay.webp" alt=""><div><span>오픈소스</span><h3>오픈소스를 후원하는 방법과 알맞은 금액</h3><p>개인 후원, 재단, 의존 관계에 따른 분배, 일 맡기기의 차이를 비교합니다. 회사 예산으로 처리하는 방법과 설득에 쓸 수 있는 자료도 함께 정리했습니다.</p></div></a><a class="post " href="blog/registry.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-registry.webp" alt=""><div><span>오픈소스</span><h3>npm과 PyPI는 누가 운영하는가</h3><p>2026년에 약 10조 번의 내려받기가 일어나는 꾸러미 저장소는 대부분 기부로 움직입니다. 비용이 어디에서 생기는지, 쓰는 쪽이 줄일 수 있는 부담은 무엇인지 정리합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>좋은 버그 보고서</h1><p>고장 났다는 한 줄과 고칠 수 있는 보고서 사이에는 큰 차이가 있습니다. 받는 사람의 자리에서 무엇이 필요한지 적어 봅니다.</p><p>안 돼요라고 적힌 메일을 받으면 우리는 두 가지 마음이 듭니다. 먼저 미안합니다. 쓰는 분이 답답했을 것입니다. 그리고 막막합니다. 무엇이 안 되는지, 어떤 파일인지, 어떤 휴대폰인지 알 수 없으니 다시 여쭈어야 하고, 답을 기다리는 동안 며칠이 지나갑니다.</p>
-<p>오픈소스 관리자의 받은편지함에는 이런 글이 수백 통씩 쌓입니다. 보고서를 잘 쓰는 것은 예의이기도 하지만, 내 문제가 가장 빨리 고쳐지는 방법이기도 합니다.</p>
-<h2>같은 문제를 전하는 세 가지 방법</h2>
-
-<p>마지막 보고서를 받으면 만드는 사람은 바로 일을 시작할 수 있습니다. 긴 글이 아닙니다. 오히려 두 번째보다 짧습니다. 차이는 길이가 아니라 따라 해 볼 수 있는가에 있습니다.</p>
-<h2>따라 할 수 있게</h2>
-<p>버그를 고치는 일의 절반은 눈앞에서 같은 일이 일어나게 하는 것입니다. 한번 재현되면 원인을 찾는 것은 시간문제입니다. 재현되지 않으면 아무리 뛰어난 사람도 어두운 방에서 물건을 찾는 것과 같습니다. 그래서 가장 중요한 것은 순서입니다. 무엇을 열고, 무엇을 누르고, 그다음에 어떻게 되었는지 차례로 적습니다.</p>
-<p>문제가 일어나는 가장 작은 경우를 찾아 주시면 더할 나위 없습니다. 100쪽짜리 문서에서 표가 깨진다면, 그 표만 남기고 다 지운 다음에도 깨지는지 봅니다. 지우다 보면 스스로 원인을 찾게 되는 경우도 많습니다.</p>
-<h2>기대한 것과 일어난 것</h2>
-<p>두 가지를 나누어 적는 것이 도움이 됩니다. 이렇게 될 줄 알았는데 이렇게 되었다고 적으면 됩니다. 당연해 보여도 적어야 하는 이유가 있습니다. 만든 사람은 그것이 맞는 동작이라고 생각하고 있을 수 있기 때문입니다. 그렇다면 고쳐야 할 것은 코드가 아니라 설명이나 설계입니다.</p>
-<p>짐작은 짐작이라고 적어 주시면 좋습니다. 글꼴 때문인 것 같습니다라는 말은 도움이 되지만, 글꼴 때문입니다라고 적으면 받는 사람이 엉뚱한 곳을 먼저 보게 됩니다.</p>
-<h2>비밀이 들어 있지 않게</h2>
-<p>문서가 깨지는 문제는 그 문서가 있어야 고칠 수 있습니다. 그런데 문서에는 이름과 금액과 주소가 들어 있습니다. 공개된 게시판에 올리면 누구나 받을 수 있습니다. 그래서 내용을 바꾼 견본을 만들어 주시면 가장 좋습니다. 이름을 가나다로 바꾸고, 숫자를 1로 바꾸어도 문제가 그대로라면 그것을 보내면 됩니다.</p>
-<p>우리가 다른 프로젝트에 문제를 알릴 때도 이렇게 합니다. 사용자에게 받은 문서를 그대로 전하지 않고, 같은 문제를 일으키는 빈 문서를 새로 만들어 보냅니다. 시간이 더 걸리지만 당연한 일입니다.</p>
-<h2>AI가 쓴 보고서</h2>
-<p>2025년부터 관리자들은 새로운 종류의 보고서에 시달리고 있습니다. AI에게 코드의 문제를 찾아 달라고 하고, 나온 결과를 확인하지 않고 보내는 것입니다. 형식은 완벽하고 문장은 정중한데 문제가 실제로 없습니다. 널리 쓰이는 프로그램 curl은 보안 문제를 찾아 준 사람에게 상금을 주던 제도를 2026년 1월에 끝냈습니다. 받은 보고 가운데 실제 문제였던 것이 5%도 되지 않았기 때문입니다.</p>
-<p>AI를 써서 보고서를 다듬는 것은 좋습니다. 우리도 영어로 쓸 때 도움을 받습니다. 보내기 전에 한 번은 직접 해 보고, 정말로 그렇게 되는지 눈으로 보아야 합니다. 보고서의 값어치는 문장이 아니라 직접 겪었다는 데 있습니다.</p>
-<h2>짧은 양식</h2>
-<p>어떻게 써야 할지 막막하실 때 이대로 채우시면 됩니다.</p>
-<ol><li>무엇을 하려고 했나요.</li><li>어떤 순서로 했나요.</li><li>어떻게 될 줄 알았나요.</li><li>실제로는 어떻게 되었나요.</li><li>어떤 기기와 어떤 버전인가요.</li><li>언제나 그런가요, 가끔 그런가요.</li></ol>
-<p>순수소프트의 앱에서 문제를 발견하시면 이 여섯 줄로 메일을 보내 주시기 바랍니다. 모든 칸을 채우지 못해도 괜찮습니다. 안 돼요 한 줄이라도 우리는 고맙게 읽습니다. 다만 여섯 줄이 있으면 고친 소식을 훨씬 빨리 들려 드릴 수 있습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

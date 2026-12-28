@@ -4,6 +4,7 @@
 import { Page, engine, paintItem, fontOf } from './typeset.js';
 import { SITE } from './sitecss.js';
 import { PICS } from './pics.js';
+import { real } from './posts.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const TILE = 480, REACH = 130, PAD = 90;
@@ -15,10 +16,13 @@ a{outline-offset:3px}a:focus-visible{outline:3px solid #bfe9ff}
 :host(.lite) .src img{opacity:0}:host(.sunk) .tiles{opacity:0}
 .tiles{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tiles canvas{position:absolute;left:0;width:100%}`;
 export const flows = new Set();
+// 다른 페이지 안에 끼워 넣었을 때는 주소를 바꿀 수 없으므로 #주소를 그대로 씁니다
+export const framed = window.top !== window;
 
 export class Flow {
   constructor(el, html, o = {}) {
     this.el = el; this.o = o; this.moved = new Map(); this.zoom = new Map(); this.tiles = []; this.ac = new AbortController();
+    if (!el.shadowRoot) el.replaceChildren(); // 미리 담아 둔 정적인 글은 여기서 물러납니다
     this.root = el.shadowRoot || el.attachShadow({ mode: 'open' });
     this.again = () => { this.dirtyAll = true; this.wake(); };
     this.ptr = { on: false }; flows.add(this); this.set(html);
@@ -30,11 +34,15 @@ export class Flow {
     this.ro = new ResizeObserver(() => { const w = Math.round(el.clientWidth); if (w && w !== this.w) this.layout(); }); this.ro.observe(el);
     engine.then(() => { if (!this.dead) { this.live = true; this.apply(); } }).catch(() => {});
   }
+  get cls() { const c = this.o.cls; return (typeof c === 'function' ? c() : c) || ''; } // 화면 폭에 따라 글 크기가 바뀌는 글은 함수를 넘깁니다
   set(html) {
+    this.given = html; this.kind = this.cls;
+    if (!framed) html = real(html);
     html = html.replace(/<a (class="[^"]*" )?href="http/g, '<a target="_blank" rel="noopener" $1href="http');
-    this.html = `<style>${SITE}</style><body style="margin:0"><div class="src ${this.o.cls || ''}">${html}</div></body>`;
+    this.html = `<style>${SITE}</style><body style="margin:0"><div class="src ${this.kind}">${html}</div></body>`;
     const sized = html.replace(/src="([^"]+)"/g, (m, s) => PICS[s] ? `loading="lazy" width="${PICS[s][0]}" height="${PICS[s][1]}" ${m}` : m);
-    this.root.innerHTML = `<style>${SITE}${LAYER}</style><div class="tiles" aria-hidden="true"></div><div class="src ${this.o.cls || ''}">${sized}</div>`;
+    this.root.innerHTML = `<style>${SITE}${LAYER}</style><div class="tiles" aria-hidden="true"></div><div class="src ${this.kind}">${sized}</div>`;
+    if (this.ink) this.root.querySelector('.src').style.color = this.ink;
     this.box = this.root.querySelector('.tiles'); this.page?.close(); this.page = null; this.tiles = [];
     if (this.live) this.apply();
   }
@@ -45,6 +53,7 @@ export class Flow {
   layout() {
     if (!this.live || this.dead) return;
     const w = Math.round(this.el.clientWidth); if (!w) return;
+    if (this.cls !== this.kind) { this.set(this.given); return; }
     this.w = w; if (this.page) this.page.layout(w); else this.page = new Page(this.html, w);
     this.el.style.height = this.page.h + 'px';
     this.io?.disconnect(); this.box.replaceChildren(); this.moved.clear();

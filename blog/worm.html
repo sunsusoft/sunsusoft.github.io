@@ -3,75 +3,86 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-worm">
-<title>의존성이라는 위험 | 순수소프트</title>
+<title>npm 웜 사건으로 보는 의존성 관리 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="우리가 고른 부품은 열 개인데 실제로 들어온 것은 수백 개입니다. 2026년 여름의 사건으로 이 구조의 약한 곳을 들여다봅니다.">
+<meta name="description" content="2026년 8월 400개가 넘는 npm 꾸러미가 스스로 퍼지는 악성 코드에 감염되었습니다. 어떻게 퍼졌는지, 새 버전을 며칠 기다리는 설정을 어떻게 켜는지 정리합니다. 2026년 8월, npm 저장소의 꾸러미 400개 이상이 악성 코드에 감염되었습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/worm.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="의존성이라는 위험">
-<meta property="og:description" content="우리가 고른 부품은 열 개인데 실제로 들어온 것은 수백 개입니다. 2026년 여름의 사건으로 이 구조의 약한 곳을 들여다봅니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/worm.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"의존성이라는 위험","description":"우리가 고른 부품은 열 개인데 실제로 들어온 것은 수백 개입니다. 2026년 여름의 사건으로 이 구조의 약한 곳을 들여다봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-worm.jpg","url":"https://sunsusoft.github.io/blog/worm.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="npm 웜 사건으로 보는 의존성 관리">
+<meta property="og:description" content="2026년 8월 400개가 넘는 npm 꾸러미가 스스로 퍼지는 악성 코드에 감염되었습니다. 어떻게 퍼졌는지, 새 버전을 며칠 기다리는 설정을 어떻게 켜는지 정리합니다. 2026년 8월, npm 저장소의 꾸러미 400개 이상이 악성 코드에 감염되었습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/worm.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-worm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="npm 웜 사건으로 보는 의존성 관리">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="오픈소스">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/worm.html#post","headline":"npm 웜 사건으로 보는 의존성 관리","description":"2026년 8월 400개가 넘는 npm 꾸러미가 스스로 퍼지는 악성 코드에 감염되었습니다. 어떻게 퍼졌는지, 새 버전을 며칠 기다리는 설정을 어떻게 켜는지 정리합니다.","image":"https://sunsusoft.github.io/og/c-worm.jpg","url":"https://sunsusoft.github.io/blog/worm.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/worm.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"오픈소스","wordCount":393,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"오픈소스","item":"https://sunsusoft.github.io/blog-open.html"},{"@type":"ListItem","position":4,"name":"npm 웜 사건으로 보는 의존성 관리","item":"https://sunsusoft.github.io/blog/worm.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-open.html">오픈소스</a></p><h1>npm 웜 사건으로 보는 의존성 관리</h1><p class="lead">2026년 8월 400개가 넘는 npm 꾸러미가 스스로 퍼지는 악성 코드에 감염되었습니다. 어떻게 퍼졌는지, 새 버전을 며칠 기다리는 설정을 어떻게 켜는지 정리합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>2026년 8월, npm 저장소의 꾸러미 400개 이상이 악성 코드에 감염되었습니다. 마이크로소프트는 이 사건에 ChainDrop이라는 이름을 붙였습니다. 감염된 것에는 keyv, flat-cache, cache-manager처럼 직접 고른 적은 없어도 많은 프로젝트에 이미 들어 있는 부품이 포함되었습니다.</p>
+<h2>감염이 퍼진 방법</h2>
+<ol><li>감염된 꾸러미를 설치하면 설치 전에 자동으로 실행되는 스크립트가 돕니다.</li><li>스크립트는 개발자 컴퓨터와 자동화 서버에서 npm과 GitHub의 토큰, 클라우드 열쇠, SSH 열쇠를 찾습니다.</li><li>훔친 토큰으로 그 개발자가 관리하는 다른 꾸러미를 내려받아 자신을 넣고, 버전을 하나 올려 다시 올립니다.</li><li>그것을 설치한 사람에게서 같은 일이 되풀이됩니다.</li></ol>
+<p>사람이 하나하나 공격하지 않아도 퍼진다는 점에서 이전의 사건들과 다릅니다. 정식 배포 경로를 통해 올라간 버전은 출처 증명까지 정상으로 보일 수 있었습니다.</p>
+<h2>고른 것보다 많이 들어옵니다</h2>
+</div><div class="art bd ">
+<p>직접 고른 부품이 열 개여도 실제로 설치되는 것은 수백 개입니다. 부품도 다른 부품에 기대고 있기 때문입니다. 내 프로젝트의 숫자는 npm ls --all이나 pip list로 확인할 수 있습니다. 사고 소식을 들었을 때 가장 먼저 필요한 것도 이 목록입니다.</p>
+<h2>새 버전을 며칠 기다리기</h2>
+<p>보안을 위해 늘 최신 버전을 쓰라고 배웠지만, 이런 공격에서는 최신 버전이 바로 악성 코드입니다. 공급망 공격 열 건을 살펴본 한 조사에서는 여덟 건이 일주일 안에 발견되어 내려갔습니다. 올라온 지 7일이 지난 버전만 받도록 했다면 대부분 피할 수 있었다는 뜻입니다.</p>
+</div><div class="art bd ">
+<p>2025년 가을부터 이 설정이 여러 도구에 들어왔습니다.</p>
+<table><tr><th>도구</th><th>설정 이름</th><th>들어간 버전</th></tr><tr><td>pnpm</td><td>minimumReleaseAge</td><td>10.16</td></tr><tr><td>Yarn</td><td>npmMinimalAgeGate</td><td>4.10</td></tr><tr><td>Bun</td><td>minimumReleaseAge</td><td>1.3</td></tr><tr><td>npm</td><td>min-release-age</td><td>11.10</td></tr><tr><td>uv</td><td>exclude-newer</td><td>0.9.17부터 기간으로 지정</td></tr><tr><td>pip</td><td>uploaded-prior-to</td><td>26.0</td></tr></table>
+<p>도구마다 숫자의 단위가 분이기도 하고 날이기도 하므로 설명서를 확인하고 적어야 합니다. 이미 공격에 쓰이고 있는 결함을 고친 버전은 예외로 두고 바로 받습니다.</p>
+<h2>함께 해 둘 일</h2>
+<ul><li>잠금 파일로 버전을 고정하고, 자동화 서버에서는 잠금 파일대로만 설치합니다. npm이라면 npm install 대신 npm ci를 씁니다.</li><li>설치 스크립트를 기본으로 막고 필요한 꾸러미만 허용합니다.</li><li>배포에 쓰는 토큰은 기간이 짧고 권한이 좁은 것으로 바꿉니다.</li><li>배포용 열쇠가 있는 컴퓨터와 새 꾸러미를 시험하는 환경을 나눕니다.</li><li>감염된 버전을 설치했다면 지우는 것으로 끝내지 않고, 깨끗한 컴퓨터에서 모든 열쇠를 새로 발급합니다.</li></ul>
+<h2>모두 직접 만들면 안전할까</h2>
+<p>그렇지 않습니다. 널리 쓰이는 압축 라이브러리는 수많은 사람이 수십 년 동안 결함을 찾아 준 코드입니다. 두 사람이 새로 만든 것이 그보다 안전할 가능성은 낮습니다. 암호, 압축, 파일 형식 해석처럼 어렵고 위험한 것은 검증된 것을 쓰고, 열 줄이면 되는 작은 일에는 부품을 넣지 않는 것이 순수소프트의 기준입니다. AI 덕분에 작은 기능을 직접 쓰는 비용이 줄어 이 기준을 지키기도 쉬워졌습니다.</p>
+<p>사용한 오픈소스의 이름과 라이선스는 앱 안과 <a class="lk" href="open-source.html">이 홈페이지</a>에 적어 둡니다. 라이선스를 지키기 위한 목록이지만, 사고가 났을 때 해당되는지 확인하는 데도 쓰입니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">마이크로소프트, ChainDrop 분석 (2026.8)</a>, <a target="_blank" rel="noopener" class="lk" href="https://nesbitt.io/2026/03/04/package-managers-need-to-cool-down.html">앤드루 네스빗, 꾸러미 관리자의 대기 기간 설정 (2026)</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/pay.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-pay.webp" alt=""><div><span>오픈소스</span><h3>오픈소스를 후원하는 방법과 알맞은 금액</h3><p>개인 후원, 재단, 의존 관계에 따른 분배, 일 맡기기의 차이를 비교합니다. 회사 예산으로 처리하는 방법과 설득에 쓸 수 있는 자료도 함께 정리했습니다.</p></div></a><a class="post " href="blog/registry.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-registry.webp" alt=""><div><span>오픈소스</span><h3>npm과 PyPI는 누가 운영하는가</h3><p>2026년에 약 10조 번의 내려받기가 일어나는 꾸러미 저장소는 대부분 기부로 움직입니다. 비용이 어디에서 생기는지, 쓰는 쪽이 줄일 수 있는 부담은 무엇인지 정리합니다.</p></div></a><a class="post " href="blog/xz.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-xz.webp" alt=""><div><span>오픈소스</span><h3>xz 백도어 사건으로 보는 공급망 공격</h3><p>2024년 3월, 거의 모든 리눅스에 들어가는 압축 도구에서 백도어가 발견되었습니다. 2년 반에 걸친 공격의 순서와, 저장소에는 없던 코드가 배포 파일에 들어간 방법을 정리합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>의존성이라는 위험</h1><p>우리가 고른 부품은 열 개인데 실제로 들어온 것은 수백 개입니다. 2026년 여름의 사건으로 이 구조의 약한 곳을 들여다봅니다.</p><p>2026년 8월, 자바스크립트 저장소 npm에서 스스로 퍼지는 악성 코드가 발견되었습니다. 마이크로소프트의 분석에 따르면 400개가 넘는 꾸러미가 감염되었고, 그 안에는 수많은 프로그램이 이름도 모른 채 쓰고 있는 작은 부품들이 있었습니다. 방법은 단순하고 무서웠습니다. 감염된 부품을 설치하면 개발자의 컴퓨터에서 열쇠를 훔치고, 그 열쇠로 그 개발자가 관리하는 다른 부품에 자기 자신을 넣어 다시 올립니다.</p>
-<p>사람이 하나하나 공격한 것이 아닙니다. 부품이 부품을 감염시켰습니다.</p>
-<h2>고른 것과 딸려 온 것</h2>
-<p>프로그램 하나를 만들 때 직접 고르는 부품은 많지 않습니다. 그런데 부품도 다른 부품으로 만들어져 있습니다. 하나를 넣으면 그것이 기대고 있는 것들이 함께 들어오고, 그것들이 기대는 것이 또 들어옵니다.</p>
-
-<p>전체를 받치고 있는 아주 작은 부품 하나가 흔들리면 위에 있는 모든 것이 흔들립니다. 문제는 쓰는 사람이 그 작은 부품의 이름을 모른다는 것입니다. 사고가 난 뒤에야 우리도 그걸 쓰고 있었느냐고 묻게 됩니다.</p>
-<h2>빠른 것이 약점이 될 때</h2>
-<p>많은 팀이 부품을 언제나 가장 새로운 버전으로 자동으로 올립니다. 보안을 위해 좋은 습관이라고 배웠습니다. 알려진 결함이 고쳐진 버전을 빨리 쓰는 것은 맞는 말입니다. 그런데 이번 같은 공격에서는 새 버전이 바로 악성 코드였습니다. 가장 부지런한 팀이 가장 먼저 감염되었습니다.</p>
-<p>그래서 요즘은 새로 나온 버전을 며칠 묵혔다가 받는 방법을 권합니다. 대부분의 악성 코드는 올라온 지 몇 시간에서 며칠 안에 발견됩니다. 그동안 기다리는 것만으로 큰 부분을 피할 수 있습니다.</p>
-
-<p>급한 보안 수정은 예외로 빨리 받아야 합니다. 서두를 것과 기다릴 것을 구분하는 일이 필요해졌습니다.</p>
-<h2>쓸 수 있는 방법들</h2>
-<ul><li>버전을 고정합니다. 어제 만든 것과 오늘 만든 것에 같은 부품이 들어가야 합니다.</li><li>새 버전은 며칠 기다립니다. 많은 도구에 이미 그런 설정이 있습니다.</li><li>설치할 때 저절로 실행되는 코드를 막습니다. 이번 공격도 이 문으로 들어왔습니다.</li><li>목록을 가지고 있습니다. 무엇이 들어 있는지 알아야 사고가 났을 때 몇 분 안에 답할 수 있습니다.</li><li>줄입니다. 열 줄이면 되는 일에 부품을 넣지 않습니다.</li></ul>
-<p>마지막 방법은 AI 덕분에 쉬워졌습니다. 예전에는 작은 기능 하나도 남이 만든 것을 가져오는 편이 빨랐습니다. 이제는 필요한 만큼만 직접 만드는 비용이 많이 줄었습니다. 물론 암호처럼 직접 만들면 안 되는 것도 있습니다. 작고 단순한 것은 직접, 어렵고 위험한 것은 오래 검증된 것을 쓰는 것이 우리의 기준입니다.</p>
-<h2>다시 만드는 것의 값</h2>
-<p>그렇다면 모든 것을 직접 만들면 안전할까요. 그렇지 않습니다. 우리가 만든 코드는 우리만 봅니다. 널리 쓰이는 부품은 수많은 사람이 쓰면서 결함을 찾아 줍니다. 두 사람이 만든 압축 프로그램보다 30년 동안 전 세계가 쓴 압축 프로그램이 훨씬 믿을 만합니다. 의존성은 위험이면서 동시에 우리가 여기까지 온 까닭입니다.</p>
-<p>그래서 이 문제의 답은 의존하지 않는 것이 아니라, 누구에게 기대고 있는지 아는 것이라고 생각합니다. 사람 사이에서도 그렇습니다. 기대는 것이 나쁜 것이 아니라 기대고 있다는 사실을 모르는 것이 위험합니다.</p>
-<p>순수소프트는 사용한 것의 목록을 앱 안과 <a class="lk" href="./#open-source">이 홈페이지</a>에 적어 두고 있습니다. 법이 정한 의무이기도 하지만, 적는 동안 우리가 무엇 위에 서 있는지 다시 보게 됩니다. 그 목록이 이해할 수 있는 길이로 남아 있는 것, 작은 팀이 지킬 수 있는 가장 좋은 보안 가운데 하나라고 생각합니다.</p>
-<p class="ref">참고: <a class="lk" href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">마이크로소프트, ChainDrop 분석 (2026.8)</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

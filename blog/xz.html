@@ -3,74 +3,84 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-xz">
-<title>신뢰를 노린 공격 | 순수소프트</title>
+<title>xz 백도어 사건으로 보는 공급망 공격 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="2024년 봄, 거의 모든 리눅스 서버로 통하는 뒷문이 열릴 뻔했습니다. 공격자가 노린 것은 코드의 약점이 아니라 지친 한 사람이었습니다.">
+<meta name="description" content="2024년 3월, 거의 모든 리눅스에 들어가는 압축 도구에서 백도어가 발견되었습니다. 2년 반에 걸친 공격의 순서와, 저장소에는 없던 코드가 배포 파일에 들어간 방법을 정리합니다. 2024년 3월 29일, 개발자 안드레스 프로인트가 공개 메일링 리스트에 글을 올렸습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/xz.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="신뢰를 노린 공격">
-<meta property="og:description" content="2024년 봄, 거의 모든 리눅스 서버로 통하는 뒷문이 열릴 뻔했습니다. 공격자가 노린 것은 코드의 약점이 아니라 지친 한 사람이었습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/xz.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"신뢰를 노린 공격","description":"2024년 봄, 거의 모든 리눅스 서버로 통하는 뒷문이 열릴 뻔했습니다. 공격자가 노린 것은 코드의 약점이 아니라 지친 한 사람이었습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-xz.jpg","url":"https://sunsusoft.github.io/blog/xz.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="xz 백도어 사건으로 보는 공급망 공격">
+<meta property="og:description" content="2024년 3월, 거의 모든 리눅스에 들어가는 압축 도구에서 백도어가 발견되었습니다. 2년 반에 걸친 공격의 순서와, 저장소에는 없던 코드가 배포 파일에 들어간 방법을 정리합니다. 2024년 3월 29일, 개발자 안드레스 프로인트가 공개 메일링 리스트에 글을 올렸습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/xz.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-xz.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="xz 백도어 사건으로 보는 공급망 공격">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="오픈소스">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/xz.html#post","headline":"xz 백도어 사건으로 보는 공급망 공격","description":"2024년 3월, 거의 모든 리눅스에 들어가는 압축 도구에서 백도어가 발견되었습니다. 2년 반에 걸친 공격의 순서와, 저장소에는 없던 코드가 배포 파일에 들어간 방법을 정리합니다.","image":"https://sunsusoft.github.io/og/c-xz.jpg","url":"https://sunsusoft.github.io/blog/xz.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/xz.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"오픈소스","wordCount":468,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"오픈소스","item":"https://sunsusoft.github.io/blog-open.html"},{"@type":"ListItem","position":4,"name":"xz 백도어 사건으로 보는 공급망 공격","item":"https://sunsusoft.github.io/blog/xz.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-open.html">오픈소스</a></p><h1>xz 백도어 사건으로 보는 공급망 공격</h1><p class="lead">2024년 3월, 거의 모든 리눅스에 들어가는 압축 도구에서 백도어가 발견되었습니다. 2년 반에 걸친 공격의 순서와, 저장소에는 없던 코드가 배포 파일에 들어간 방법을 정리합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>2024년 3월 29일, 개발자 안드레스 프로인트가 공개 메일링 리스트에 글을 올렸습니다. 자신의 시험용 서버에서 SSH 로그인이 평소보다 0.5초쯤 느렸고, 원인을 따라가 보니 압축 도구 xz의 라이브러리에 누군가 일부러 넣은 코드가 있었다는 내용이었습니다. 이 코드는 특정한 열쇠를 가진 사람이 로그인 절차를 건너뛰고 서버에서 명령을 실행할 수 있게 만드는 것이었습니다.</p>
+<p>문제의 버전 5.6.0과 5.6.1은 데비안의 시험용 배포판과 페도라의 시험판에 이미 들어가 있었습니다. 안정 버전으로 넘어가기 전이었기 때문에 큰 피해로 이어지지 않았습니다. 이 사건에는 CVE-2024-3094라는 번호가 붙었고, 심각도는 10점 만점에 10점이었습니다.</p>
+<h2>2년 반 동안 일어난 일</h2>
+</div><div class="art bd ">
+<p>기록이 공개 메일링 리스트와 저장소에 남아 있어 순서를 되짚을 수 있습니다. 첫 기여는 2021년 10월의 설정 파일 하나였고, 내용은 정상이었습니다. 2022년 봄에는 처음 보는 이름들이 나타나 진행이 느리다고 관리자를 재촉했습니다. 6월 8일, 관리자는 오랜 정신 건강 문제로 여력이 많지 않고 이것은 보수가 없는 취미 프로젝트라고 답했습니다. 재촉은 그 뒤에도 이어졌습니다. 그해 말 새 기여자는 저장소에 직접 코드를 넣을 수 있게 되었고, 이듬해 3월부터 새 버전을 내놓았습니다. 백도어가 든 5.6.0은 2024년 2월 24일에 나왔습니다.</p>
+<p>재촉하던 이름들은 그 뒤 활동을 멈추었습니다. 같은 쪽에서 움직였다고 보는 분석이 많지만 누구였는지는 지금도 밝혀지지 않았습니다.</p>
+<h2>저장소에는 없던 코드</h2>
+<p>기술적으로 중요한 부분은 코드가 숨겨진 자리입니다. 오픈소스는 보통 두 가지로 배포됩니다. 하나는 모든 변경 기록이 남는 저장소이고, 다른 하나는 관리자가 버전마다 묶어서 올리는 압축 파일입니다. 많은 배포판이 뒤의 것을 받아 프로그램을 만듭니다.</p>
+<p>공격에 쓰인 재료는 압축 시험용 파일로 꾸며 저장소에 넣었습니다. 시험용 파일은 일부러 깨뜨린 자료가 많아 읽을 수 없어도 이상해 보이지 않습니다. 그 재료를 꺼내 프로그램에 끼워 넣는 스크립트는 압축 파일에만 있었습니다. 저장소를 꼼꼼히 읽은 사람도 볼 수 없었던 것입니다.</p>
+<table><tr><th>확인한 것</th><th>찾을 수 있었는가</th></tr><tr><td>저장소의 변경 기록 읽기</td><td>의심스러운 시험용 파일만 보임</td></tr><tr><td>저장소와 배포 파일 비교하기</td><td>다른 스크립트가 드러남</td></tr><tr><td>소스에서 만든 결과를 배포본과 비교하기</td><td>결과가 달라져 드러남</td></tr><tr><td>실행 시간과 메모리 오류 살피기</td><td>실제로 이 방법으로 발견됨</td></tr></table>
+<h2>막기 위해 바뀐 것</h2>
+<p>사건 이후 여러 배포판이 압축 파일 대신 저장소의 특정 시점에서 직접 만드는 방식을 검토하거나 도입했습니다. 배포 파일이 어느 소스에서 어떤 과정으로 만들어졌는지를 서명으로 남기는 방법도 늘었습니다. 같은 소스에서 누가 만들어도 한 바이트까지 같은 결과가 나오게 하는 재현 가능한 빌드도 같은 목적을 가집니다.</p>
+<p>사람 쪽의 대책은 더 어렵습니다. 수많은 회사가 쓰는 도구를 한 사람이 무급으로 돌보고 있었고, 그 상황이 공격의 출발점이었습니다. 이 문제는 <a class="lk" href="blog/unpaid.html">무급으로 세계를 떠받치는 사람들</a>에서 자세히 다루었습니다.</p>
+<h2>오픈소스를 쓰는 쪽이 할 수 있는 일</h2>
+<ul><li>쓰고 있는 외부 코드와 버전의 목록을 만들어 둡니다. 사건이 났을 때 해당되는지 몇 분 안에 알 수 있습니다.</li><li>버전을 고정하고, 받은 파일의 해시를 확인합니다.</li><li>보안 수정이 아닌 새 버전은 며칠에서 몇 주 지켜본 뒤 올립니다. 5.6.0이 나온 때부터 발견까지 걸린 시간은 34일이었습니다.</li><li>쓰지 않는 의존 관계를 지웁니다. 이 공격은 SSH 서버가 직접 쓰지도 않는 라이브러리를 통해 들어왔습니다.</li><li>중요한 의존 프로젝트의 관리자가 몇 명인지 확인하고, 한 명이라면 후원이나 기여를 검토합니다.</li></ul>
+<p>순수소프트도 rhwp를 비롯한 여러 오픈소스 위에서 앱을 만듭니다. 모든 코드를 읽었다고 말할 수는 없습니다. 위의 목록은 그 사실을 인정한 상태에서 위험을 줄이는 방법입니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://www.openwall.com/lists/oss-security/2024/03/29/4">안드레스 프로인트의 최초 보고 (2024)</a>, <a target="_blank" rel="noopener" class="lk" href="https://research.swtch.com/xz-timeline">러스 콕스, xz 공격의 시간 순서</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/fork.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-fork.webp" alt=""><div><span>오픈소스</span><h3>오픈소스 포크란 무엇인가, 대표 사례와 포크해도 되는지 판단하는 방법</h3><p>LibreOffice와 MariaDB, Valkey는 모두 다른 프로젝트에서 갈라져 나왔습니다. 포크가 일어나는 이유와 비용, 직접 포크하기 전에 확인할 것을 정리했습니다.</p></div></a><a class="post " href="blog/paradox.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-paradox.webp" alt=""><div><span>오픈소스</span><h3>Tailwind가 많이 쓰이는데 매출이 80% 줄어든 이유</h3><p>2026년 1월 Tailwind CSS 회사가 개발 인력의 4분의 3을 내보냈습니다. AI가 끊은 수익 경로를 숫자로 풀고, 오픈소스를 유지할 수 있는 방법들을 비교했습니다.</p></div></a><a class="post " href="blog/notice.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-notice.webp" alt=""><div><span>오픈소스</span><h3>오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법</h3><p>2025년 12월 깃허브에서 한 반도체 회사의 저장소가 막혔습니다. FFmpeg의 저작자 표시를 지웠다는 신고 때문입니다. 표시가 하는 일과 앱에 넣는 방법을 정리했습니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>신뢰를 노린 공격</h1><p>2024년 봄, 거의 모든 리눅스 서버로 통하는 뒷문이 열릴 뻔했습니다. 공격자가 노린 것은 코드의 약점이 아니라 지친 한 사람이었습니다.</p><p>2024년 3월 29일, 데이터베이스를 만드는 개발자 안드레스 프로인트가 공개 메일링 리스트에 글을 올렸습니다. 서버에 접속하는 데 평소보다 0.5초쯤 더 걸리는 것이 이상해서 살펴보았더니, 압축 프로그램 xz 안에 누군가 일부러 심어 둔 뒷문이 있었다는 내용이었습니다. 이 코드가 널리 퍼졌다면 공격자는 세계의 수많은 서버에 몰래 들어갈 수 있었습니다. 0.5초를 이상하게 여긴 한 사람이 그것을 막았습니다.</p>
-<h2>2년에 걸친 준비</h2>
-<p>이 사건이 무서운 까닭은 기술보다 방법에 있습니다.</p>
-
-<p>xz는 오랫동안 거의 한 사람이 돌보던 프로젝트였습니다. 돈을 받지 않았고, 본인도 건강이 좋지 않아 힘들다고 밝힌 적이 있습니다. 그때 새로운 기여자가 나타나 성실하게 도왔습니다. 비슷한 때에 처음 보는 이름들이 나타나 왜 이렇게 느리냐, 다른 사람에게 넘기라고 재촉했습니다. 나중에 돌아보면 같은 쪽 사람들이었을 가능성이 높습니다. 지친 관리자는 도와주던 사람에게 권한을 나누어 주었습니다. 그 사람이 뒷문을 넣었습니다.</p>
-<h2>약한 곳은 사람의 자리였습니다</h2>
-<p>보안이라고 하면 어려운 암호와 복잡한 공격을 떠올립니다. 이 사건에서 공격자가 뚫은 것은 고립된 한 사람의 피로였습니다. 도움이 필요했고, 재촉을 받았고, 친절한 사람이 나타났습니다. 같은 상황에서 다르게 행동할 수 있었을 사람이 얼마나 될까요.</p>
-<p>그래서 이 일을 관리자의 잘못으로 말하는 것은 옳지 않다고 생각합니다. 수많은 회사가 그 프로그램에 기대고 있으면서도 누가 돌보는지 묻지 않았습니다. <a class="lk" href="blog/unpaid.html">무급으로 세계를 떠받치는 사람들</a>에서 다룬 문제가 보안 문제로 모습을 바꾸어 나타난 것입니다.</p>
-<h2>공개되어 있었기 때문에 찾았습니다</h2>
-<p>이 사건을 두고 오픈소스는 위험하다고 말하는 사람도 있었습니다. 우리는 절반만 동의합니다. 누구나 참여할 수 있기 때문에 나쁜 사람도 들어올 수 있었습니다. 하지만 누구나 들여다볼 수 있었기 때문에 느려진 0.5초에서 시작해 뒷문까지 따라갈 수 있었습니다. 닫힌 프로그램이었다면 이상하다고 신고하고 답을 기다리는 것이 전부였을 것입니다.</p>
-<p>다만 이번에는 운이 좋았습니다. 정식으로 퍼지기 직전에, 유난히 꼼꼼한 사람이, 마침 그 버전을 쓰고 있었습니다. 운에 기대는 것은 대책이 아닙니다.</p>
-<h2>신뢰를 확인하는 방법</h2>
-<p>사람을 믿지 말자는 결론은 답이 될 수 없습니다. 함께 만드는 일은 믿음 없이 불가능합니다. 대신 믿음이 한곳에 몰리지 않게 할 수 있습니다. 중요한 변경은 두 사람이 봅니다. 공개된 소스와 실제로 배포되는 파일이 같은지 기계로 확인합니다. xz의 뒷문은 저장소에는 보이지 않고 배포하는 묶음에만 일부가 들어 있었습니다. 둘을 비교하는 장치가 있었다면 더 일찍 드러났을 것입니다.</p>
-<p>그리고 중요한 프로젝트를 돌보는 사람이 혼자가 아니게 해야 합니다. 돈도 필요하고, 함께할 사람도 필요하고, 쉬어도 된다고 말해 주는 문화도 필요합니다. 재촉하는 메일 한 통을 보내기 전에 내가 이 프로젝트에 무엇을 보탰는지 생각해 보는 것도 작은 방어가 됩니다.</p>
-<h2>쓰는 쪽에서 할 일</h2>
-<p>순수소프트도 수많은 오픈소스를 가져다 씁니다. 모든 줄을 읽었다고 말할 수 없습니다. 그래서 할 수 있는 것을 정해 두었습니다. 새 버전이 나왔다고 바로 올리지 않고 잠시 기다립니다. 무엇을 쓰고 있는지 목록을 관리합니다. 필요하지 않은 것은 넣지 않습니다. 부품이 적을수록 믿어야 할 곳도 적습니다.</p>
-<p>그래도 완전하지는 않습니다. 소프트웨어는 결국 만난 적 없는 사람들에 대한 믿음 위에 서 있습니다. 이 사실은 불안하기도 하고, 조금 감동적이기도 합니다. 그 믿음을 지키는 일은 이상한 0.5초를 그냥 넘기지 않는 사람들이 하고 있습니다.</p>
-<p class="ref">참고: <a class="lk" href="https://www.openwall.com/lists/oss-security/2024/03/29/4">안드레스 프로인트의 최초 보고 (2024)</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

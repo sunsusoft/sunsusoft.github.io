@@ -3,73 +3,84 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-noise">
 <title>자연스러운 무작위를 만드는 방법 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="구름과 산과 물결은 무작위처럼 보이지만 아무렇게나 뽑은 숫자로는 만들 수 없습니다. 자연의 무작위에는 이웃이 있습니다.">
+<meta name="description" content="구름과 산과 나무껍질은 무작위로 보이지만 아무 숫자나 뽑아서는 만들 수 없습니다. 펄린 노이즈와 프랙털 합성의 원리를 단계별로 설명합니다. 컴퓨터로 구름을 그리려고 점마다 무작위로 밝기를 정하면 구름 대신 방송이 끊긴 텔레비전 화면이 나옵니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/noise.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="자연스러운 무작위를 만드는 방법">
-<meta property="og:description" content="구름과 산과 물결은 무작위처럼 보이지만 아무렇게나 뽑은 숫자로는 만들 수 없습니다. 자연의 무작위에는 이웃이 있습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/noise.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"자연스러운 무작위를 만드는 방법","description":"구름과 산과 물결은 무작위처럼 보이지만 아무렇게나 뽑은 숫자로는 만들 수 없습니다. 자연의 무작위에는 이웃이 있습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-noise.jpg","url":"https://sunsusoft.github.io/blog/noise.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="자연스러운 무작위를 만드는 방법">
+<meta property="og:description" content="구름과 산과 나무껍질은 무작위로 보이지만 아무 숫자나 뽑아서는 만들 수 없습니다. 펄린 노이즈와 프랙털 합성의 원리를 단계별로 설명합니다. 컴퓨터로 구름을 그리려고 점마다 무작위로 밝기를 정하면 구름 대신 방송이 끊긴 텔레비전 화면이 나옵니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/noise.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-noise.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="자연스러운 무작위를 만드는 방법">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="기술">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/noise.html#post","headline":"자연스러운 무작위를 만드는 방법","description":"구름과 산과 나무껍질은 무작위로 보이지만 아무 숫자나 뽑아서는 만들 수 없습니다. 펄린 노이즈와 프랙털 합성의 원리를 단계별로 설명합니다.","image":"https://sunsusoft.github.io/og/b-noise.jpg","url":"https://sunsusoft.github.io/blog/noise.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/noise.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"기술","wordCount":396,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"기술","item":"https://sunsusoft.github.io/blog-tech.html"},{"@type":"ListItem","position":4,"name":"자연스러운 무작위를 만드는 방법","item":"https://sunsusoft.github.io/blog/noise.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-tech.html">기술</a></p><h1>자연스러운 무작위를 만드는 방법</h1><p class="lead">구름과 산과 나무껍질은 무작위로 보이지만 아무 숫자나 뽑아서는 만들 수 없습니다. 펄린 노이즈와 프랙털 합성의 원리를 단계별로 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>컴퓨터로 구름을 그리려고 점마다 무작위로 밝기를 정하면 구름 대신 방송이 끊긴 텔레비전 화면이 나옵니다. 자연에서 보는 불규칙함에는 규칙이 하나 있습니다. 가까운 곳끼리는 비슷하다는 것입니다. 이 조건을 더하는 방법이 오늘날 게임의 지형과 영화의 연기, 이 홈페이지의 나무껍질까지 만들고 있습니다.</p>
+</div><div class="art bd ">
+<h2>1단계, 드문드문 정하고 사이를 잇기</h2>
+<p>일정한 간격의 격자점에만 무작위 값을 주고, 그 사이는 부드럽게 이어 채웁니다. 옆의 점과 값이 비슷해져 언덕 같은 모양이 나옵니다. 이을 때 직선을 쓰면 격자를 따라 꺾인 자국이 보이므로, 시작과 끝에서 천천히 변하는 곡선을 씁니다.</p>
+<div class="fx">부드럽게 잇는 곡선: 6t⁵ - 15t⁴ + 10t³</div>
+<p>켄 펄린이 만든 방법은 한 걸음 더 나아갑니다. 격자점마다 값 대신 기울기를 무작위로 주고, 그 기울기를 따라 올라가거나 내려간 값을 잇습니다. 봉우리가 격자점에만 놓이지 않아 훨씬 자연스럽습니다.</p>
+<h2>2단계, 크기를 줄이며 겹치기</h2>
+<p>한 번만 만든 언덕은 너무 매끄럽습니다. 실제 산에는 큰 봉우리 옆에 작은 봉우리가 있고 그 위에 바위가 있습니다. 같은 무늬를 절반 크기로 줄이고 높이도 절반으로 줄여 더하는 일을 반복합니다.</p>
+<table><tr><th>겹</th><th>무늬의 크기</th><th>높이</th><th>더해지는 모습</th></tr><tr><td>1</td><td>100</td><td>1</td><td>큰 산줄기</td></tr><tr><td>2</td><td>50</td><td>0.5</td><td>능선</td></tr><tr><td>3</td><td>25</td><td>0.25</td><td>골짜기</td></tr><tr><td>4</td><td>12.5</td><td>0.125</td><td>바위</td></tr><tr><td>5</td><td>6.3</td><td>0.063</td><td>거친 표면</td></tr><tr><td>6</td><td>3.1</td><td>0.031</td><td>자갈</td></tr></table>
+<p>다섯 겹에서 여섯 겹이면 대부분 충분합니다. 그 뒤로는 화면의 점보다 작아져 보이지 않고 계산만 늘어납니다. 높이를 줄이는 비율이 성격을 정합니다. 0.5보다 크게 하면 작은 무늬가 두드러져 험한 바위산이 되고, 0.4 아래로 내리면 오래 깎인 언덕이 됩니다.</p>
+<h2>만들어진 이유</h2>
+<p>1982년에 개봉한 영화 트론은 컴퓨터 그래픽을 길게 쓴 초기의 영화였습니다. 제작에 참여한 펄린은 화면이 지나치게 매끈하고 기계 같다는 점에 불만을 느끼고 이 방법을 만들기 시작했습니다. 이후 연기와 불, 대리석과 바다를 표현하는 거의 모든 영화가 이 방법을 썼고, 그는 1997년 아카데미 기술상을 받았습니다. 부족하다고 <a class="lk" href="blog/eye.html">알아본 눈</a>이 먼저 있었고 수식은 그다음에 나왔습니다.</p>
+<h2>저장하지 않아도 되는 지형</h2>
+<p>이 방법의 결과는 무작위로 보이지만 같은 자리를 넣으면 언제나 같은 값이 나옵니다. 그래서 끝없이 넓은 땅을 저장하지 않고, 걸어가는 쪽만 그때그때 계산합니다. 시작 숫자 하나만 같으면 다른 사람의 화면에도 똑같은 세계가 나타납니다. 게임에서 말하는 시드가 이 숫자입니다.</p>
+<h2>쓸 때 조심할 점</h2>
+<ul><li>원점과 격자선에서는 값이 0이 되기 쉬워 무늬가 비어 보일 수 있습니다. 시작 위치를 조금 옮깁니다.</li><li>모든 곳에 똑같이 적용하면 어디나 비슷해집니다. 다른 노이즈로 강약을 조절해 평지와 산을 나눕니다.</li><li>결이 있는 재질은 한 방향으로 늘립니다. 나무껍질과 물결은 가로와 세로의 크기가 다릅니다.</li><li>반복되는 무늬가 필요하면 격자의 끝과 처음을 같은 값으로 맞춥니다.</li></ul>
+<p>이 홈페이지에 있는 나무의 껍질과 바위의 표면이 이렇게 만들어졌습니다. 위의 그림에서 겹의 수를 하나씩 늘려 보시면 어느 단계에서 산으로 보이기 시작하는지 확인하실 수 있습니다. 물결은 다른 방법으로 계산합니다. 이웃한 물의 높이가 서로 끌어당기는 <a class="lk" href="blog/wave.html">파동의 식</a>입니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/flock.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/b-boids.webp" alt=""><div><span>기술</span><h3>무리는 누가 이끄는가</h3><p>수천 마리의 새가 부딪히지 않고 함께 방향을 바꿉니다. 지휘하는 새 없이 세 가지 규칙만으로 무리가 만들어지는 과정을 그림으로 확인합니다.</p></div></a><a class="post " href="blog/tree.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-tree.webp" alt=""><div><span>기술</span><h3>규칙 하나로 나무 그리기</h3><p>같은 규칙을 열 번 반복하면 나무가 됩니다. 가지의 굵기에 대한 다빈치의 관찰도 함께 봅니다.</p></div></a><a class="post " href="blog/leaves.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-leaves.webp" alt=""><div><span>기술</span><h3>잎을 겹치지 않게 놓는 각도</h3><p>137.5도라는 각도 하나가 만드는 배열과, 널리 알려진 설명을 조심해야 하는 이유입니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>자연스러운 무작위를 만드는 방법</h1><p>구름과 산과 물결은 무작위처럼 보이지만 아무렇게나 뽑은 숫자로는 만들 수 없습니다. 자연의 무작위에는 이웃이 있습니다.</p><p>컴퓨터에게 구름을 그려 달라고 하려면 어떻게 할까요. 점마다 무작위로 밝기를 정하면 될 것 같습니다. 해 보면 구름 대신 지직거리는 텔레비전 화면이 나옵니다. 무작위가 너무 무작위이기 때문입니다.</p>
-
-<h2>이웃을 닮는 무작위</h2>
-<p>하늘의 한 점이 희다면 바로 옆의 점도 흴 가능성이 높습니다. 산도 한 걸음 옆의 높이는 지금의 높이와 비슷합니다. 자연의 불규칙함에는 이웃이 있습니다. 가까운 곳은 닮고 먼 곳은 상관이 없습니다.</p>
-<p>이것을 흉내 내려면 모든 점에 숫자를 주는 대신 드문드문 숫자를 주고, 그 사이를 부드럽게 이으면 됩니다. 위의 그림에서 두 번째 방법입니다. 지직거림이 사라지고 언덕이 생깁니다. 그런데 너무 매끄러워서 이불처럼 보입니다.</p>
-<h2>큰 것 안의 작은 것</h2>
-<p>진짜 산을 떠올려 보면 큰 봉우리가 있고, 그 옆구리에 작은 봉우리가 있고, 그 위에 바위가 있고, 바위에도 울퉁불퉁한 결이 있습니다. 크기는 다르지만 모양이 닮았습니다. 멀리서 보아도 가까이서 보아도 비슷하게 거칩니다.</p>
-<p>그래서 세 번째 방법은 같은 무늬를 크기를 줄여 가며 여러 번 겹칩니다. 절반 크기로 줄이고, 높이도 절반으로 줄여서 더합니다. 여섯 번쯤 겹치면 갑자기 산이 됩니다. 작은 무늬를 얼마나 세게 더하는지에 따라 막 솟은 험한 산이 되기도 하고 오래 깎인 부드러운 언덕이 되기도 합니다.</p>
-<h2>너무 기계 같아서</h2>
-<p>이 방법을 널리 쓰이게 한 사람은 켄 펄린입니다. 1982년에 나온 영화 트론은 처음으로 컴퓨터 그래픽을 길게 쓴 영화였는데, 작업에 참여했던 그는 화면이 너무 매끈하고 기계 같다는 점이 마음에 들지 않았습니다. 그래서 자연스러운 불규칙함을 만드는 방법을 고안했습니다. 그 뒤로 영화 속의 연기와 불, 바다와 대리석이 거의 모두 이 방법을 썼고, 그는 1997년에 아카데미 기술상을 받았습니다.</p>
-<p>한 기술이 마음에 들지 않았다는 데에서 시작되었다는 점이 좋습니다. 무엇이 부족한지 느끼는 <a class="lk" href="blog/eye.html">눈</a>이 먼저 있었고, 계산은 그 뒤에 따라왔습니다.</p>
-<h2>이 홈페이지의 물결</h2>
-<p>이 홈페이지의 바다도 같은 원리입니다. 크기가 다른 물결 세 겹을 겹쳐 수면의 높낮이를 정하고, 빛이 그 위에서 꺾이고 반사되게 했습니다. 나무껍질과 바위와 구름에도 같은 방법이 들어 있습니다. 식 몇 줄이 나무도 되고 물도 됩니다.</p>
-<p>게임 속의 끝없는 땅도 이렇게 만듭니다. 땅을 모두 저장해 두지 않습니다. 자리를 넣으면 높이가 나오는 식 하나만 가지고 있다가, 걸어가는 쪽의 땅을 그때그때 계산합니다. 같은 자리로 돌아오면 같은 땅이 나옵니다. 무작위처럼 보이지만 사실은 정해져 있습니다.</p>
-<h2>무작위와 자연스러움</h2>
-<p>사람이 만든 것이 차갑게 느껴질 때는 너무 고를 때가 많습니다. 똑같은 간격, 똑같은 크기, 똑같은 색. 그렇다고 아무렇게나 흩어 놓으면 어수선해집니다. 자연은 그 사이에 있습니다. 큰 흐름은 분명하고 작은 부분은 저마다 다릅니다.</p>
-<p>글을 쓸 때도, 방을 꾸밀 때도 이 사실이 도움이 됩니다. 큰 틀은 단정하게 두고 작은 것들에 조금의 흔들림을 허락하는 것. 자연스럽다는 말은 규칙이 없다는 뜻이 아니라 규칙이 여러 겹이라는 뜻일지도 모릅니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

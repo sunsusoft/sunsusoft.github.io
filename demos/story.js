@@ -3,7 +3,7 @@
 import { demo, calm, C, clamp, mix, ease, txt, box, path, dot, num } from './kit.js';
 const wrap = (g, s, size, w, max, line = 3) => { g.font = `${w} ${size}px "Pretendard Subset", Pretendard, sans-serif`; const out = ['']; for (const q of s.split(' ')) { const t = out.at(-1) ? out.at(-1) + ' ' + q : q; if (g.measureText(t).width <= max || !out.at(-1)) out[out.length - 1] = t; else out.push(q); } return out.slice(0, line); };
 
-// 단계 넘기기: 번호 단추, 설명, 자동 넘김을 맡습니다
+// 단계 넘기기: 번호 버튼, 설명, 자동 넘김을 맡습니다
 function stepped(el, o, caps, opt) {
   let i = 0, u = 1, t = 0, hand = false; const d = demo(el, { title: o.t, note: o.n, play: caps.length > 1, ...opt, step: dt => { if (u < 1) { u = Math.min(1, u + dt / .7); return true; } if (caps.length > 1 && d.playing && !hand && !d.cover) { t += dt; if (t > 2.6 + caps[i].length * .045) { if (i < caps.length - 1) go(i + 1); else hand = true; } } return false; } });
   const nav = d.add('div', 'dm-steps'), say = d.add('div', 'dm-caps', caps.map(c => `<p>${c}</p>`).join('')), P = [...say.children], B = caps.length > 1 ? caps.map((_, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k + 1; b.setAttribute('aria-label', `${k + 1}단계`); b.onclick = () => { hand = true; go(k); }; nav.append(b); return b; }) : [];

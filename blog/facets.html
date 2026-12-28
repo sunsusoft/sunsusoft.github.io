@@ -3,72 +3,91 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-facets">
 <title>원을 몇 개의 직선으로 나눠야 할까 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.">
+<meta name="description" content="STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다. 3D 프린트에 가장 많이 쓰이는 STL 파일에는 원이 없습니다. 모든 표면을 삼각형으로만 저장하기 때문입니다. 원통을 STL로 저장하면 여러 개의 평면을 이어 붙인 다각기둥이 됩니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/facets.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="원을 몇 개의 직선으로 나눠야 할까">
-<meta property="og:description" content="STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/facets.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"원을 몇 개의 직선으로 나눠야 할까","description":"STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-facets.jpg","url":"https://sunsusoft.github.io/blog/facets.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="원을 몇 개의 직선으로 나눠야 할까">
+<meta property="og:description" content="STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다. 3D 프린트에 가장 많이 쓰이는 STL 파일에는 원이 없습니다. 모든 표면을 삼각형으로만 저장하기 때문입니다. 원통을 STL로 저장하면 여러 개의 평면을 이어 붙인 다각기둥이 됩니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/facets.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-facets.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="원을 몇 개의 직선으로 나눠야 할까">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/facets.html#post","headline":"원을 몇 개의 직선으로 나눠야 할까","description":"STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.","image":"https://sunsusoft.github.io/og/b-facets.jpg","url":"https://sunsusoft.github.io/blog/facets.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/facets.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":429,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"원을 몇 개의 직선으로 나눠야 할까","item":"https://sunsusoft.github.io/blog/facets.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>원을 몇 개의 직선으로 나눠야 할까</h1><p>STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.</p><p>3D 프린트에 가장 많이 쓰이는 STL 파일에는 원이 없습니다. 모든 표면을 삼각형으로만 저장하기 때문입니다. 원통을 STL로 저장하면 여러 개의 평면을 이어 붙인 다각기둥이 됩니다. 그렇다면 몇 개로 나누어야 충분할까요.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>원을 몇 개의 직선으로 나눠야 할까</h1><p class="lead">STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>3D 프린트에 가장 많이 쓰이는 STL 파일에는 원이 없습니다. 모든 표면을 삼각형으로만 저장하기 때문입니다. 원통을 STL로 저장하면 여러 개의 평면을 이어 붙인 다각기둥이 됩니다. 그렇다면 몇 개로 나누어야 충분할까요.</p>
 <h2>오차를 계산하는 방법</h2>
 <p>원을 다각형으로 바꾸면 변의 가운데가 원에서 가장 멀어집니다. 이 거리는 반지름과 나눈 수로 정해집니다.</p>
 <div class="fx">오차 = r × (1 - cos(180° ÷ n))</div>
-
+</div><div class="art bd ">
 <p>지름 40mm인 원을 24개로 나누면 오차는 0.171mm입니다. 100개로 나누면 0.01mm까지 줄어듭니다. 나누는 수를 두 배로 늘리면 오차는 약 4분의 1이 됩니다. 처음에는 빠르게 좋아지지만 어느 정도를 넘으면 파일만 커집니다.</p>
 <table><tr><th>나눈 수</th><th>지름 40mm 원의 오차</th></tr><tr><td>12</td><td>0.681mm</td></tr><tr><td>24</td><td>0.171mm</td></tr><tr><td>48</td><td>0.043mm</td></tr><tr><td>100</td><td>0.010mm</td></tr><tr><td>200</td><td>0.002mm</td></tr></table>
 <h2>필요한 만큼만</h2>
 <p>일반적인 3D 프린터의 선 폭은 0.4mm이고 위치 오차는 0.1mm 안팎입니다. 0.001mm까지 정밀하게 나눠도 출력물에서는 차이가 없습니다. 반대로 베어링이 들어갈 구멍처럼 치수가 중요한 곳에서는 0.1mm의 오차도 문제가 됩니다. 다각형으로 바꾼 구멍은 원보다 조금 작아진다는 점도 기억해야 합니다.</p>
+<h2>저장할 때 묻는 두 가지 값</h2>
+<p>STL로 저장할 때 많은 프로그램이 두 가지 값을 묻습니다. 하나는 원래 곡면과의 거리이고, 다른 하나는 이웃한 면 사이의 각도입니다. 거리만 정하면 큰 원과 작은 원이 다르게 나뉩니다. 거리를 0.1mm로 정했을 때 필요한 수는 다음과 같습니다.</p>
+<table><tr><th>반지름</th><th>필요한 나눈 수</th></tr><tr><td>1mm</td><td>7개</td></tr><tr><td>5mm</td><td>16개</td></tr><tr><td>20mm</td><td>32개</td></tr><tr><td>100mm</td><td>71개</td></tr></table>
+<p>반지름 1mm인 구멍은 칠각형이 됩니다. 오차는 약속한 0.1mm 안에 있지만 누가 보아도 원이 아닙니다. 각도 조건은 이런 작은 원을 위해 있습니다. 15도로 정하면 어떤 크기의 원이든 24개 이상으로 나뉩니다. 거리 0.05mm, 각도 10도에서 15도 정도로 시작하면 대부분의 출력에 충분합니다.</p>
+<h2>파일은 얼마나 커지는가</h2>
+<p>이진 STL의 크기는 정확히 계산할 수 있습니다. 앞부분 84바이트에 삼각형 하나마다 50바이트가 더해집니다.</p>
+<div class="fx">파일 크기 = 84 + 50 × 삼각형의 수</div>
+<p>원통을 100개로 나누면 옆면에 200개, 위아래에 196개의 삼각형이 필요하므로 약 20KB입니다. 구는 두 방향으로 모두 나누기 때문에 훨씬 빨리 커집니다. 가로 100개, 세로 50개로 나눈 구는 삼각형 9,800개, 약 490KB입니다. 각각 두 배로 나누면 네 배인 2MB가 됩니다. 파일이 수백 MB라면 정밀해서가 아니라 필요 이상으로 나눈 경우가 많습니다.</p>
 <h2>작아진 구멍을 맞추는 방법</h2>
 <p>구멍을 원에 내접하는 다각형으로 바꾸면 변의 가운데가 안쪽으로 들어옵니다. 지름 40mm 구멍을 24각형으로 저장하면 가장 좁은 곳의 지름은 39.66mm입니다. 볼트나 축이 꼭 맞아야 한다면 나누는 수를 늘리거나, 반지름을 미리 조금 키웁니다. 필요한 비율은 다음과 같습니다.</p>
 <div class="fx">키우는 비율 = 1 ÷ cos(180° ÷ n)</div>
 <p>24각형이라면 0.86%, 48각형이라면 0.21%입니다. 출력하면서 플라스틱이 안쪽으로 밀려 구멍이 더 작아지는 효과까지 있으므로, 중요한 구멍은 작은 시험 조각을 먼저 출력해 확인하는 것이 좋습니다.</p>
 <h2>원을 원으로 저장하는 형식</h2>
 <p>STEP 파일은 원의 중심과 반지름을 그대로 저장합니다. 나누는 수를 정할 필요가 없고, 다른 CAD에서 열어도 원으로 남습니다. 설계를 주고받을 때는 STEP을, 출력할 때는 STL이나 3MF를 쓰는 이유입니다.</p>
-<p>순수3D는 설계하는 동안 정확한 곡면으로 계산하고, 저장할 때 삼각형으로 바꿉니다. 한 번 삼각형으로 바꾼 다음에는 원래의 원을 되찾기 어려우므로, 원본 설계를 따로 보관해 두기를 권합니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>순수3D는 설계하는 동안 정확한 곡면으로 계산하고, 저장할 때 삼각형으로 바꿉니다. 한 번 삼각형으로 바꾼 다음에는 원래의 원을 되찾기 어려우므로, 원본 설계를 따로 보관해 두기를 권합니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/overhang.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-overhang.webp" alt=""><div><span>3D 설계</span><h3>3D 프린터는 왜 45도를 기준으로 삼는가</h3><p>층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.</p></div></a><a class="post " href="blog/involute.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-involute.webp" alt=""><div><span>3D 설계</span><h3>톱니의 곡선은 실에서 나옵니다</h3><p>원에 감긴 실을 풀 때 생기는 곡선이 기어를 일정하게 돌립니다.</p></div></a><a class="post " href="blog/gear.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-gear.webp" alt=""><div><span>3D 설계</span><h3>유성기어의 비율은 어떻게 정해지는가</h3><p>톱니 수를 바꾸면 비율이 달라지고, 조합에 따라 조립할 수 없는 기어가 되기도 합니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

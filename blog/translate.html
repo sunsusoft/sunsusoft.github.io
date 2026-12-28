@@ -3,73 +3,86 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-translate">
-<title>번역이 쉬워진 세계 | 순수소프트</title>
+<title>앱을 여러 언어로 옮길 때 번역 다음에 할 일 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="누구나 거의 모든 말을 읽을 수 있게 되었습니다. 얻은 것이 크지만, 옮겨지지 않는 것도 여전히 있습니다.">
+<meta name="description" content="기계 번역으로 글자를 옮기는 일은 쉬워졌습니다. 길이, 어순, 숫자, 날짜, 존댓말처럼 번역 뒤에 남는 문제와 확인하는 방법을 정리합니다. 몇 해 전까지 작은 팀이 앱을 열 개 언어로 내놓는 일은 비용 때문에 어려웠습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/translate.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="번역이 쉬워진 세계">
-<meta property="og:description" content="누구나 거의 모든 말을 읽을 수 있게 되었습니다. 얻은 것이 크지만, 옮겨지지 않는 것도 여전히 있습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/translate.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"번역이 쉬워진 세계","description":"누구나 거의 모든 말을 읽을 수 있게 되었습니다. 얻은 것이 크지만, 옮겨지지 않는 것도 여전히 있습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-translate.jpg","url":"https://sunsusoft.github.io/blog/translate.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="앱을 여러 언어로 옮길 때 번역 다음에 할 일">
+<meta property="og:description" content="기계 번역으로 글자를 옮기는 일은 쉬워졌습니다. 길이, 어순, 숫자, 날짜, 존댓말처럼 번역 뒤에 남는 문제와 확인하는 방법을 정리합니다. 몇 해 전까지 작은 팀이 앱을 열 개 언어로 내놓는 일은 비용 때문에 어려웠습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/translate.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-translate.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="앱을 여러 언어로 옮길 때 번역 다음에 할 일">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="AI">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/translate.html#post","headline":"앱을 여러 언어로 옮길 때 번역 다음에 할 일","description":"기계 번역으로 글자를 옮기는 일은 쉬워졌습니다. 길이, 어순, 숫자, 날짜, 존댓말처럼 번역 뒤에 남는 문제와 확인하는 방법을 정리합니다.","image":"https://sunsusoft.github.io/og/c-translate.jpg","url":"https://sunsusoft.github.io/blog/translate.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/translate.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"AI","wordCount":440,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"AI","item":"https://sunsusoft.github.io/blog-ai.html"},{"@type":"ListItem","position":4,"name":"앱을 여러 언어로 옮길 때 번역 다음에 할 일","item":"https://sunsusoft.github.io/blog/translate.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-ai.html">AI</a></p><h1>앱을 여러 언어로 옮길 때 번역 다음에 할 일</h1><p class="lead">기계 번역으로 글자를 옮기는 일은 쉬워졌습니다. 길이, 어순, 숫자, 날짜, 존댓말처럼 번역 뒤에 남는 문제와 확인하는 방법을 정리합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>몇 해 전까지 작은 팀이 앱을 열 개 언어로 내놓는 일은 비용 때문에 어려웠습니다. 지금은 기계 번역으로 몇 시간 만에 초안을 만들 수 있습니다. 순수3D가 열 개가 넘는 언어로 나올 수 있는 것도 이 변화 덕분입니다. 그래서 어려움은 번역 다음으로 옮겨 갔습니다.</p>
+<h2>뜻은 맞는데 어색한 번역</h2>
+</div><div class="art bd ">
+<p>번역기는 문장의 뜻을 거의 틀리지 않습니다. 대신 누가 누구에게 하는 말인지 알지 못하면 엉뚱한 말투를 고릅니다. 한국어의 존댓말, 독일어의 du와 Sie, 일본어의 정중한 표현이 한 앱 안에서 섞이는 일이 흔합니다. 버튼에 적힌 Open이라는 낱말도 열기인지 열려 있음인지 앞뒤를 모르면 정할 수 없습니다.</p>
+<p>그래서 번역을 맡길 때는 글자만 보내지 말고 설명을 함께 보냅니다. 어디에 나오는 글인지, 버튼인지 제목인지, 글자 수 제한이 있는지를 한 줄씩 적으면 결과가 눈에 띄게 좋아집니다.</p>
+<h2>글자 바깥의 차이</h2>
+<table><tr><th>항목</th><th>한국</th><th>다른 나라의 예</th></tr><tr><td>숫자 1500.5</td><td>1,500.5</td><td>독일 1.500,5 / 프랑스 1 500,5</td></tr><tr><td>날짜</td><td>2026. 12. 28.</td><td>미국 12/28/2026 / 영국 28/12/2026</td></tr><tr><td>종이 크기</td><td>A4</td><td>미국 레터 (216 × 279mm)</td></tr><tr><td>이름 순서</td><td>성, 이름</td><td>이름, 성</td></tr><tr><td>글 방향</td><td>왼쪽에서 오른쪽</td><td>아랍어와 히브리어는 반대</td></tr><tr><td>길이 단위</td><td>mm</td><td>미국 인치</td></tr></table>
+<p>견적서의 1.500을 한국에서 1.5로 읽으면 천 배가 틀립니다. 3D 설계에서 단위를 잘못 읽으면 25.4배가 틀립니다. 이런 값은 번역하지 말고, 휴대폰의 지역 설정에 맞추어 표시하는 기능을 써야 합니다.</p>
+<h2>길이와 문장 구조</h2>
+<p>영어 Save는 네 글자이지만 독일어로는 Speichern 아홉 글자입니다. 짧은 버튼 문구일수록 비율이 크게 늘어납니다. 독일어와 핀란드어에서 화면이 깨지지 않으면 다른 언어에서도 대체로 괜찮습니다.</p>
+<p>문장을 조각으로 나누어 이어 붙이는 것도 피해야 합니다. 파일 3개를 지웠습니다를 숫자와 글자로 쪼개 두면 어순이 다른 언어로 옮길 수 없습니다. 한국어에서는 이름 뒤의 을과 를이 바뀌고, 폴란드어와 아랍어는 개수에 따라 낱말의 모양이 여러 가지로 달라집니다. 문장 전체를 하나로 두고 숫자가 들어갈 자리만 비워 둡니다.</p>
+<h2>번역 전에 해 보는 시험</h2>
+<p>실제 번역을 받기 전에 문제를 찾는 방법이 있습니다. 모든 문구를 30% 길게 늘이고 특수한 글자를 섞은 가짜 언어를 만들어 앱을 실행해 봅니다. 잘리는 버튼, 번역 목록에서 빠진 문구, 글꼴에 없는 글자가 바로 보입니다. 돈이 들지 않고 한 시간이면 됩니다.</p>
+<h2>사람이 확인할 곳</h2>
+<p>모든 문구를 사람이 볼 수 없다면 순서를 정합니다.</p>
+<ol><li>돈, 삭제, 개인 정보에 관한 문장</li><li>첫 실행 화면과 스토어의 설명</li><li>가장 자주 누르는 버튼 스무 개</li><li>분야의 전문 용어. 도면층이나 돌출 같은 말은 그 나라의 사용자가 쓰는 표현이 따로 있습니다.</li></ol>
+<p>번역을 다시 한국어로 옮겨 비교하는 방법은 큰 오류를 찾는 데 도움이 되지만 어색함은 찾지 못합니다. 그 언어를 쓰는 사용자 한 명이 10분 동안 앱을 써 보는 것이 가장 정확합니다.</p>
+<h2>번역이 도움이 되지 않는 언어</h2>
+<p>기계 번역의 품질은 배운 글의 양에 따라 달라집니다. 쓰는 사람이 적은 언어일수록 번역이 서툴고, 서툰 번역을 믿은 자료가 다시 학습에 쓰이면 더 나빠질 수 있습니다. 지원 언어의 수를 늘리는 것보다 확인할 사람이 있는 언어를 제대로 유지하는 편이 낫습니다. 순수소프트의 앱에서 어색한 문장을 보셨다면 화면과 함께 알맞은 표현을 알려 주세요. 가장 고치기 쉽고 바로 효과가 나는 제보입니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/ai-security.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-ai-security.webp" alt=""><div><span>AI</span><h3>프롬프트 인젝션, AI 비서에게 권한을 줄 때 알아야 할 것</h3><p>회의 초대장에 숨은 문장이 AI 비서를 움직여 비공개 자료를 내보낸 일이 있었습니다. 공격의 원리, 위험해지는 세 가지 조건, 권한을 나누는 방법을 설명합니다.</p></div></a><a class="post " href="blog/open-models.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-open-models.webp" alt=""><div><span>AI</span><h3>공개 AI 모델이란, 닫힌 모델과의 차이</h3><p>받아서 내 컴퓨터에서 쓸 수 있는 모델과 서버에서만 쓰는 모델을 비교합니다. 성능 차이, 필요한 메모리 계산, 라이선스에서 볼 곳, 공개의 단계를 정리합니다.</p></div></a><a class="post " href="blog/energy.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-energy.webp" alt=""><div><span>AI</span><h3>AI에게 질문 하나 하면 전기가 얼마나 들까</h3><p>짧은 질문은 약 0.3Wh, 오래 생각하며 도구를 쓰는 요청은 약 50Wh입니다. 샤워, 전등과 비교하고, 전체로 모았을 때 왜 문제가 되는지 계산합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>번역이 쉬워진 세계</h1><p>누구나 거의 모든 말을 읽을 수 있게 되었습니다. 얻은 것이 크지만, 옮겨지지 않는 것도 여전히 있습니다.</p><p>몇 해 전만 해도 외국의 관공서 홈페이지는 넘기 힘든 벽이었습니다. 지금은 카메라를 갖다 대면 메뉴판이 읽히고, 긴 논문이 몇 초 만에 한국어가 됩니다. 두 사람이 만드는 순수3D가 열 개가 넘는 언어로 나올 수 있는 것도 이 변화 덕분입니다.</p>
-<p>이것은 인류가 아주 오래 꿈꾸던 일입니다. 그래서 먼저 기뻐하고 싶습니다. 말이 다르다는 이유로 읽지 못하던 것을 읽고, 전하지 못하던 것을 전할 수 있게 되었습니다.</p>
-<h2>뜻은 건너가고 남는 것</h2>
-
-<p>번역기는 이제 뜻을 거의 틀리지 않습니다. 그런데도 소설이나 광고나 편지를 번역하면 무언가 빠진 느낌이 듭니다. 뜻 말고도 말에 실려 있던 것들이 있기 때문입니다. 말하는 사람과 듣는 사람의 거리, 그 낱말을 들으면 떠오르는 기억, 일부러 말하지 않은 것 같은 것입니다.</p>
-<p>한국어의 정, 포르투갈어의 사우다드처럼 옮길 수 없다고 알려진 낱말들이 있습니다. 사실 설명은 할 수 있습니다. 설명하면 길어지고, 길어지면 한 낱말일 때의 힘이 사라지는 것입니다. 번역할 수 없다는 말은 뜻을 전할 수 없다는 것이 아니라, 같은 무게로 전할 수 없다는 것에 가깝습니다.</p>
-<h2>누구의 말로 옮겨지는가</h2>
-<p>번역기가 배운 글은 고르게 있지 않습니다. 영어로 된 글이 가장 많고, 많은 언어는 아주 적습니다. 그래서 한국어를 다른 언어로 옮길 때도 영어의 생각 방식을 거쳐 가는 것 같은 결과가 나오곤 합니다. 주어가 꼬박꼬박 들어가고, 존댓말의 높낮이가 흔들립니다.</p>
-<p>쓰는 사람이 적은 언어는 더 어려운 처지에 있습니다. 배울 글이 적으니 번역이 서툴고, 서툴면 사람들이 큰 언어로 쓰게 되고, 그러면 배울 글이 더 줄어듭니다. 번역이 쉬워지는 것이 모든 언어를 지켜 주지는 않습니다.</p>
-<h2>배우지 않아도 되는가</h2>
-<p>번역기가 이렇게 좋은데 외국어를 배울 필요가 있느냐고 묻는 사람이 늘었습니다. 여행하고, 물건을 사고, 자료를 찾는 데에는 배우지 않아도 되는 시대가 왔다고 생각합니다. 이것은 많은 사람의 짐을 덜어 줍니다.</p>
-<p>그래도 배우는 사람은 남을 것입니다. 언어를 배우면 다른 방식으로 생각하는 법을 배우게 됩니다. 어떤 언어는 동쪽과 서쪽으로 방향을 말하고, 어떤 언어는 내가 직접 본 일인지 들은 일인지를 반드시 구분해서 말합니다. 그리고 상대의 말로 서툴게 한마디를 건넬 때 상대의 표정이 달라지는 경험은 번역기가 줄 수 없습니다. 그 표정은 뜻이 전해져서가 아니라 애썼다는 것이 전해져서 생기는 것이기 때문입니다.</p>
-<h2>앱을 옮긴다는 것</h2>
-<p>앱을 다른 나라에 내놓을 때 가장 쉬운 일이 글자를 옮기는 것이 되었습니다. 남은 어려움은 글자 바깥에 있습니다. 독일어는 단추의 글자가 길어져 화면이 깨집니다. 아랍어는 오른쪽에서 왼쪽으로 쓰니 화면 전체를 뒤집어야 합니다. 날짜의 순서, 소수점을 찍는 방법, 종이의 크기가 나라마다 다릅니다. 유럽의 많은 나라에서 1.500은 천오백입니다. 견적서에서 이것을 헷갈리면 큰일이 납니다.</p>
-<p>그래서 번역된 글을 그 말을 쓰는 사람에게 보여 주는 일은 여전히 필요합니다. 기계가 옮긴 글은 틀리지 않았지만 아무도 그렇게 말하지 않는 문장일 때가 있습니다. 우리 앱에서 어색한 곳을 발견하시면 알려 주시기를 부탁드립니다.</p>
-<h2>말이 통한 다음</h2>
-<p>번역이 쉬워지면 세계가 서로를 더 잘 이해하게 될까요. 말이 통한다고 이해가 저절로 따라오지는 않는다는 것을, 같은 말을 쓰는 우리는 이미 압니다. 그래도 벽 하나가 낮아진 것은 분명합니다. 그 너머에서 무엇을 읽고 무엇을 말할지는 이제 말의 문제가 아니라 관심의 문제가 되었습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -3,72 +3,82 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-fourier">
 <title>원으로 그리는 그림 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="도는 원을 이어 붙이면 어떤 모양이든 그릴 수 있습니다. 200년 전의 이 생각이 전화와 사진과 음악을 만들었습니다.">
+<meta name="description" content="크기가 다른 원을 이어 돌리면 어떤 모양이든 그릴 수 있습니다. 푸리에 변환이 하는 일과 음악, 사진, 통신에서 쓰이는 방법을 그림으로 설명합니다. 원이 하나 돌고, 그 끝에 더 작은 원이 매달려 돌고, 또 그 끝에 더 작은 원이 돕니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/fourier.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="원으로 그리는 그림">
-<meta property="og:description" content="도는 원을 이어 붙이면 어떤 모양이든 그릴 수 있습니다. 200년 전의 이 생각이 전화와 사진과 음악을 만들었습니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/fourier.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"원으로 그리는 그림","description":"도는 원을 이어 붙이면 어떤 모양이든 그릴 수 있습니다. 200년 전의 이 생각이 전화와 사진과 음악을 만들었습니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-fourier.jpg","url":"https://sunsusoft.github.io/blog/fourier.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="원으로 그리는 그림">
+<meta property="og:description" content="크기가 다른 원을 이어 돌리면 어떤 모양이든 그릴 수 있습니다. 푸리에 변환이 하는 일과 음악, 사진, 통신에서 쓰이는 방법을 그림으로 설명합니다. 원이 하나 돌고, 그 끝에 더 작은 원이 매달려 돌고, 또 그 끝에 더 작은 원이 돕니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/fourier.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-fourier.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="원으로 그리는 그림">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="기술">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/fourier.html#post","headline":"원으로 그리는 그림","description":"크기가 다른 원을 이어 돌리면 어떤 모양이든 그릴 수 있습니다. 푸리에 변환이 하는 일과 음악, 사진, 통신에서 쓰이는 방법을 그림으로 설명합니다.","image":"https://sunsusoft.github.io/og/b-fourier.jpg","url":"https://sunsusoft.github.io/blog/fourier.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/fourier.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"기술","wordCount":428,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"기술","item":"https://sunsusoft.github.io/blog-tech.html"},{"@type":"ListItem","position":4,"name":"원으로 그리는 그림","item":"https://sunsusoft.github.io/blog/fourier.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-tech.html">기술</a></p><h1>원으로 그리는 그림</h1><p class="lead">크기가 다른 원을 이어 돌리면 어떤 모양이든 그릴 수 있습니다. 푸리에 변환이 하는 일과 음악, 사진, 통신에서 쓰이는 방법을 그림으로 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>원이 하나 돌고, 그 끝에 더 작은 원이 매달려 돌고, 또 그 끝에 더 작은 원이 돕니다. 마지막 원의 끝에 연필을 달면 무엇을 그릴 수 있을까요. 원의 크기와 시작 각도를 맞추면 물방울도, 글자도, 손으로 그린 선도 그릴 수 있습니다. 이 사실을 이용하는 계산이 푸리에 변환이고, 지금 쓰시는 기기 안에서도 쉬지 않고 돌아가고 있습니다.</p>
+</div><div class="art bd ">
+<h2>믿기 어려웠던 주장</h2>
+<p>1807년 프랑스의 조제프 푸리에는 쇠막대에서 열이 퍼지는 과정을 연구하다가, 어떤 모양의 분포도 단순한 물결을 더해 나타낼 수 있다고 주장했습니다. 심사를 맡은 수학자들은 뾰족한 모서리를 둥근 물결로 만들 수 있다는 말을 받아들이지 않았고, 내용은 15년 뒤에야 책으로 나왔습니다.</p>
+<p>의심에도 근거가 있었습니다. 뾰족한 곳에서는 물결을 아주 많이 더해야 비슷해지고, 갑자기 끊어지는 곳에서는 아무리 더해도 가장자리에 작은 넘침이 남습니다. 그림에서 원의 수를 줄이면 물방울의 뾰족한 끝이 가장 먼저 뭉툭해지는 것을 볼 수 있습니다.</p>
+<h2>같은 내용을 다른 방식으로 적기</h2>
+<p>이 계산은 정보를 만들거나 버리지 않습니다. 시간의 순서로 적힌 것을 빠르기별 양으로 바꾸어 적습니다. 소리로 말하면 녹음된 파형을 어떤 높이의 음이 얼마나 들어 있는지로 바꾸는 것입니다. 적는 방식이 바뀌면 할 수 있는 일이 달라집니다.</p>
+<table><tr><th>분야</th><th>나누어 보면</th><th>할 수 있는 일</th></tr><tr><td>음악</td><td>음의 높이별 세기</td><td>저음 조절, 잡음 제거</td></tr><tr><td>사진</td><td>완만한 무늬와 자잘한 무늬</td><td><a class="lk" href="blog/jpeg.html">자잘한 것을 버려 용량 줄이기</a></td></tr><tr><td>와이파이, 5G</td><td>수백 개의 좁은 주파수</td><td>한꺼번에 나누어 보내기</td></tr><tr><td>MRI</td><td>몸에서 오는 신호의 주파수</td><td>거꾸로 계산해 단면 그리기</td></tr><tr><td>기계</td><td>진동의 빠르기</td><td>닳은 베어링 찾기</td></tr></table>
+<p>마지막 줄은 현장에서 널리 쓰입니다. 1분에 1,800번 도는 축은 1초에 30번 떨립니다. 진동을 나누어 보았을 때 30Hz의 배수가 아닌 곳에 봉우리가 있으면 베어링이나 기어의 손상을 의심합니다.</p>
+<h2>몇 개면 충분한가</h2>
+<p>그림에서 원을 크기순으로 놓으면 앞의 몇 개가 모양의 대부분을 정합니다. 원 열두 개면 물방울을 알아볼 수 있고 나머지 이백여 개는 거의 티가 나지 않습니다. 자연에서 얻은 신호는 대개 이런 성질이 있어서 큰 것 몇 개만 남겨도 원래에 가깝습니다. 사진과 음악의 압축이 가능한 이유입니다.</p>
+<p>디지털로 바꿀 때 지켜야 할 규칙도 여기에서 나옵니다. 담고 싶은 가장 빠른 진동의 두 배보다 자주 재야 합니다. 사람이 듣는 소리는 약 20,000Hz까지이므로 CD는 1초에 44,100번을 잽니다. 이보다 드물게 재면 없던 낮은 소리가 섞여 들어옵니다. 영상에서 자동차 바퀴가 거꾸로 도는 것처럼 보이는 현상도 같은 이유입니다.</p>
+<h2>계산이 빨라진 뒤</h2>
+<p>정의대로 계산하면 점이 백만 개일 때 1조 번을 곱해야 합니다. 1965년 쿨리와 튜키는 같은 계산이 여러 번 되풀이되는 것을 묶어 약 2,000만 번으로 줄이는 방법을 발표했습니다. 5만 배가 빨라지면서 실시간 통신과 의료 영상이 가능해졌습니다. 뒤늦게 살펴보니 가우스가 1805년 무렵 소행성의 궤도를 계산하면서 같은 방법을 공책에 적어 두었지만, 생전에 발표하지 않아 널리 쓰이지 못했습니다.</p>
+<p>위의 그림에 손가락으로 하트나 이름의 첫 글자를 한 번에 이어 그려 보시기 바랍니다. 원이 몇 개일 때 알아볼 수 있게 되는지, 어느 부분이 가장 늦게 맞춰지는지를 보시면 이 계산의 성질이 드러납니다. 부드러운 곳은 적은 수로, 급하게 꺾인 곳은 많은 수로 그려집니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/noise.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/b-noise.webp" alt=""><div><span>기술</span><h3>자연스러운 무작위를 만드는 방법</h3><p>구름과 산과 나무껍질은 무작위로 보이지만 아무 숫자나 뽑아서는 만들 수 없습니다. 펄린 노이즈와 프랙털 합성의 원리를 단계별로 설명합니다.</p></div></a><a class="post " href="blog/flock.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-boids.webp" alt=""><div><span>기술</span><h3>무리는 누가 이끄는가</h3><p>수천 마리의 새가 부딪히지 않고 함께 방향을 바꿉니다. 지휘하는 새 없이 세 가지 규칙만으로 무리가 만들어지는 과정을 그림으로 확인합니다.</p></div></a><a class="post " href="blog/tree.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-tree.webp" alt=""><div><span>기술</span><h3>규칙 하나로 나무 그리기</h3><p>같은 규칙을 열 번 반복하면 나무가 됩니다. 가지의 굵기에 대한 다빈치의 관찰도 함께 봅니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>원으로 그리는 그림</h1><p>도는 원을 이어 붙이면 어떤 모양이든 그릴 수 있습니다. 200년 전의 이 생각이 전화와 사진과 음악을 만들었습니다.</p><p>원이 하나 돕니다. 그 끝에 작은 원이 매달려 돌고, 또 그 끝에 더 작은 원이 돕니다. 마지막 원의 끝에 연필을 달면 무엇이 그려질까요. 소용돌이 같은 무늬를 떠올리기 쉽지만, 원의 크기와 시작하는 각도를 잘 고르면 물방울도 되고 글자도 되고 여러분이 손으로 그린 선도 됩니다.</p>
-
-<h2>어떤 모양이든</h2>
-<p>이 사실을 처음 주장한 사람은 프랑스의 조제프 푸리에입니다. 1807년에 쇠막대에서 열이 퍼지는 것을 연구하다가, 아무리 복잡한 모양도 단순한 물결을 더해서 나타낼 수 있다고 적었습니다. 당대의 수학자들은 믿지 않았습니다. 뾰족한 모서리를 둥근 물결로 어떻게 만든다는 말인가. 논문은 거절당했고 책으로 나오기까지 15년이 걸렸습니다.</p>
-<p>비판에도 일리가 있었습니다. 뾰족한 모서리는 물결을 아주 많이 더해야 겨우 비슷해집니다. 위의 그림에서 원의 개수를 줄여 보면 물방울의 끝이 먼저 뭉툭해지는 것이 보입니다. 하지만 끝없이 더하면 끝없이 가까워진다는 그의 말이 맞았습니다.</p>
-<h2>다르게 보는 방법</h2>
-<p>이 계산이 하는 일은 새로운 것을 만드는 것이 아닙니다. 같은 것을 다른 말로 적는 것입니다. 음악을 시간에 따라 흔들리는 공기로 적을 수도 있고, 어떤 높이의 소리가 얼마나 들어 있는지로 적을 수도 있습니다. 악보는 뒤의 것에 가깝습니다. 내용은 같지만 할 수 있는 일이 달라집니다.</p>
-<p>소리를 높이별로 나누면 쇳소리 같은 잡음만 골라 지울 수 있습니다. 사진을 완만한 무늬와 자잘한 무늬로 나누면 <a class="lk" href="blog/jpeg.html">자잘한 것만 버려</a> 크기를 줄일 수 있습니다. 전화 여러 통을 서로 다른 높이에 실으면 한 줄로 함께 보낼 수 있습니다. 병원의 자기공명 촬영은 몸이 보내는 물결을 모아 거꾸로 그림을 만듭니다.</p>
-<h2>중요한 것은 몇 개뿐</h2>
-<p>그림 속의 원들을 크기 순서로 늘어놓으면 신기한 점이 보입니다. 앞의 몇 개가 모양의 대부분을 정합니다. 원 열두 개면 물방울을 거의 알아볼 수 있습니다. 나머지 이백여 개는 아주 작아서 버려도 티가 나지 않습니다.</p>
-<p>많은 자연스러운 것이 이런 성질을 가지고 있습니다. 복잡해 보여도 알맞은 방향에서 보면 단순합니다. 그 방향을 찾는 것이 어렵습니다. 푸리에가 찾아 준 것은 수많은 문제에 들어맞는 방향 하나였습니다.</p>
-<h2>빠르게 만드는 방법</h2>
-<p>원리가 알려진 뒤에도 계산은 오래 걸렸습니다. 1965년에 두 연구자가 같은 계산을 되풀이하지 않는 방법을 발표하면서 세상이 바뀌었습니다. 점이 백만 개라면 5만 배쯤 빨라집니다. 뒤늦게 살펴보니 가우스가 1805년에 이미 같은 방법을 공책에 적어 두었습니다. 푸리에가 논문을 내기도 전입니다. 그는 소행성의 길을 계산하는 데 한 번 쓰고 발표하지 않았습니다.</p>
-<p>좋은 생각이 공책 속에서 160년을 기다린 셈입니다. 세상에 내놓지 않은 생각이 얼마나 많을지 생각하게 됩니다. 완벽하지 않아도 적어서 나누는 편이 낫다고 우리가 믿는 까닭 가운데 하나입니다.</p>
-<h2>직접 그려 보세요</h2>
-<p>위의 그림에 손가락으로 하트나 이름의 첫 글자를 한 번에 이어 그려 보세요. 원들이 그것을 따라 그립니다. 어떤 모양을 그려도 됩니다. 푸리에의 주장을 믿지 않았던 사람들에게 보여 주고 싶은 장면입니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

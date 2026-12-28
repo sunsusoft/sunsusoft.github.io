@@ -3,70 +3,85 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-empty">
 <title>빈 화면의 설계 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="앱을 처음 열면 아무것도 없습니다. 모든 사람이 반드시 보는 화면인데 가장 마지막에 만들어집니다.">
+<meta name="description" content="앱을 처음 연 모든 사람이 보는 화면인데도 가장 늦게, 가장 적은 관심을 받으며 만들어집니다. 비어 있는 이유에 따라 무엇을 보여 줄지 정리했습니다. 앱을 소개하는 그림에는 언제나 내용이 가득합니다. 하지만 방금 설치한 사람이 보는 첫 화면에는 아무것도 없습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/empty.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="빈 화면의 설계">
-<meta property="og:description" content="앱을 처음 열면 아무것도 없습니다. 모든 사람이 반드시 보는 화면인데 가장 마지막에 만들어집니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/empty.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"빈 화면의 설계","description":"앱을 처음 열면 아무것도 없습니다. 모든 사람이 반드시 보는 화면인데 가장 마지막에 만들어집니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-empty.jpg","url":"https://sunsusoft.github.io/blog/empty.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="빈 화면의 설계">
+<meta property="og:description" content="앱을 처음 연 모든 사람이 보는 화면인데도 가장 늦게, 가장 적은 관심을 받으며 만들어집니다. 비어 있는 이유에 따라 무엇을 보여 줄지 정리했습니다. 앱을 소개하는 그림에는 언제나 내용이 가득합니다. 하지만 방금 설치한 사람이 보는 첫 화면에는 아무것도 없습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/empty.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-empty.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="빈 화면의 설계">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="디자인">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/empty.html#post","headline":"빈 화면의 설계","description":"앱을 처음 연 모든 사람이 보는 화면인데도 가장 늦게, 가장 적은 관심을 받으며 만들어집니다. 비어 있는 이유에 따라 무엇을 보여 줄지 정리했습니다.","image":"https://sunsusoft.github.io/og/c-empty.jpg","url":"https://sunsusoft.github.io/blog/empty.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/empty.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"디자인","wordCount":429,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"디자인","item":"https://sunsusoft.github.io/blog-design.html"},{"@type":"ListItem","position":4,"name":"빈 화면의 설계","item":"https://sunsusoft.github.io/blog/empty.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-design.html">디자인</a></p><h1>빈 화면의 설계</h1><p class="lead">앱을 처음 연 모든 사람이 보는 화면인데도 가장 늦게, 가장 적은 관심을 받으며 만들어집니다. 비어 있는 이유에 따라 무엇을 보여 줄지 정리했습니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>앱을 소개하는 그림에는 언제나 내용이 가득합니다. 하지만 방금 설치한 사람이 보는 첫 화면에는 아무것도 없습니다. 만드는 사람은 늘 시험용 자료가 채워진 화면으로 일하기 때문에 이 차이를 잊기 쉽습니다. 사용자의 열에 하나가 쓰는 기능에는 몇 주를 들이면서, 모두가 보는 화면에는 항목이 없습니다라는 한 줄만 남아 있는 경우가 많습니다.</p>
+</div><div class="art bd ">
+<h2>비어 있는 이유부터 구분합니다</h2>
+<p>같은 빈 화면이라도 상황이 다르면 필요한 말이 다릅니다. 만들 때는 적어도 다섯 가지로 나누어 확인합니다.</p>
+<table><tr><th>상황</th><th>사용자가 궁금한 것</th><th>보여 줄 것</th></tr><tr><td>처음 열었다</td><td>여기에서 무엇을 할 수 있나</td><td>쓰임 한 문장과 시작 버튼</td></tr><tr><td>찾은 결과가 없다</td><td>잘못 적었나, 정말 없나</td><td>찾은 말, 걸려 있는 조건, 조건을 지우는 버튼</td></tr><tr><td>할 일을 모두 끝냈다</td><td>정말 다 끝났나</td><td>끝났다는 확인. 다른 것을 권하지 않습니다</td></tr><tr><td>권한이 없다</td><td>왜 안 보이나</td><td>필요한 권한, 이유, 권한 없이 할 수 있는 일</td></tr><tr><td>불러오지 못했다</td><td>내 자료가 사라졌나</td><td>자료의 상태, 다시 시도하는 버튼</td></tr></table>
+<p>가장 자주 섞이는 것은 결과가 없는 경우와 불러오지 못한 경우입니다. 연결이 끊겨 목록을 받지 못했는데 문서가 없다고 말하면, 사용자는 자료를 잃었다고 생각합니다. 확인하지 못했다면 없다고 말하지 말고 확인하지 못했다고 말해야 합니다.</p>
+<h2>문장을 쓰는 순서</h2>
+<p>빈 화면의 글은 세 부분이면 충분합니다. 지금 상태, 이곳의 쓰임, 다음에 할 일입니다.</p>
+<ul><li>고치기 전: 항목이 없습니다.</li><li>고친 뒤: 아직 연 문서가 없습니다. 휴대폰에 있는 한글, 워드, PDF 파일을 열 수 있습니다. [파일 고르기]</li></ul>
+<p>버튼은 하나를 권합니다. 두 개가 필요하다면 하나는 눈에 띄게, 하나는 글자로만 둡니다. 여러 개를 나란히 놓으면 아직 아무것도 모르는 사람에게 선택을 맡기는 셈이 됩니다. 설명에는 이 화면에서 바로 할 수 있는 일만 적고, 다른 화면의 기능은 소개하지 않습니다.</p>
+<h2>예시 자료를 넣을 때</h2>
+<p>견본 문서나 견본 지출을 미리 넣어 두면 사용법을 말로 설명하지 않아도 됩니다. 대신 지켜야 할 것이 있습니다.</p>
+<ul><li>제목에 예시라고 적습니다. 자신의 자료와 섞이면 불안해집니다.</li><li>한 번에 지울 수 있게 합니다. 지운 뒤 다시 나타나서는 안 됩니다.</li><li>합계나 통계에 포함하지 않습니다. 모르는 사람의 점심값이 이번 달 지출에 더해지면 안 됩니다.</li></ul>
+<h2>끝난 화면을 비워 두기</h2>
+<p>할 일을 모두 끝낸 순간은 많은 앱이 새로운 것을 권하는 자리로 씁니다. 사용자가 머무는 시간을 재는 회사라면 자연스러운 선택입니다. 도구라면 다르게 판단할 수 있습니다. 오늘 할 일이 끝났다는 사실을 알려 주고 앱을 닫게 하는 것도 제대로 된 결과입니다. <a class="lk" href="blog/finish.html">끝이 있는 앱</a>에서 이 문제를 더 자세히 다루었습니다.</p>
+<h2>만들 때 확인하는 방법</h2>
+<ol><li>시험용 계정의 자료를 모두 지우고 앱의 모든 화면을 한 번씩 엽니다.</li><li>비행기 모드로 바꾸고 같은 일을 반복합니다.</li><li>권한을 모두 거절한 상태로 다시 엽니다.</li><li>글자 크기를 가장 크게 바꾸어 버튼이 화면 밖으로 밀려나지 않는지 봅니다.</li><li>화면 읽기 기능으로 들어 봅니다. 그림만 있고 글이 없다면 아무 말도 들리지 않습니다.</li></ol>
+<p>그림은 마지막에 정합니다. 빈 상자를 들여다보는 캐릭터는 처음에는 친근하지만 하루에 열 번 보는 화면에서는 자리만 차지합니다. 처음 한 번만 보는 화면인지 매일 보는 화면인지에 따라 그림의 크기와 유무를 다르게 정하시면 됩니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/motion.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-motion.webp" alt=""><div><span>디자인</span><h3>움직임의 속도를 정하는 방법</h3><p>화면의 움직임은 얼마 동안, 어떤 빠르기로 움직일지 두 가지로 정해집니다. 자주 쓰는 값과 고르는 기준, 줄여야 하는 경우를 정리했습니다.</p></div></a><a class="post " href="blog/fitts.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-fitts.webp" alt=""><div><span>디자인</span><h3>버튼의 크기와 거리</h3><p>작고 먼 버튼은 누르기 어렵습니다. 1954년에 나온 피츠의 법칙으로 버튼을 얼마나 키우고 어디에 놓을지 계산합니다.</p></div></a><a class="post " href="blog/contrast.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-contrast.webp" alt=""><div><span>디자인</span><h3>보이는 색과 읽히는 색</h3><p>연한 회색 글자는 단정해 보이지만 많은 사람에게 읽히지 않습니다. 글자와 배경의 대비를 숫자로 재는 방법과 그 숫자의 한계를 설명합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>빈 화면의 설계</h1><p>앱을 처음 열면 아무것도 없습니다. 모든 사람이 반드시 보는 화면인데 가장 마지막에 만들어집니다.</p><p>앱을 소개하는 그림에는 언제나 내용이 가득합니다. 사진이 줄지어 있고, 일정이 빼곡하고, 그래프가 올라갑니다. 그런데 처음 설치한 사람이 보는 화면에는 아무것도 없습니다. 만드는 사람은 늘 채워진 화면을 보며 일하기 때문에 이 차이를 잊습니다.</p>
-
-<h2>모두가 보는 단 하나의 화면</h2>
-<p>어떤 기능은 열 명 가운데 한 명이 씁니다. 빈 화면은 모든 사람이 봅니다. 그것도 가장 궁금하고 가장 의심이 많은 순간에 봅니다. 이 앱이 나에게 맞는지 정하는 몇 초 동안입니다.</p>
-<p>이때 항목이 없습니다라는 글자만 있으면 사람은 두 가지로 받아들입니다. 고장이 났거나, 내가 무언가를 잘못했거나. 앱은 사실을 말했을 뿐인데 사람은 탓을 들은 기분이 됩니다.</p>
-<h2>비어 있는 이유는 여러 가지입니다</h2>
-<p>처음이라서 비어 있는 것과, 다 지워서 비어 있는 것과, 찾는 것이 없어서 비어 있는 것은 다릅니다. 같은 그림과 같은 문장을 보여 주면 세 가지 모두 어색해집니다.</p>
-<table><tr><th>비어 있는 이유</th><th>사람의 마음</th><th>필요한 말</th></tr><tr><td>처음 열었다</td><td>무엇을 하는 곳인가</td><td>이곳의 쓰임과 첫 단추</td></tr><tr><td>할 일을 다 끝냈다</td><td>홀가분하다</td><td>끝났다는 확인. 다른 일을 권하지 않기</td></tr><tr><td>찾은 결과가 없다</td><td>내가 잘못 적었나</td><td>무엇으로 찾았는지, 조건을 줄이는 방법</td></tr><tr><td>권한이 없다</td><td>왜 안 보이지</td><td>필요한 권한과 이유, 허락하지 않아도 되는 일</td></tr><tr><td>문제가 생겼다</td><td>내 것이 사라졌나</td><td>자료가 안전하다는 것, 다시 해 보는 단추</td></tr></table>
-<p>특히 할 일을 다 끝낸 화면이 아깝습니다. 많은 앱이 이 순간을 놓치지 않고 새로운 것을 권합니다. 다 본 사람에게 더 볼 것을 내밉니다. 끝났다고 말해 주는 앱은 드뭅니다. <a class="lk" href="blog/finish.html">끝이 있는 앱</a>에서 적었듯이, 끝을 알려 주는 것도 도구가 할 일입니다.</p>
-<h2>예시를 채워 둘 때 조심할 것</h2>
-<p>빈 화면을 피하려고 예시를 미리 넣어 두는 방법도 있습니다. 문서 앱에 견본 문서를, 가계부에 견본 지출을 넣어 두는 것입니다. 둘러보기에는 좋지만 두 가지를 지켜야 합니다. 예시라는 것이 분명해야 하고, 한 번에 지울 수 있어야 합니다. 내 가계부에 모르는 사람의 점심값이 섞여 있으면 도움보다 불안이 큽니다.</p>
-<h2>비어 있음을 견디는 화면</h2>
-<p>디자이너는 빈 곳을 보면 그림을 넣고 싶어집니다. 귀여운 캐릭터가 텅 빈 상자를 들여다보는 그림을 많이 보셨을 것입니다. 처음에는 웃음이 나지만 백 번째에는 자리만 차지합니다. 하루에 몇 번씩 보는 화면이라면 조용한 편이 낫습니다.</p>
-<p>무엇이 없는지 말하고, 무엇을 할 수 있는지 말하고, 시작할 단추 하나를 두는 것. 그것으로 충분합니다. 흰 종이가 그렇듯 좋은 빈 화면은 비어 있다는 사실을 문제로 만들지 않습니다. 무엇이든 놓을 수 있는 자리로 보이게 합니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -3,72 +3,85 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-linkage">
 <title>막대 네 개로 만드는 움직임 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="막대 네 개를 이어 붙이면 도는 것이 흔들리는 것으로, 흔들리는 것이 걷는 것으로 바뀝니다.">
+<meta name="description" content="와이퍼, 찬장 문, 걷는 로봇의 다리에 모두 같은 구조가 들어 있습니다. 네 막대 기구가 도는지 흔들리는지 판별하는 법과 설계 순서를 설명합니다. 와이퍼를 움직이는 모터는 한 방향으로만 돌지만 와이퍼는 좌우로 흔들립니다. 그 사이에서 움직임을 바꾸는 것은 막대 몇 개입니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/linkage.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="막대 네 개로 만드는 움직임">
-<meta property="og:description" content="막대 네 개를 이어 붙이면 도는 것이 흔들리는 것으로, 흔들리는 것이 걷는 것으로 바뀝니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/linkage.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"막대 네 개로 만드는 움직임","description":"막대 네 개를 이어 붙이면 도는 것이 흔들리는 것으로, 흔들리는 것이 걷는 것으로 바뀝니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-fourbar.jpg","url":"https://sunsusoft.github.io/blog/linkage.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="막대 네 개로 만드는 움직임">
+<meta property="og:description" content="와이퍼, 찬장 문, 걷는 로봇의 다리에 모두 같은 구조가 들어 있습니다. 네 막대 기구가 도는지 흔들리는지 판별하는 법과 설계 순서를 설명합니다. 와이퍼를 움직이는 모터는 한 방향으로만 돌지만 와이퍼는 좌우로 흔들립니다. 그 사이에서 움직임을 바꾸는 것은 막대 몇 개입니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/linkage.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-fourbar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="막대 네 개로 만드는 움직임">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/linkage.html#post","headline":"막대 네 개로 만드는 움직임","description":"와이퍼, 찬장 문, 걷는 로봇의 다리에 모두 같은 구조가 들어 있습니다. 네 막대 기구가 도는지 흔들리는지 판별하는 법과 설계 순서를 설명합니다.","image":"https://sunsusoft.github.io/og/b-fourbar.jpg","url":"https://sunsusoft.github.io/blog/linkage.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/linkage.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":439,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"막대 네 개로 만드는 움직임","item":"https://sunsusoft.github.io/blog/linkage.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>막대 네 개로 만드는 움직임</h1><p class="lead">와이퍼, 찬장 문, 걷는 로봇의 다리에 모두 같은 구조가 들어 있습니다. 네 막대 기구가 도는지 흔들리는지 판별하는 법과 설계 순서를 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>와이퍼를 움직이는 모터는 한 방향으로만 돌지만 와이퍼는 좌우로 흔들립니다. 그 사이에서 움직임을 바꾸는 것은 막대 몇 개입니다. 막대 네 개를 관절로 이은 이 구조를 네 막대 기구라고 부릅니다. 부품이 적고, 틈이 적고, 먼지에도 강해서 200년 넘게 쓰이고 있습니다.</p>
+</div><div class="art bd ">
+<h2>왜 네 개인가</h2>
+<p>막대 세 개를 이으면 삼각형이 되어 움직이지 않습니다. 지붕과 다리의 뼈대가 삼각형인 이유입니다. 다섯 개를 이으면 하나를 정해도 나머지가 정해지지 않아 모터가 두 개 필요합니다. 네 개는 하나를 돌리면 나머지의 위치가 모두 정해지는 가장 작은 개수입니다. 넷 가운데 하나는 대개 바닥이나 몸체에 고정된 받침입니다.</p>
+<h2>도는지 흔들리는지 판별하기</h2>
+<p>막대가 한 바퀴를 끝까지 돌 수 있는지는 길이만으로 알 수 있습니다. 19세기 독일의 공학자 그라스호프의 조건입니다.</p>
+<div class="fx">가장 짧은 막대 + 가장 긴 막대 ≤ 나머지 두 막대의 합</div>
+<p>그림의 처음 값은 24, 70, 62이고 받침은 80입니다. 24와 80을 더하면 104, 나머지는 132이므로 조건을 만족합니다. 만족할 때의 움직임은 가장 짧은 막대가 어디에 있느냐로 정해집니다.</p>
+<table><tr><th>가장 짧은 막대</th><th>움직임</th><th>쓰이는 곳</th></tr><tr><td>받침 옆의 막대</td><td>하나는 돌고 하나는 흔들림</td><td>와이퍼, 재봉틀</td></tr><tr><td>받침</td><td>양쪽이 모두 한 바퀴를 돎</td><td>빠르기가 변하는 회전 장치</td></tr><tr><td>가운데 막대</td><td>양쪽이 모두 흔들림</td><td>크레인, 접는 장치</td></tr><tr><td>조건을 만족하지 않음</td><td>어느 것도 끝까지 돌지 못함</td><td>문, 뚜껑, 집게</td></tr></table>
+<h2>힘이 잘 전달되는 각도</h2>
+<p>돌기는 하는데 어느 위치에서 뻑뻑해지는 기구가 있습니다. 가운데 막대와 흔들리는 막대가 이루는 각도를 확인해야 합니다. 90도에 가까울수록 힘이 잘 전달되고, 40도보다 작거나 140도보다 크면 막대를 돌리는 대신 관절을 밀어내는 데 힘이 쓰입니다. 그림의 처음 값에서는 50도에서 104도 사이로 움직여 무난한 범위에 있습니다.</p>
+<p>일부러 이 각도를 쓰지 않는 기구도 있습니다. 막대가 거의 일직선이 되면 작은 힘으로 큰 힘을 낼 수 있습니다. 바이스 플라이어와 프레스, 접이식 의자의 고정 장치가 이 위치를 이용합니다.</p>
+<h2>가운데 막대가 그리는 길</h2>
+<p>가운데 막대에 점을 하나 붙이면 원도 직선도 아닌 길을 그립니다. 그림에서 노란 점의 높이를 바꾸면 물방울, 콩, 8자 모양이 차례로 나타납니다. 아래쪽이 거의 평평한 길을 골라 발을 붙이면 걷는 다리가 됩니다. 발이 땅에 있는 동안은 곧게 밀고, 돌아올 때는 들립니다. 네덜란드의 예술가 테오 얀선이 바람으로 걷게 한 해변의 조형물도 막대만으로 이런 길을 만듭니다.</p>
+<p>증기 기관을 개량한 제임스 와트는 1784년에 이 성질로 피스톤을 거의 곧게 움직였습니다. 길고 곧은 홈을 깎을 기계가 없던 때였습니다. 막대만으로 완전한 직선을 그리는 기구는 80년 뒤에야 나왔습니다.</p>
+<h2>직접 설계하는 순서</h2>
+<ol><li>시작과 끝 두 자세를 종이에 그립니다. 뚜껑이라면 닫혔을 때와 열렸을 때입니다.</li><li>움직이는 물건에 점 두 개를 찍습니다. 두 자세에서 같은 점끼리 잇고, 그 선의 수직 이등분선을 그립니다.</li><li>받침의 관절은 각각의 이등분선 위 어디에 두어도 두 자세를 지납니다. 몸체 안에 들어가는 위치를 고릅니다.</li><li>두꺼운 종이와 압정으로 만들어 움직여 봅니다. 중간에 부딪히는 곳은 종이로도 드러납니다.</li><li>길이를 정했으면 모델로 만들어 관절의 틈과 간섭을 확인합니다.</li></ol>
+<p>순수3D에서는 부품을 관절로 잇고 한쪽에 모터를 연결해 움직여 볼 수 있으며, 부딪히는 부분을 알려 줍니다. 3D 프린터로 만든다면 관절에 <a class="lk" href="blog/fit.html">0.3mm에서 0.4mm의 틈</a>을 두고, 자주 움직이는 축에는 금속 핀이나 볼트를 쓰시기를 권합니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/thread.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-thread.webp" alt=""><div><span>3D 설계</span><h3>나사는 어떻게 힘을 키우는가</h3><p>5kg으로 돌린 렌치가 볼트를 380kg으로 조입니다. 나사의 원리와 실제로 쓰이는 힘의 비율, 3D 프린터로 나사를 만들 때의 기준을 설명합니다.</p></div></a><a class="post " href="blog/infill.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-infill.webp" alt=""><div><span>3D 설계</span><h3>속을 얼마나 채워야 할까</h3><p>3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 무게, 시간, 강도를 비교하고 용도에 맞는 값을 고르는 기준을 정리했습니다.</p></div></a><a class="post " href="blog/fit.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-fit.webp" alt=""><div><span>3D 설계</span><h3>끼워 맞춤의 틈</h3><p>10mm 구멍에는 10mm 축이 들어가지 않습니다. 움직이는 맞춤과 고정되는 맞춤에 필요한 틈을 표로 정리하고, 내 프린터의 값을 찾는 방법을 설명합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>막대 네 개로 만드는 움직임</h1><p>막대 네 개를 이어 붙이면 도는 것이 흔들리는 것으로, 흔들리는 것이 걷는 것으로 바뀝니다.</p><p>자동차의 와이퍼는 좌우로 흔들립니다. 그런데 그것을 움직이는 모터는 한쪽으로만 돕니다. 도는 것을 흔들리는 것으로 바꾸는 장치가 그 사이에 있습니다. 막대 몇 개입니다. 톱니도 전자 장치도 없습니다.</p>
-
-<h2>넷이면 충분합니다</h2>
-<p>막대 세 개를 이어 삼각형을 만들면 꼼짝하지 않습니다. 다리와 지붕이 삼각형으로 되어 있는 까닭입니다. 막대 네 개를 이으면 움직입니다. 그것도 아무렇게나 흔들리지 않고 정해진 길로만 움직입니다. 하나를 돌리면 나머지의 자리가 모두 정해집니다.</p>
-<p>넷 가운데 하나를 바닥에 붙이면 나머지 셋이 기계가 됩니다. 어느 것을 얼마나 길게 하느냐에 따라 한 바퀴 돌기도 하고 흔들리기만 하기도 합니다. 가장 짧은 막대와 가장 긴 막대를 더한 길이가 나머지 둘을 더한 것보다 크지 않으면 짧은 막대가 끝까지 돌 수 있습니다. 19세기 독일의 그라스호프가 정리한 규칙입니다.</p>
-<h2>가운데 막대에 연필을 달면</h2>
-<p>재미있는 것은 가운데 막대에 점을 하나 찍고 그 점이 지나가는 길을 그려 볼 때입니다. 물방울, 콩, 숫자 8, 한쪽이 거의 곧은 길. 위의 그림에서 노란 점의 높이를 바꾸면 전혀 다른 길이 나옵니다.</p>
-<p>이 길을 잘 고르면 일을 시킬 수 있습니다. 아래쪽이 평평하고 위쪽이 둥근 길을 찾아 발을 달면 걷는 다리가 됩니다. 발이 땅에 닿는 동안에는 곧게 가고, 돌아올 때는 들려서 돌아옵니다. 네덜란드의 한 예술가는 막대만으로 바람을 받아 해변을 걷는 거대한 짐승을 만들었습니다.</p>
-<h2>곧은 선이 어려웠던 시절</h2>
-<p>증기 기관을 고치던 제임스 와트는 뜻밖의 문제에 부딪혔습니다. 피스톤은 곧게 오르내려야 하는데 큰 막대의 끝은 둥글게 움직입니다. 지금이라면 곧은 홈을 파면 되지만 당시에는 길고 곧은 홈을 깎을 기계가 없었습니다.</p>
-<p>와트는 막대를 이어서 거의 곧게 움직이는 점을 찾았습니다. 1784년의 일입니다. 그는 증기 기관보다 이 장치를 더 자랑스러워했다고 합니다. 완전히 곧은 선을 막대만으로 그리는 방법은 그 뒤로 80년이 지나서야 나왔습니다. 곧은 것이 가장 단순해 보이지만 만드는 일은 단순하지 않았습니다.</p>
-<h2>곳곳에 숨어 있는 네 막대</h2>
-<ul><li>자전거를 타는 다리. 자전거의 몸체와 페달 축, 종아리와 허벅지가 네 막대입니다.</li><li>위로 들리며 앞으로 나오는 부엌 찬장의 문.</li><li>물건을 꽉 무는 집게. 막대들이 거의 한 줄로 펴질 때 힘이 가장 커집니다.</li><li>굴착기의 삽. 피스톤이 미는 곧은 움직임을 퍼 올리는 움직임으로 바꿉니다.</li><li>무릎. 뼈와 인대가 이루는 모양이 네 막대에 가까워서, 접으면서 미끄러지듯 움직입니다.</li></ul>
-<h2>만들어 보기 좋은 기계</h2>
-<p>기계를 처음 만들어 보고 싶다면 네 막대가 좋습니다. 두꺼운 종이와 압정 네 개면 됩니다. 길이를 조금씩 바꾸어 보면 무엇이 어떻게 달라지는지 손이 먼저 압니다. 순수3D에서는 부품을 관절로 잇고 한쪽에 모터를 달아 움직여 볼 수 있습니다. 부딪히는 곳이 있으면 알려 줍니다.</p>
-<p>계산으로 길을 찾을 수도 있습니다. 원하는 길을 정해 주면 막대의 길이를 찾아 주는 방법이 있고, 요즘은 AI도 꽤 잘합니다. 그래도 처음에는 직접 길이를 바꾸어 보시기를 권합니다. 답을 받는 것과 이런 모양이 나올 수도 있구나 하고 놀라는 것은 다른 경험입니다. 새로운 기계는 대개 뒤의 것에서 나왔습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

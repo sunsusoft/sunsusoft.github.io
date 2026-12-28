@@ -3,73 +3,85 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-compress">
 <title>파일은 어떻게 작아지는가 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="압축한 파일은 작아졌는데 풀면 원래대로 돌아옵니다. 아무것도 버리지 않고 줄이는 방법을 글자 단위로 살펴봅니다.">
+<meta name="description" content="압축한 파일은 작아졌다가 풀면 한 글자도 빠짐없이 돌아옵니다. ZIP 안에서 일어나는 두 가지 일과 압축되지 않는 파일의 이유를 설명합니다. 문서 폴더를 압축하면 크기가 절반 아래로 줄어들 때가 많습니다. 풀면 원래와 완전히 같습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/compress.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="파일은 어떻게 작아지는가">
-<meta property="og:description" content="압축한 파일은 작아졌는데 풀면 원래대로 돌아옵니다. 아무것도 버리지 않고 줄이는 방법을 글자 단위로 살펴봅니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/compress.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"파일은 어떻게 작아지는가","description":"압축한 파일은 작아졌는데 풀면 원래대로 돌아옵니다. 아무것도 버리지 않고 줄이는 방법을 글자 단위로 살펴봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-compress.jpg","url":"https://sunsusoft.github.io/blog/compress.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="파일은 어떻게 작아지는가">
+<meta property="og:description" content="압축한 파일은 작아졌다가 풀면 한 글자도 빠짐없이 돌아옵니다. ZIP 안에서 일어나는 두 가지 일과 압축되지 않는 파일의 이유를 설명합니다. 문서 폴더를 압축하면 크기가 절반 아래로 줄어들 때가 많습니다. 풀면 원래와 완전히 같습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/compress.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-compress.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="파일은 어떻게 작아지는가">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="문서">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/compress.html#post","headline":"파일은 어떻게 작아지는가","description":"압축한 파일은 작아졌다가 풀면 한 글자도 빠짐없이 돌아옵니다. ZIP 안에서 일어나는 두 가지 일과 압축되지 않는 파일의 이유를 설명합니다.","image":"https://sunsusoft.github.io/og/c-compress.jpg","url":"https://sunsusoft.github.io/blog/compress.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/compress.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"문서","wordCount":463,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"문서","item":"https://sunsusoft.github.io/blog-docs.html"},{"@type":"ListItem","position":4,"name":"파일은 어떻게 작아지는가","item":"https://sunsusoft.github.io/blog/compress.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>파일은 어떻게 작아지는가</h1><p>압축한 파일은 작아졌는데 풀면 원래대로 돌아옵니다. 아무것도 버리지 않고 줄이는 방법을 글자 단위로 살펴봅니다.</p><p>문서 여러 개를 하나로 묶으면 크기가 줄어듭니다. 풀면 한 글자도 빠짐없이 돌아옵니다. 익숙해서 신기하지 않지만 잘 생각해 보면 이상한 일입니다. 줄어든 만큼은 어디로 간 것일까요.</p>
-
-<h2>고르지 않다는 것</h2>
-<p>답은 글에 되풀이가 많다는 데 있습니다. 컴퓨터는 글자마다 같은 크기의 자리를 줍니다. 자주 나오는 이와 평생 한 번 나올까 말까 한 뷁이 똑같은 자리를 차지합니다. 공평하지만 낭비입니다.</p>
-<p>자주 나오는 글자에 짧은 번호를, 드물게 나오는 글자에 긴 번호를 주면 전체가 짧아집니다. 모스 부호가 영어에서 가장 자주 쓰는 E를 점 하나로 정한 것과 같은 생각입니다. 위의 그림에서 글을 바꾸어 보시면, 같은 글자가 많을수록 많이 줄고 골고루 섞여 있을수록 덜 줄어드는 것을 보실 수 있습니다.</p>
-<h2>시험 대신 쓴 보고서</h2>
-<p>이 방법을 찾은 사람은 데이비드 허프먼입니다. 1951년에 대학원 수업을 듣던 그는 기말시험을 볼지 보고서를 쓸지 고를 수 있었습니다. 보고서의 문제는 가장 짧은 번호를 만드는 방법을 찾는 것이었습니다. 교수는 그 문제가 아직 풀리지 않았다는 말을 하지 않았습니다.</p>
-<p>몇 달을 매달리다 포기하고 시험공부를 하려던 때에 답이 떠올랐다고 합니다. 위에서부터 나누는 대신 가장 드문 두 글자부터 묶어 올라가는 것이었습니다. 스승이 풀지 못한 문제를 스물다섯 살의 학생이 풀었습니다. 지금도 여러분의 휴대폰에 있는 거의 모든 사진과 압축 파일이 이 방법을 씁니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-docs.html">문서</a></p><h1>파일은 어떻게 작아지는가</h1><p class="lead">압축한 파일은 작아졌다가 풀면 한 글자도 빠짐없이 돌아옵니다. ZIP 안에서 일어나는 두 가지 일과 압축되지 않는 파일의 이유를 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 5분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>문서 폴더를 압축하면 크기가 절반 아래로 줄어들 때가 많습니다. 풀면 원래와 완전히 같습니다. 내용이 사라지지 않았는데 크기가 줄었다면, 원래의 파일에 없어도 되는 것이 들어 있었다는 뜻입니다. 그것이 무엇인지 글자 단위로 살펴보겠습니다.</p>
+</div><div class="art bd ">
+<h2>자주 나오는 글자에 짧은 번호를</h2>
+<p>컴퓨터는 글자마다 같은 크기의 자리를 줍니다. 한글 한 글자에 보통 16비트나 24비트입니다. 하지만 글자는 고르게 쓰이지 않습니다. 위의 예문 스물여덟 글자에는 장이 열두 번, 공이 일곱 번 나오고 나머지 일곱 종류가 아홉 번을 나누어 가집니다.</p>
+<p>장에는 한 자리, 공에는 두 자리 번호를 주고 한 번 나오는 글자에는 다섯 자리 번호를 주면, 448비트가 69비트로 줄어듭니다. 글자의 비율로 계산한 이론상의 한계가 68비트이니 거의 한계까지 줄인 것입니다. 어떤 번호도 다른 번호의 앞부분과 같지 않도록 정하기 때문에 구분 기호 없이 이어 적어도 다시 나눌 수 있습니다.</p>
+<p>이 번호를 정하는 가장 좋은 방법은 1951년 MIT의 대학원생 데이비드 허프먼이 찾았습니다. 가장 드문 두 글자를 묶어 하나로 치고, 다시 가장 드문 둘을 묶는 일을 하나가 남을 때까지 반복합니다. 기말시험 대신 고른 과제였는데, 담당 교수도 풀지 못한 문제라는 사실은 알려 주지 않았다고 합니다.</p>
 <h2>앞에 나온 말을 가리키기</h2>
-<p>글자만 세는 것으로는 부족합니다. 글에는 같은 낱말과 같은 문장이 되풀이됩니다. 그래서 두 번째 방법을 함께 씁니다. 앞에 나온 것과 같은 부분이 나오면 다시 적는 대신 120자 앞에서부터 15자라고 적는 것입니다. 1977년에 나온 이 방법과 허프먼의 방법을 이어 붙인 것이 우리가 흔히 쓰는 ZIP입니다.</p>
-<p>문서 파일도 이 안에 들어 있습니다. HWPX와 DOCX의 이름을 바꾸어 zip으로 만들면 풀립니다. 안에는 글이 담긴 텍스트 파일과 그림이 들어 있습니다. <a class="lk" href="blog/hwpx.html">HWPX를 열어 보면</a>에서 그 속을 들여다보았습니다.</p>
-<h2>줄일 수 없는 것</h2>
-<p>이미 압축한 파일을 한 번 더 압축하면 줄어들지 않습니다. 오히려 조금 커집니다. 되풀이를 모두 없앴기 때문에 더 없앨 것이 없습니다. 사진 파일을 묶어도 크기가 그대로인 이유입니다.</p>
-<p>모든 파일을 줄이는 방법은 있을 수 없습니다. 이것은 기술이 모자라서가 아니라 셈의 문제입니다. 열 글자로 된 글의 가짓수는 아홉 글자로 된 글의 가짓수보다 많습니다. 모두를 짧게 만들면 서로 다른 두 글이 같은 것으로 줄어들고, 그러면 풀 때 어느 쪽인지 알 수 없습니다. 무엇이든 절반으로 줄여 준다는 프로그램이 있다면 사지 않으시는 편이 좋습니다.</p>
-<h2>버리는 압축</h2>
-<p>사진과 음악은 훨씬 더 많이 줄어듭니다. 여기에는 다른 방법이 더해집니다. 사람이 알아차리지 못할 것을 골라 버리는 것입니다. 풀어도 원래대로 돌아오지 않지만 돌아오지 않았다는 것을 모릅니다. <a class="lk" href="blog/jpeg.html">사진을 저장할 때 버려지는 것</a>에서 이어집니다.</p>
-<p>버리지 않는 압축에는 배울 점이 있습니다. 내용을 하나도 잃지 않고 길이만 줄이려면 무엇이 되풀이되는지 알아야 합니다. 글을 고치는 일도 비슷합니다. 뜻은 그대로 두고 되풀이만 덜어 냈을 때 글은 짧아지고 또렷해집니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>글에는 같은 낱말과 문장이 되풀이됩니다. 1977년 이스라엘의 연구자 렘펠과 지브는 되풀이되는 부분을 다시 적는 대신, 몇 글자 앞에서부터 몇 글자를 가져오라고 적는 방법을 내놓았습니다.</p>
+<div class="fx">순수오피스는 문서를 엽니다. 순수오피스는 PDF도 엽니다.<br>순수오피스는 문서를 엽니다. [16자 앞에서 7자]PDF도 엽니다.</div>
+<p>ZIP은 이 방법으로 되풀이를 줄인 다음 허프먼의 방법으로 번호를 다시 매깁니다. HWPX와 DOCX, XLSX도 여러 파일을 ZIP으로 묶은 것입니다. 이름을 zip으로 바꾸면 풀어 볼 수 있습니다. <a class="lk" href="blog/hwpx.html">HWPX 안을 들여다본 글</a>에서 실제 구조를 확인하실 수 있습니다.</p>
+<h2>무엇이 잘 줄어드는가</h2>
+<table><tr><th>파일</th><th>압축했을 때</th><th>이유</th></tr><tr><td>글, 코드, CSV</td><td>20~40%로 줄어듦</td><td>되풀이가 많습니다</td></tr><tr><td>BMP, WAV</td><td>많이 줄어듦</td><td>원래 값을 그대로 저장합니다</td></tr><tr><td>JPG, MP4, MP3</td><td>거의 그대로</td><td>이미 압축되어 있습니다</td></tr><tr><td>DOCX, HWPX, PDF</td><td>조금 줄거나 그대로</td><td>안에서 압축되어 있습니다</td></tr><tr><td>암호를 건 파일</td><td>그대로</td><td>되풀이가 보이지 않도록 섞었습니다</td></tr></table>
+<p>이 블로그의 글 다섯 편을 모은 3만 7,825바이트짜리 파일을 압축하니 1만 2,963바이트가 되었습니다. 34%입니다. 같은 파일을 한 번 더 압축하자 1만 2,974바이트로 오히려 11바이트 늘었습니다. 없앨 되풀이는 이미 없고, 압축했다는 표시만 더해졌기 때문입니다. 파일에 암호를 걸고 압축도 하려면 압축을 먼저 해야 하는 이유도 여기에 있습니다.</p>
+<h2>모든 파일을 줄이는 방법은 없습니다</h2>
+<p>기술이 부족해서가 아니라 개수를 세어 보면 불가능합니다. 10비트로 만들 수 있는 파일은 1,024가지이고, 그보다 짧은 파일은 모두 합쳐도 1,023가지입니다. 1,024가지를 모두 더 짧게 만들면 적어도 둘은 같은 결과가 되고, 풀 때 어느 쪽이었는지 알 수 없습니다. 무엇이든 절반으로 줄인다는 프로그램은 믿지 않으셔도 됩니다.</p>
+<p>사진과 음악이 10분의 1까지 줄어드는 것은 다른 방법을 더하기 때문입니다. 사람이 알아차리기 어려운 정보를 골라 버립니다. 이쪽은 풀어도 원래대로 돌아오지 않습니다. <a class="lk" href="blog/jpeg.html">사진을 저장할 때 버려지는 것</a>에서 이어집니다.</p>
+<h2>메일에 붙일 파일이 클 때</h2>
+<ol><li>무엇이 자리를 차지하는지 먼저 봅니다. 문서가 큰 이유는 대부분 안에 든 사진입니다.</li><li>사진이 원인이면 사진의 크기를 줄입니다. 화면으로 볼 문서라면 가로 1,600픽셀이면 충분합니다.</li><li>PDF라면 용량 줄이기 기능을 씁니다. 순수오피스의 PDF 도구에도 있습니다. 인쇄할 문서는 원본을 따로 남겨 둡니다.</li><li>여러 파일을 하나로 보내는 것이 목적이라면 ZIP으로 묶습니다. 크기가 줄지 않더라도 빠뜨리는 파일이 없어집니다.</li></ol></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="office.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-office.webp" alt="순수오피스"><div><b>순수오피스</b><span>한글, 워드, 엑셀, 파워포인트, PDF를 하나의 앱에서 열고 편집합니다.</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/libre.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-libre.webp" alt=""><div><span>문서</span><h3>독일 슐레스비히홀슈타인주의 오픈소스 전환</h3><p>독일의 한 주가 마이크로소프트 오피스에서 리브레오피스로 옮겨 가고 있습니다. 2026년까지의 결과와 비용, 막힌 곳, 우리가 참고할 점을 정리합니다.</p></div></a><a class="post " href="blog/backup.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-backup.webp" alt=""><div><span>문서</span><h3>858TB가 사라진 화재와 3-2-1 백업</h3><p>2025년 국가정보자원관리원 화재에서는 백업이 있었는데도 자료를 되살리지 못했습니다. 백업과 복사본이 어떻게 다른지, 집과 작은 사무실에서 어떻게 하면 되는지 정리합니다.</p></div></a><a class="post " href="blog/table.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-table.webp" alt=""><div><span>문서</span><h3>표로 만든 문서를 AI가 어려워하는 이유</h3><p>사람에게는 잘 정리된 신청서가 AI에게는 순서가 뒤섞인 글자로 읽히기도 합니다. 자료를 담은 표와 모양을 잡는 표의 차이, 그리고 읽기 쉬운 문서로 고치는 방법을 설명합니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

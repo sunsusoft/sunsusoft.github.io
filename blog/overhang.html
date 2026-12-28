@@ -3,60 +3,66 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-overhang">
 <title>3D 프린터는 왜 45도를 기준으로 삼는가 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.">
+<meta name="description" content="층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다. 3D 프린터는 녹인 플라스틱을 얇은 층으로 쌓아 물건을 만듭니다. 층은 아래층 위에만 놓을 수 있으므로, 기울어진 벽에는 한계가 있습니다. 흔히 45도까지는 지지대 없이 출력할 수 있다고 말합니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/overhang.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="3D 프린터는 왜 45도를 기준으로 삼는가">
-<meta property="og:description" content="층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/overhang.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3D 프린터는 왜 45도를 기준으로 삼는가","description":"층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-overhang.jpg","url":"https://sunsusoft.github.io/blog/overhang.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="3D 프린터는 왜 45도를 기준으로 삼는가">
+<meta property="og:description" content="층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다. 3D 프린터는 녹인 플라스틱을 얇은 층으로 쌓아 물건을 만듭니다. 층은 아래층 위에만 놓을 수 있으므로, 기울어진 벽에는 한계가 있습니다. 흔히 45도까지는 지지대 없이 출력할 수 있다고 말합니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/overhang.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-overhang.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D 프린터는 왜 45도를 기준으로 삼는가">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/overhang.html#post","headline":"3D 프린터는 왜 45도를 기준으로 삼는가","description":"층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.","image":"https://sunsusoft.github.io/og/b-overhang.jpg","url":"https://sunsusoft.github.io/blog/overhang.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/overhang.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":456,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"3D 프린터는 왜 45도를 기준으로 삼는가","item":"https://sunsusoft.github.io/blog/overhang.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>3D 프린터는 왜 45도를 기준으로 삼는가</h1><p>층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.</p><p>3D 프린터는 녹인 플라스틱을 얇은 층으로 쌓아 물건을 만듭니다. 층은 아래층 위에만 놓을 수 있으므로, 기울어진 벽에는 한계가 있습니다. 흔히 45도까지는 지지대 없이 출력할 수 있다고 말합니다. 이 숫자는 어디에서 나왔을까요.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>3D 프린터는 왜 45도를 기준으로 삼는가</h1><p class="lead">층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>3D 프린터는 녹인 플라스틱을 얇은 층으로 쌓아 물건을 만듭니다. 층은 아래층 위에만 놓을 수 있으므로, 기울어진 벽에는 한계가 있습니다. 흔히 45도까지는 지지대 없이 출력할 수 있다고 말합니다. 이 숫자는 어디에서 나왔을까요.</p>
 <h2>한 층이 밀리는 거리</h2>
 <p>기울어진 벽을 쌓으면 층마다 조금씩 옆으로 밀립니다. 밀리는 거리는 층 높이에 기울기의 탄젠트를 곱한 값입니다. 45도의 탄젠트는 1이므로 층 높이만큼 밀립니다. 층 높이가 0.2mm이고 선의 폭이 0.4mm라면 절반은 아래층 위에, 절반은 허공에 놓입니다.</p>
-
+</div><div class="art bd ">
 <h2>45도는 규칙이 아니라 출발점</h2>
 <p>위에서 층 높이를 0.1mm로 낮춰 보세요. 같은 45도에서도 아래층이 받치는 비율이 75%로 늘어납니다. 층을 얇게 하면 더 기울어진 벽도 만들 수 있지만 시간이 두 배로 걸립니다. 선의 폭을 넓히는 것도 비슷한 효과가 있습니다.</p>
 <p>재료와 온도, 식히는 바람의 세기도 영향을 줍니다. 그래서 45도는 어떤 프린터에서나 대체로 안전한 기준일 뿐이고, 자신의 프린터에서 어디까지 가능한지는 직접 출력해 확인하는 것이 정확합니다.</p>
@@ -64,10 +70,21 @@
 <p>층 높이 0.2mm, 선 폭 0.4mm로 계산한 값입니다. 45도를 지나면 받치는 비율이 빠르게 줄어드는 것을 볼 수 있습니다.</p>
 <h2>각도를 재는 방향이 다릅니다</h2>
 <p>프로그램의 설정에서 각도를 읽을 때 주의할 점이 있습니다. 어떤 프로그램은 수직에서 기운 정도를 각도로 삼고, 어떤 프로그램은 바닥과 이루는 각도를 씁니다. Cura는 앞의 방식, PrusaSlicer는 뒤의 방식입니다. 60도라는 같은 숫자가 한쪽에서는 많이 누운 벽을, 다른 쪽에서는 거의 선 벽을 뜻합니다. 다른 사람의 설정을 옮길 때는 숫자보다 기준을 먼저 확인해야 합니다.</p>
+<h2>자기 프린터의 한계를 재는 방법</h2>
+<ol><li>30도부터 70도까지 5도씩 기울어진 벽이 나란히 붙은 시험물을 출력합니다. 오버행 테스트로 검색하면 공개된 모델이 많습니다.</li><li>평소에 쓰는 재료와 온도, 층 높이를 그대로 씁니다. 시험만 천천히 출력하면 의미가 없습니다.</li><li>아래쪽 면을 봅니다. 선이 처지거나 표면이 거칠어지기 시작하는 각도가 그 프린터의 한계입니다.</li><li>그보다 5도 작은 값을 지지대 설정에 적습니다.</li></ol>
+<p>같은 프린터에서도 벽이 어느 쪽을 향하는지에 따라 결과가 다를 수 있습니다. 식히는 바람이 한쪽에서만 불기 때문입니다. 중요한 면은 바람이 잘 닿는 쪽을 향하게 놓습니다.</p>
+<h2>재료마다 다른 특성</h2>
+<table><tr><th>재료</th><th>기울어진 면</th><th>이유</th></tr><tr><td>PLA</td><td>가장 유리합니다</td><td>바람을 세게 불어 빨리 굳힐 수 있습니다</td></tr><tr><td>PETG</td><td>처지거나 실이 생기기 쉽습니다</td><td>천천히 굳고 끈적입니다</td></tr><tr><td>ABS, ASA</td><td>바람을 줄여야 해서 불리합니다</td><td>급하게 식히면 층이 갈라지고 휘어집니다</td></tr><tr><td>TPU</td><td>지지대를 떼어 내기 어렵습니다</td><td>부드러워 지지대와 함께 늘어납니다</td></tr></table>
 <h2>지지대를 줄이는 설계</h2>
 <ul><li>출력하는 방향을 바꿉니다. 같은 물건도 눕히거나 뒤집으면 기울어진 면이 줄어듭니다.</li><li>수평으로 튀어나온 부분 아래에 45도 경사를 덧댑니다.</li><li>가로로 뚫린 둥근 구멍은 위쪽을 뾰족하게 만듭니다. 물방울 모양의 구멍은 지지대가 필요 없습니다.</li><li>양쪽이 받쳐진 짧은 구간은 다리처럼 건너갈 수 있습니다.</li></ul>
 <p>순수3D는 출력하기 전에 문제가 되는 부분을 표시하고 출력 방향을 추천합니다. 다만 추천은 계산의 결과이고, 어느 면이 매끈해야 하는지는 물건을 쓰는 사람만 알고 있습니다. 마지막 선택은 사용자의 몫입니다.</p>
-<p class="ref">참고: <a class="lk" href="https://all3dp.com/2/3d-printing-overhang-how-to-master-overhangs-exceeding-45/">All3DP, 45도를 넘는 오버행 출력하기</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>지지대를 피할 수 없다면 떼어 내기 쉽게 만듭니다. 지지대와 물건 사이에 한 층 정도의 틈을 두면 아래 면은 조금 거칠어지지만 손으로 뗄 수 있습니다. 매끈해야 하는 면이 아래로 오지 않도록 방향을 정하는 것이 가장 좋은 방법입니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://all3dp.com/2/3d-printing-overhang-how-to-master-overhangs-exceeding-45/">All3DP, 45도를 넘는 오버행 출력하기</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/involute.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-involute.webp" alt=""><div><span>3D 설계</span><h3>톱니의 곡선은 실에서 나옵니다</h3><p>원에 감긴 실을 풀 때 생기는 곡선이 기어를 일정하게 돌립니다.</p></div></a><a class="post " href="blog/gear.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-gear.webp" alt=""><div><span>3D 설계</span><h3>유성기어의 비율은 어떻게 정해지는가</h3><p>톱니 수를 바꾸면 비율이 달라지고, 조합에 따라 조립할 수 없는 기어가 되기도 합니다.</p></div></a><a class="post " href="blog/params.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-stand.webp" alt=""><div><span>3D 설계</span><h3>숫자 하나로 모양이 바뀌는 설계</h3><p>휴대폰 거치대를 변수로 설계하면 휴대폰이 바뀌어도 다시 그릴 필요가 없습니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

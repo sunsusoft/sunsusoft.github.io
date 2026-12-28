@@ -3,74 +3,89 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-notice">
-<title>저작자 표시를 지우는 일 | 순수소프트</title>
+<title>오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="파일 맨 위에 적힌 이름 몇 줄을 지우는 데는 1초도 걸리지 않습니다. 그 몇 줄이 왜 중요한지, 지웠을 때 어떤 일이 생겼는지 이야기합니다.">
+<meta name="description" content="2025년 12월 깃허브에서 한 반도체 회사의 저장소가 막혔습니다. FFmpeg의 저작자 표시를 지웠다는 신고 때문입니다. 표시가 하는 일과 앱에 넣는 방법을 정리했습니다. 오픈소스 코드의 파일을 열면 맨 위에 비슷한 문구가 있습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/notice.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="저작자 표시를 지우는 일">
-<meta property="og:description" content="파일 맨 위에 적힌 이름 몇 줄을 지우는 데는 1초도 걸리지 않습니다. 그 몇 줄이 왜 중요한지, 지웠을 때 어떤 일이 생겼는지 이야기합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/notice.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"저작자 표시를 지우는 일","description":"파일 맨 위에 적힌 이름 몇 줄을 지우는 데는 1초도 걸리지 않습니다. 그 몇 줄이 왜 중요한지, 지웠을 때 어떤 일이 생겼는지 이야기합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-notice.jpg","url":"https://sunsusoft.github.io/blog/notice.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법">
+<meta property="og:description" content="2025년 12월 깃허브에서 한 반도체 회사의 저장소가 막혔습니다. FFmpeg의 저작자 표시를 지웠다는 신고 때문입니다. 표시가 하는 일과 앱에 넣는 방법을 정리했습니다. 오픈소스 코드의 파일을 열면 맨 위에 비슷한 문구가 있습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/notice.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-notice.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="오픈소스">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/notice.html#post","headline":"오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법","description":"2025년 12월 깃허브에서 한 반도체 회사의 저장소가 막혔습니다. FFmpeg의 저작자 표시를 지웠다는 신고 때문입니다. 표시가 하는 일과 앱에 넣는 방법을 정리했습니다.","image":"https://sunsusoft.github.io/og/c-notice.jpg","url":"https://sunsusoft.github.io/blog/notice.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/notice.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"오픈소스","wordCount":528,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"오픈소스","item":"https://sunsusoft.github.io/blog-open.html"},{"@type":"ListItem","position":4,"name":"오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법","item":"https://sunsusoft.github.io/blog/notice.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>저작자 표시를 지우는 일</h1><p>파일 맨 위에 적힌 이름 몇 줄을 지우는 데는 1초도 걸리지 않습니다. 그 몇 줄이 왜 중요한지, 지웠을 때 어떤 일이 생겼는지 이야기합니다.</p><p>오픈소스 코드의 파일을 열면 맨 위에 비슷한 문구가 있습니다. 누가 언제 만들었고 어떤 조건으로 쓸 수 있는지를 적은 몇 줄입니다. 프로그램이 움직이는 데는 아무런 영향이 없습니다. 지워도 오류가 나지 않습니다. 그래서 지우는 사람이 있습니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-open.html">오픈소스</a></p><h1>오픈소스 저작권 표시를 지우면 안 되는 이유와 올바르게 남기는 방법</h1><p class="lead">2025년 12월 깃허브에서 한 반도체 회사의 저장소가 막혔습니다. FFmpeg의 저작자 표시를 지웠다는 신고 때문입니다. 표시가 하는 일과 앱에 넣는 방법을 정리했습니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 5분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>오픈소스 코드의 파일을 열면 맨 위에 비슷한 문구가 있습니다. 누가 언제 만들었고 어떤 조건으로 쓸 수 있는지를 적은 몇 줄입니다. 프로그램이 움직이는 데는 아무런 영향이 없습니다. 지워도 오류가 나지 않습니다. 그래서 지우는 사람이 있습니다.</p>
 <h2>2년을 기다린 통지</h2>
 <p>2025년 12월, 코드 저장소 깃허브에서 한 반도체 회사의 저장소가 막혔습니다. 영상과 소리를 다루는 오픈소스 FFmpeg의 개발자들이 저작권 침해를 신고했기 때문입니다. FFmpeg에서 가져온 코드에서 원래 만든 사람들의 표시를 지우고, 더 느슨한 다른 라이선스를 붙여 자기 것처럼 내놓았다는 주장이었습니다. 개발자들은 거의 2년 전에 이 문제를 알렸지만 고쳐지지 않았다고 했습니다.</p>
 <p>FFmpeg는 세상에서 가장 많이 쓰이는 소프트웨어 가운데 하나입니다. 인터넷에서 영상을 보았다면 거의 틀림없이 이 코드의 도움을 받았습니다. 그것을 만든 사람들이 요구한 것은 큰돈이 아니라 이름을 남기고 같은 조건을 지켜 달라는 것이었습니다.</p>
 <h2>이름이 하는 일</h2>
-
-<p>저작자 표시는 자랑을 위한 것이 아닙니다. 몇 가지 실제적인 일을 합니다. 코드에 문제가 있을 때 누구에게 물어야 하는지 알려 줍니다. 어떤 조건으로 써도 되는지 다음 사람에게 전합니다. 보안 문제가 발견되었을 때 어떤 제품에 그 코드가 들어 있는지 찾을 수 있게 합니다. 표시가 지워지면 이 길이 모두 끊어집니다.</p>
-<p>그리고 무급으로 일하는 많은 개발자에게 이름은 거의 유일한 보상입니다. 이름이 알려지면 일자리를 얻고, 후원을 받고, 도와줄 사람을 만납니다. 돈을 받지 않겠다고 한 사람에게서 이름까지 가져가는 것은 조금 가져가는 것이 아니라 전부를 가져가는 것입니다.</p>
+</div><div class="art bd ">
+<p>저작자 표시는 몇 가지 실제적인 일을 합니다. 코드에 문제가 있을 때 누구에게 물어야 하는지 알려 줍니다. 어떤 조건으로 써도 되는지 다음 사람에게 전합니다. 보안 문제가 발견되었을 때 어떤 제품에 그 코드가 들어 있는지 찾을 수 있게 합니다. 표시가 지워지면 셋 다 할 수 없게 됩니다.</p>
+<p>그리고 무급으로 일하는 많은 개발자에게 이름은 거의 유일한 보상입니다. 이름이 알려지면 일자리를 얻고, 후원을 받고, 도와줄 사람을 만납니다. 돈을 받지 않는 사람에게서 이름까지 지우면 남는 보상이 없습니다.</p>
 <h2>가장 쉬운 의무</h2>
 <p>오픈소스 라이선스는 종류가 많고 조건도 다릅니다. 하지만 거의 모두가 공통으로 요구하는 것이 하나 있습니다. 저작권 표시와 라이선스 문구를 남기라는 것입니다. 가장 너그러운 라이선스로 꼽히는 MIT 라이선스는 사실상 이 한 가지만 요구합니다. 마음대로 쓰고, 고치고, 팔아도 됩니다. 이름만 남겨 달라고 합니다.</p>
-<p>그래서 이 의무를 어기는 것은 변명하기 어렵습니다. 어렵거나 비싸서 못 한 것이 아니기 때문입니다. <a class="lk" href="blog/freeride.html">기여하지 않는 상업화에 대하여</a>에서 우리는 코드를 가져가 돈을 벌면서 아무것도 돌려주지 않는 기업들을 비판했습니다. 돌려주지 않는 것은 적어도 라이선스를 어기는 것은 아닐 수 있습니다. 이름을 지우는 것은 다릅니다. 가장 낮은 선 아래의 일입니다.</p>
+<p>그래서 이 의무를 어기는 것은 변명하기 어렵습니다. 어렵거나 비싸서 못 한 것이 아니기 때문입니다. <a class="lk" href="blog/freeride.html">기여하지 않는 상업화에 대하여</a>에서 우리는 코드를 가져가 돈을 벌면서 아무것도 돌려주지 않는 기업들을 비판했습니다. 돌려주지 않는 것은 라이선스를 어기는 것이 아닐 때가 많지만, 표시를 지우는 것은 라이선스를 어기는 것입니다.</p>
+<h2>표시를 남기는 방법</h2>
+<p>처음 해 보는 분을 위해 순서를 적습니다. 앱 하나에 한두 시간이면 됩니다.</p>
+<ol><li>가져온 코드의 저장소에서 LICENSE 파일을 찾아 그대로 복사해 둡니다. NOTICE 파일이 있으면 함께 복사합니다.</li><li>파일 맨 위에 있는 저작권 표시는 고치지 않습니다. 내용을 고쳤다면 그 아래에 무엇을 언제 고쳤는지 한 줄을 더합니다.</li><li>앱의 설정이나 정보 화면에 오픈소스 라이선스 항목을 만들고 이름, 저작권 표시, 라이선스 전문을 넣습니다.</li><li>웹사이트라면 코드를 줄이는 도구의 설정에서 라이선스 주석을 남기거나 별도 파일로 모으는 기능을 켭니다.</li><li>새 부품을 넣을 때마다 목록에 더합니다. 자동으로 모아 주는 도구를 쓰면 빠뜨리는 일이 줄어듭니다.</li></ol>
+<table><tr><th>가져온 것</th><th>남길 것</th></tr><tr><td>라이브러리 전체</td><td>이름, 저작권 표시, 라이선스 전문</td></tr><tr><td>함수 하나</td><td>파일 맨 위나 함수 위에 출처 주소와 라이선스 이름</td></tr><tr><td>글꼴</td><td>글꼴 라이선스 전문. 이름을 바꾸라는 조건이 있는지 확인</td></tr><tr><td>아이콘, 그림</td><td>만든 사람과 라이선스. 상업적으로 써도 되는지 확인</td></tr></table>
 <h2>모르고 지우는 경우</h2>
 <p>모두가 나쁜 뜻으로 지우는 것은 아닙니다. 웹사이트에 올리는 코드는 용량을 줄이려고 설명을 자동으로 없애는데, 이때 저작자 표시도 함께 사라지는 경우가 있습니다. 코드의 일부만 복사하면서 맨 위의 표시를 빠뜨리기도 합니다. AI가 어디선가 배운 코드를 내놓을 때는 표시가 처음부터 붙어 있지 않습니다.</p>
 <p>모르고 한 일이라면 고치면 됩니다. 알려 준 사람에게 고맙다고 하고 표시를 되돌리면 대부분은 그것으로 끝납니다. 오픈소스 개발자들은 놀랄 만큼 참을성이 많습니다. 문제가 커지는 것은 알려 주었는데도 답하지 않을 때입니다.</p>
 <h2>우리 앱의 마지막 화면</h2>
-<p>순수소프트의 앱에는 사용한 오픈소스의 목록이 있습니다. 솔직히 이 화면을 보는 사용자는 거의 없을 것입니다. 만드는 데 시간이 들고 새 부품을 넣을 때마다 고쳐야 합니다. 그래도 영화가 끝난 뒤에 올라가는 이름들과 같다고 생각합니다. 관객 대부분이 자리를 뜨더라도 그 이름들은 올라가야 합니다.</p>
-<p>혹시 우리가 빠뜨린 이름이 있다면 알려 주시기 바랍니다. 부끄러운 일이지만 숨길 일은 아니고, 바로 고칠 일입니다.</p>
-<p class="ref">참고: <a class="lk" href="https://linuxiac.com/github-takes-down-rockchip-mpp-repository-after-ffmpeg-copyright-claim/">Linuxiac, FFmpeg의 신고로 깃허브가 저장소를 내린 사건</a>, <a class="lk" href="https://opensource.org/license/mit">MIT 라이선스 원문</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>순수소프트가 쓰는 오픈소스는 <a class="lk" href="open-source.html">오픈소스 안내</a>에 적혀 있습니다. 이 화면을 끝까지 보는 분은 많지 않을 것입니다. 그래도 새 부품을 넣을 때마다 고쳐야 하는 화면이라고 생각합니다.</p>
+<p>혹시 빠뜨린 이름이 있다면 알려 주시기 바랍니다. 확인하는 대로 고치겠습니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://linuxiac.com/github-takes-down-rockchip-mpp-repository-after-ffmpeg-copyright-claim/">Linuxiac, FFmpeg의 신고로 깃허브가 저장소를 내린 사건</a>, <a target="_blank" rel="noopener" class="lk" href="https://opensource.org/license/mit">MIT 라이선스 원문</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/gpl-korea.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-gpl-korea.webp" alt=""><div><span>오픈소스</span><h3>한컴 GPL 소송 정리, 고스트스크립트 사건과 회사가 점검할 것</h3><p>2016년 아티펙스는 한글과컴퓨터를 상대로 소송을 냈습니다. GPL이 계약인지 다툰 이 사건의 경과와, 오픈소스를 쓰는 회사가 출시 전에 확인할 목록을 정리했습니다.</p></div></a><a class="post " href="blog/open-source.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/r-tree.webp" alt=""><div><span>오픈소스</span><h3>오픈소스 위에서 만든다는 것</h3><p>두 사람이 오피스와 CAD를 만들 수 있는 이유는 오픈소스 생태계에 있습니다.</p></div></a><a class="post " href="blog/license.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-license.webp" alt=""><div><span>오픈소스</span><h3>오픈소스 라이선스 네 가지를 비교합니다</h3><p>MIT, Apache 2.0, MPL 2.0, LGPL 2.1이 요구하는 것과 우리가 지키는 방법입니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

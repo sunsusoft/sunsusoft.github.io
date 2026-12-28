@@ -3,76 +3,89 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-backup">
-<title>858테라바이트가 사라진 밤 | 순수소프트</title>
+<title>858TB가 사라진 화재와 3-2-1 백업 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="2025년 가을, 국가 전산실의 불로 공무원들이 함께 쓰던 저장 공간이 통째로 사라졌습니다. 백업이 있었는데도 왜 사라졌는지 되짚어 봅니다.">
+<meta name="description" content="2025년 국가정보자원관리원 화재에서는 백업이 있었는데도 자료를 되살리지 못했습니다. 백업과 복사본이 어떻게 다른지, 집과 작은 사무실에서 어떻게 하면 되는지 정리합니다. 2025년 9월 26일 저녁 8시 16분, 대전 국가정보자원관리원의 전산실에서 불이 났습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/backup.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="858테라바이트가 사라진 밤">
-<meta property="og:description" content="2025년 가을, 국가 전산실의 불로 공무원들이 함께 쓰던 저장 공간이 통째로 사라졌습니다. 백업이 있었는데도 왜 사라졌는지 되짚어 봅니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/backup.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"858테라바이트가 사라진 밤","description":"2025년 가을, 국가 전산실의 불로 공무원들이 함께 쓰던 저장 공간이 통째로 사라졌습니다. 백업이 있었는데도 왜 사라졌는지 되짚어 봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-backup.jpg","url":"https://sunsusoft.github.io/blog/backup.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="858TB가 사라진 화재와 3-2-1 백업">
+<meta property="og:description" content="2025년 국가정보자원관리원 화재에서는 백업이 있었는데도 자료를 되살리지 못했습니다. 백업과 복사본이 어떻게 다른지, 집과 작은 사무실에서 어떻게 하면 되는지 정리합니다. 2025년 9월 26일 저녁 8시 16분, 대전 국가정보자원관리원의 전산실에서 불이 났습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/backup.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-backup.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="858TB가 사라진 화재와 3-2-1 백업">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="문서">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/backup.html#post","headline":"858TB가 사라진 화재와 3-2-1 백업","description":"2025년 국가정보자원관리원 화재에서는 백업이 있었는데도 자료를 되살리지 못했습니다. 백업과 복사본이 어떻게 다른지, 집과 작은 사무실에서 어떻게 하면 되는지 정리합니다.","image":"https://sunsusoft.github.io/og/c-backup.jpg","url":"https://sunsusoft.github.io/blog/backup.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/backup.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"문서","wordCount":458,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"문서","item":"https://sunsusoft.github.io/blog-docs.html"},{"@type":"ListItem","position":4,"name":"858TB가 사라진 화재와 3-2-1 백업","item":"https://sunsusoft.github.io/blog/backup.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-docs.html">문서</a></p><h1>858TB가 사라진 화재와 3-2-1 백업</h1><p class="lead">2025년 국가정보자원관리원 화재에서는 백업이 있었는데도 자료를 되살리지 못했습니다. 백업과 복사본이 어떻게 다른지, 집과 작은 사무실에서 어떻게 하면 되는지 정리합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>2025년 9월 26일 저녁 8시 16분, 대전 국가정보자원관리원의 전산실에서 불이 났습니다. 정부 시스템 709개가 멈추었고 모두 되살리는 데 95일이 걸렸습니다. 공무원들이 업무 자료를 보관하던 저장 공간의 약 858테라바이트는 되살리지 못했습니다. 한 장에 3메가바이트인 사진으로 치면 2억 8천만 장이 넘는 양입니다.</p>
+<p>백업은 있었습니다. 원본과 같은 전산실에 있었습니다.</p>
+</div><div class="art bd ">
+<h2>복사본이 백업이 되는 조건</h2>
+<p>백업은 원본을 없앤 사건에서 살아남아야 합니다. 그래서 무엇으로부터 지키려는지에 따라 필요한 자리가 달라집니다.</p>
+</div><div class="art bd ">
+<table><tr><th>복사본의 자리</th><th>실수로 지움</th><th>기기 고장</th><th>도난과 화재</th><th>랜섬웨어</th></tr><tr><td>같은 폴더</td><td>약함</td><td>못 막음</td><td>못 막음</td><td>못 막음</td></tr><tr><td>같은 컴퓨터의 다른 디스크</td><td>막음</td><td>막음</td><td>못 막음</td><td>못 막음</td></tr><tr><td>늘 꽂아 둔 외장 디스크</td><td>막음</td><td>막음</td><td>못 막음</td><td>못 막음</td></tr><tr><td>평소에 빼 두는 외장 디스크</td><td>막음</td><td>막음</td><td>못 막음</td><td>막음</td></tr><tr><td>다른 장소나 온라인</td><td>막음</td><td>막음</td><td>막음</td><td>이전 판이 남으면 막음</td></tr></table>
+<p>어느 한 자리도 모든 칸을 채우지 못합니다. 3-2-1 규칙은 여기서 나옵니다. 자료를 세 벌 두고, 서로 다른 두 종류의 장치에 나누고, 한 벌은 다른 장소에 둡니다. 요즘은 한 벌을 네트워크에서 떼어 두라는 조건을 더하기도 합니다. 랜섬웨어는 연결된 백업부터 찾아 암호화하기 때문입니다.</p>
+<h2>너무 커서 못 했다는 말</h2>
+<p>보도에 따르면 자료의 양이 커서 다른 곳에 따로 두지 못했다고 합니다. 계산해 보면 858테라바이트를 초당 10기가비트 회선으로 옮기는 데는 쉬지 않고 8일쯤 걸립니다.</p>
+<div class="fx">858 × 10¹² × 8 ÷ (10 × 10⁹) = 686,400초, 약 7.9일</div>
+<p>처음 한 번이 오래 걸릴 뿐, 다음부터는 바뀐 부분만 보내면 됩니다. 기술로 불가능한 크기는 아니었고, 비용과 우선순위의 문제였습니다. 아무 일도 없던 해에는 백업 예산이 낭비처럼 보입니다. 1년 뒤 나온 감사 결과는 여러 곳의 부주의가 겹친 사람의 잘못이었다고 했습니다.</p>
+<h2>집과 작은 사무실에서 하는 방법</h2>
+<ol><li>다시 만들 수 없는 것부터 고릅니다. 직접 찍은 사진, 직접 쓴 글, 계약서와 세금 서류, 도면이 여기에 들어갑니다. 내려받은 영화와 프로그램은 뺍니다.</li><li>평소 쓰는 컴퓨터에 원본을 둡니다.</li><li>외장 디스크에 한 달에 한 번 복사하고, 끝나면 뽑아 둡니다.</li><li>한 벌은 온라인 저장소에 올리거나 다른 집에 둔 디스크에 담습니다. 남에게 보이면 곤란한 자료는 암호를 걸어 묶은 뒤 올립니다.</li><li>달력에 날짜를 적습니다. 기억에 맡긴 백업은 몇 달 뒤 멈춥니다.</li></ol>
+<p>처음 올릴 때는 시간이 걸립니다. 자료가 200기가바이트이고 올리는 속도가 초당 20메가비트라면 22시간쯤 필요합니다. 하룻밤 켜 두면 됩니다.</p>
+<h2>동기화는 백업이 아닙니다</h2>
+<p>여러 기기의 파일을 맞추어 주는 동기화는 편리하지만, 한쪽에서 지우면 다른 쪽에서도 지웁니다. 잘못 고친 파일도 곧바로 모든 기기에 퍼집니다. 온라인 저장소를 백업으로 쓰려면 지운 파일과 이전 판을 며칠 동안 보관하는지 확인해야 합니다. 30일이 지나면 사라지는 곳이 많습니다.</p>
+<h2>되살려 보기</h2>
+<p>백업에서 가장 흔한 실패는 필요할 때 열리지 않는 것입니다. 몇 달 전에 멈춰 있었거나, 디스크가 상했거나, 암호를 잊은 경우입니다. 1년에 두 번쯤 파일 몇 개를 골라 다른 자리에 되살려 보고 실제로 열어 보세요. 10분이면 됩니다. 암호는 백업과 다른 곳에 적어 둡니다.</p>
+<h2>순수소프트의 앱을 쓸 때</h2>
+<p>순수오피스와 순수CAD는 문서를 서버에 올리지 않습니다. 그래서 휴대폰을 잃어버렸을 때 저희가 되돌려 드릴 방법도 없습니다. 문서는 일반 파일로 저장되므로 위의 방법대로 다른 곳에 복사할 수 있습니다. 휴대폰에만 있는 문서가 있다면 오늘 한 벌을 옮겨 두시기를 권합니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://www.ddaily.co.kr/page/view/2026092314240191231">디지털데일리 2026년 9월 23일</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="office.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-office.webp" alt="순수오피스"><div><b>순수오피스</b><span>한글, 워드, 엑셀, 파워포인트, PDF를 하나의 앱에서 열고 편집합니다.</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/table.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-table.webp" alt=""><div><span>문서</span><h3>표로 만든 문서를 AI가 어려워하는 이유</h3><p>사람에게는 잘 정리된 신청서가 AI에게는 순서가 뒤섞인 글자로 읽히기도 합니다. 자료를 담은 표와 모양을 잡는 표의 차이, 그리고 읽기 쉬운 문서로 고치는 방법을 설명합니다.</p></div></a><a class="post " href="blog/hwpx-2026.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-hwpx-2026.webp" alt=""><div><span>문서</span><h3>2026년 HWP 첨부 제한과 HWPX 전환 정리</h3><p>공공기관의 문서 형식이 HWP에서 HWPX로 바뀌고 있습니다. 언제부터 어디에서 막히는지, 받은 파일과 보낼 파일을 어떻게 처리하면 되는지 정리합니다.</p></div></a><a class="post " href="blog/magic.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-magic.webp" alt=""><div><span>문서</span><h3>확장자가 틀린 파일을 여는 방법</h3><p>파일의 첫 몇 바이트에는 형식을 알리는 표시가 있습니다. 가지고 있는 파일로 확인할 수 있습니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>858테라바이트가 사라진 밤</h1><p>2025년 가을, 국가 전산실의 불로 공무원들이 함께 쓰던 저장 공간이 통째로 사라졌습니다. 백업이 있었는데도 왜 사라졌는지 되짚어 봅니다.</p><p>2025년 9월 26일 저녁 8시 16분, 대전에 있는 국가정보자원관리원의 전산실에서 불이 났습니다. 정부의 709개 시스템이 멈추었습니다. 모두 되살리는 데 95일이 걸렸습니다. 되살리지 못한 것도 있었습니다. 공무원들이 업무 자료를 보관하던 저장 공간에서 약 858테라바이트가 사라졌습니다. 사진으로 치면 수억 장에 이르는 크기입니다.</p>
-<p>이상하게 들릴 수 있습니다. 나라의 전산실에 백업이 없었을까요. 있었습니다. 문제는 백업이 같은 전산실에 있었다는 것입니다.</p>
-
-<h2>복사본과 백업의 차이</h2>
-<p>파일을 두 개 두는 것과 백업은 다릅니다. 백업은 원본이 사라지는 사건에서 살아남아야 합니다. 그러려면 원본을 없앤 사건이 복사본에는 닿지 않아야 합니다. 같은 폴더의 복사본은 실수로 폴더를 지우면 함께 사라집니다. 같은 컴퓨터의 복사본은 컴퓨터가 고장 나면 함께 사라집니다. 같은 방의 복사본은 불이 나면 함께 사라집니다.</p>
-
-<p>그래서 오래전부터 전해 오는 규칙이 있습니다. 자료는 세 벌, 서로 다른 두 종류의 매체에, 그 가운데 한 벌은 다른 장소에 둡니다. 숫자만 보면 지나쳐 보이지만, 각 숫자는 서로 다른 사고를 막기 위한 것입니다. 세 벌은 실수를, 두 종류는 고장을, 다른 장소는 재난을 막습니다.</p>
-<h2>알고도 못 한 이유</h2>
-<p>이 규칙을 아는 사람이 없었을 리 없습니다. 감사 결과는 여러 곳의 부주의가 겹친 사람의 잘못이었다고 했습니다. 보도에 따르면 자료의 양이 너무 커서 다른 곳에 따로 두지 못했다고 합니다. 크다는 것은 비싸다는 뜻이고, 비용은 해마다 예산을 다투는 자리에서 밀리기 쉽습니다. 아무 일도 일어나지 않은 해에는 백업이 낭비처럼 보입니다.</p>
-<p>이것은 정부만의 이야기가 아닙니다. 우리 대부분이 같은 이유로 휴대폰의 사진을 한곳에만 두고 있습니다. 언젠가 옮겨야지 생각하면서 몇 해를 보냅니다. 안전은 잘 되고 있을 때 눈에 보이지 않기 때문에 늘 뒤로 밀립니다.</p>
-<h2>되살려 본 적이 있는가</h2>
-<p>백업에는 또 하나의 함정이 있습니다. 해 두었다고 믿었는데 막상 되살리려니 되지 않는 경우입니다. 파일이 깨져 있거나, 몇 달 전부터 멈춰 있었거나, 암호를 아는 사람이 회사를 떠났거나 합니다. 되살려 보지 않은 백업은 백업이라고 부르기 어렵습니다. 소화기를 사 두고 한 번도 확인하지 않은 것과 같습니다.</p>
-<p>1년에 한 번이라도 아무 파일이나 하나 골라 되살려 보면 됩니다. 10분이면 끝나고, 그 10분이 언젠가 모든 것을 구할 수 있습니다.</p>
-<h2>집에서 하는 방법</h2>
-<p>개인에게 필요한 것은 거창하지 않습니다. 중요한 것부터 고르면 됩니다. 다시 만들 수 없는 것, 예를 들어 사진과 직접 쓴 글과 계약서입니다. 컴퓨터에 한 벌, 외장 저장 장치에 한 벌을 두고, 한 벌은 온라인 저장소나 가족의 집처럼 다른 장소에 둡니다. 온라인 저장소에 두기 불안한 자료라면 암호를 걸어 압축한 다음 올립니다.</p>
-<p>동기화를 백업으로 착각하지 않는 것도 중요합니다. 동기화는 한쪽에서 지우면 다른 쪽에서도 지웁니다. 편리하지만 실수까지 부지런히 복사합니다.</p>
-<h2>우리의 단점도 적습니다</h2>
-<p>순수소프트의 앱은 문서를 서버에 올리지 않습니다. 그래서 이런 사고로 우리 때문에 여러분의 문서가 사라지는 일은 없습니다. 하지만 거꾸로 말하면, 여러분의 휴대폰이 물에 빠졌을 때 우리가 되돌려 드릴 수도 없습니다. 이 점은 분명히 알고 쓰시면 좋겠습니다. 문서가 평범한 파일로 남아 있으니 다른 곳으로 복사하기는 쉽습니다.</p>
-<p>사라진 858테라바이트 안에는 누군가 몇 년 동안 정리한 자료가 있었을 것입니다. 그 안타까움을 되풀이하지 않는 방법은 어렵지 않습니다. 오늘 가장 아끼는 폴더 하나를 다른 장소에 복사해 두는 것입니다. 이 글을 다 읽으신 지금이 가장 좋은 때입니다.</p>
-<p class="ref">참고: <a class="lk" href="https://www.ddaily.co.kr/page/view/2026092314240191231">디지털데일리 2026년 9월 23일</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

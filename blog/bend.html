@@ -3,72 +3,92 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-bend">
 <title>철판을 접으면 길이가 달라집니다 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.">
+<meta name="description" content="펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다. 50mm와 35mm인 면이 만나는 ㄴ자 부품을 철판으로 만들려면 몇 밀리미터를 잘라야 할까요. 85mm라고 답하면 부품이 맞지 않습니다. 접힌 부분에도 길이가 있고, 접는 동안 철판이 늘어나기 때문입니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/bend.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="철판을 접으면 길이가 달라집니다">
-<meta property="og:description" content="펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/bend.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"철판을 접으면 길이가 달라집니다","description":"펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-bend.jpg","url":"https://sunsusoft.github.io/blog/bend.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="철판을 접으면 길이가 달라집니다">
+<meta property="og:description" content="펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다. 50mm와 35mm인 면이 만나는 ㄴ자 부품을 철판으로 만들려면 몇 밀리미터를 잘라야 할까요. 85mm라고 답하면 부품이 맞지 않습니다. 접힌 부분에도 길이가 있고, 접는 동안 철판이 늘어나기 때문입니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/bend.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-bend.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="철판을 접으면 길이가 달라집니다">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/bend.html#post","headline":"철판을 접으면 길이가 달라집니다","description":"펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.","image":"https://sunsusoft.github.io/og/b-bend.jpg","url":"https://sunsusoft.github.io/blog/bend.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/bend.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":507,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"철판을 접으면 길이가 달라집니다","item":"https://sunsusoft.github.io/blog/bend.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>철판을 접으면 길이가 달라집니다</h1><p>펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.</p><p>50mm와 35mm인 면이 만나는 ㄴ자 부품을 철판으로 만들려면 몇 밀리미터를 잘라야 할까요. 85mm라고 답하면 부품이 맞지 않습니다. 접힌 부분에도 길이가 있고, 접는 동안 철판이 늘어나기 때문입니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>철판을 접으면 길이가 달라집니다</h1><p class="lead">펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 5분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>50mm와 35mm인 면이 만나는 ㄴ자 부품을 철판으로 만들려면 몇 밀리미터를 잘라야 할까요. 85mm라고 답하면 부품이 맞지 않습니다. 접힌 부분에도 길이가 있고, 접는 동안 철판이 늘어나기 때문입니다.</p>
 <h2>늘어나는 바깥쪽, 줄어드는 안쪽</h2>
 <p>철판을 접으면 바깥쪽 면은 늘어나고 안쪽 면은 줄어듭니다. 그 사이 어딘가에 길이가 변하지 않는 선이 있습니다. 이 선을 중립선이라고 합니다. 접힌 부분의 길이는 중립선을 따라 잰 원호의 길이입니다.</p>
 <div class="fx">접힌 부분의 길이 = 각도(라디안) × (안쪽 반지름 + K × 두께)</div>
 <p>K는 중립선이 두께의 어디쯤 있는지를 나타냅니다. 정확히 가운데라면 0.5입니다. 실제로는 안쪽으로 치우쳐서 대개 0.3에서 0.5 사이의 값을 가집니다.</p>
-
+</div><div class="art bd ">
 <h2>차이가 만드는 결과</h2>
 <p>안쪽 반지름 4mm, 두께 3mm, 90도, K 값 0.44로 계산하면 접힌 부분은 8.36mm이고 펼친 길이는 93.36mm입니다. 완성된 부품의 바깥 치수 두 개를 그냥 더하면 99mm가 됩니다. 5.64mm가 남는 셈입니다. 한 번 접는 부품이라면 잘라 내면 되지만, 여러 번 접는 상자라면 구멍의 위치가 모두 어긋납니다.</p>
 <h2>K 값에 따라 얼마나 달라지는가</h2>
 <table><tr><th>K 값</th><th>접힌 부분의 길이</th><th>펼친 길이</th></tr><tr><td>0.30</td><td>7.70mm</td><td>92.70mm</td></tr><tr><td>0.40</td><td>8.17mm</td><td>93.17mm</td></tr><tr><td>0.44</td><td>8.36mm</td><td>93.36mm</td></tr><tr><td>0.50</td><td>8.64mm</td><td>93.64mm</td></tr></table>
 <p>위와 같은 부품에서 K 값만 바꾼 결과입니다. 한 번 접을 때의 차이는 1mm가 되지 않지만, 여섯 번 접으면 5mm를 넘길 수 있습니다. 접는 횟수가 많을수록 K 값을 정확히 알아야 합니다.</p>
+<h2>공장에서 쓰는 다른 계산, 벤드 공제</h2>
+<p>현장에서는 펼친 길이를 다른 방법으로 구하기도 합니다. 완성된 바깥 치수를 모두 더한 다음, 접을 때마다 정해진 값을 뺍니다. 이 값을 벤드 공제라고 합니다.</p>
+<div class="fx">벤드 공제 = 2 × (안쪽 반지름 + 두께) × tan(각도 ÷ 2) - 접힌 부분의 길이</div>
+<p>앞의 예에 넣으면 2 × 7 × 1 - 8.36, 곧 5.64mm입니다. 바깥 치수의 합 99mm에서 5.64mm를 빼면 93.36mm로 같은 답이 나옵니다. 공장이 'K 값' 대신 '한 번 접을 때 얼마를 빼라'고 알려 준다면 이 숫자를 말하는 것입니다.</p>
+<h2>ㄷ자 부품으로 연습하기</h2>
+<p>두께 1.5mm 철판으로 바깥 치수가 50, 100, 50mm인 ㄷ자 부품을 만든다고 하겠습니다. 안쪽 반지름은 1.5mm, K 값은 0.42입니다.</p>
+<ol><li>접힌 부분의 길이는 1.5708 × (1.5 + 0.42 × 1.5), 약 3.35mm입니다.</li><li>벤드 공제는 2 × 3 - 3.35, 약 2.65mm입니다.</li><li>두 번 접으므로 200 - 2 × 2.65, 펼친 길이는 약 194.7mm입니다.</li></ol>
+<p>구멍의 위치도 같은 방법으로 옮겨야 합니다. 완성된 부품의 끝에서 30mm에 있는 구멍은, 접는 선보다 바깥쪽에 있다면 펼친 상태에서도 30mm입니다. 접는 선을 하나 지난 구멍은 공제 값만큼 가까워집니다.</p>
 <h2>K 값은 어디서 얻는가</h2>
 <p>K 값은 재료와 두께, 안쪽 반지름, 접는 기계에 따라 달라집니다. 가장 확실한 방법은 같은 재료를 실제로 접어서 재는 것입니다. 길이를 정확히 아는 조각을 접고, 완성된 치수를 재면 공식을 거꾸로 풀어 K 값을 구할 수 있습니다. 제작을 맡긴다면 공장에 물어보는 것이 좋습니다. 공장은 자신의 기계에 맞는 값을 가지고 있습니다.</p>
 <p>순수3D에서 판금 전개도를 만들 때도 K 값을 직접 입력할 수 있습니다. 기본값은 출발점으로만 사용하고, 실제 제작에 쓰기 전에 공장의 값을 확인해 주세요.</p>
 <h2>접기 전에 확인할 것</h2>
-<ul><li>안쪽 반지름이 너무 작으면 바깥 면이 갈라집니다. 단단한 재료일수록 여유 있게 정합니다.</li><li>접는 선 가까이에 있는 구멍은 늘어나 타원이 됩니다. 구멍을 떨어뜨리거나 접은 다음에 뚫습니다.</li><li>접는 면이 너무 짧으면 기계가 잡지 못합니다. 최소 길이는 공장에 확인합니다.</li><li>양쪽에서 접는 선이 만나는 모서리에는 작은 홈을 냅니다. 재료가 겹쳐 찢어지는 것을 막습니다.</li></ul><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<ul><li>안쪽 반지름이 너무 작으면 바깥 면이 갈라집니다. 단단한 재료일수록 여유 있게 정합니다.</li><li>접는 선 가까이에 있는 구멍은 늘어나 타원이 됩니다. 구멍을 떨어뜨리거나 접은 다음에 뚫습니다.</li><li>접는 면이 너무 짧으면 기계가 잡지 못합니다. 최소 길이는 공장에 확인합니다.</li><li>양쪽에서 접는 선이 만나는 모서리에는 작은 홈을 냅니다. 재료가 겹쳐 찢어지는 것을 막습니다.</li></ul>
+<ul><li>철판에는 압연된 방향이 있습니다. 그 방향과 나란히 접으면 갈라지기 쉬우므로, 급하게 접는 선은 가로지르도록 놓습니다.</li><li>도장이나 도금을 한다면 두께가 늘어납니다. 끼워 맞추는 부품은 그만큼 여유를 둡니다.</li></ul></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/facets.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-facets.webp" alt=""><div><span>3D 설계</span><h3>원을 몇 개의 직선으로 나눠야 할까</h3><p>STL 파일에는 원이 없습니다. 필요한 만큼만 정밀하게 나누는 기준을 계산합니다.</p></div></a><a class="post " href="blog/overhang.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-overhang.webp" alt=""><div><span>3D 설계</span><h3>3D 프린터는 왜 45도를 기준으로 삼는가</h3><p>층 높이와 선의 폭으로 45도라는 숫자가 어디에서 나왔는지 확인합니다.</p></div></a><a class="post " href="blog/involute.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-involute.webp" alt=""><div><span>3D 설계</span><h3>톱니의 곡선은 실에서 나옵니다</h3><p>원에 감긴 실을 풀 때 생기는 곡선이 기어를 일정하게 돌립니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

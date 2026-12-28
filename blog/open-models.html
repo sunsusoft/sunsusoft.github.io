@@ -3,75 +3,89 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-open-models">
-<title>공개된 모델이 중요한 이유 | 순수소프트</title>
+<title>공개 AI 모델이란, 닫힌 모델과의 차이 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="가장 뛰어난 AI는 대개 닫혀 있습니다. 조금 뒤에서 따라오는 공개 모델이 왜 모두에게 중요한지 이야기합니다.">
+<meta name="description" content="받아서 내 컴퓨터에서 쓸 수 있는 모델과 서버에서만 쓰는 모델을 비교합니다. 성능 차이, 필요한 메모리 계산, 라이선스에서 볼 곳, 공개의 단계를 정리합니다. AI 모델은 크게 두 가지로 나뉩니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/open-models.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="공개된 모델이 중요한 이유">
-<meta property="og:description" content="가장 뛰어난 AI는 대개 닫혀 있습니다. 조금 뒤에서 따라오는 공개 모델이 왜 모두에게 중요한지 이야기합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/open-models.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"공개된 모델이 중요한 이유","description":"가장 뛰어난 AI는 대개 닫혀 있습니다. 조금 뒤에서 따라오는 공개 모델이 왜 모두에게 중요한지 이야기합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-open-models.jpg","url":"https://sunsusoft.github.io/blog/open-models.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="공개 AI 모델이란, 닫힌 모델과의 차이">
+<meta property="og:description" content="받아서 내 컴퓨터에서 쓸 수 있는 모델과 서버에서만 쓰는 모델을 비교합니다. 성능 차이, 필요한 메모리 계산, 라이선스에서 볼 곳, 공개의 단계를 정리합니다. AI 모델은 크게 두 가지로 나뉩니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/open-models.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-open-models.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="공개 AI 모델이란, 닫힌 모델과의 차이">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="AI">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/open-models.html#post","headline":"공개 AI 모델이란, 닫힌 모델과의 차이","description":"받아서 내 컴퓨터에서 쓸 수 있는 모델과 서버에서만 쓰는 모델을 비교합니다. 성능 차이, 필요한 메모리 계산, 라이선스에서 볼 곳, 공개의 단계를 정리합니다.","image":"https://sunsusoft.github.io/og/c-open-models.jpg","url":"https://sunsusoft.github.io/blog/open-models.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/open-models.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"AI","wordCount":456,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"AI","item":"https://sunsusoft.github.io/blog-ai.html"},{"@type":"ListItem","position":4,"name":"공개 AI 모델이란, 닫힌 모델과의 차이","item":"https://sunsusoft.github.io/blog/open-models.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-ai.html">AI</a></p><h1>공개 AI 모델이란, 닫힌 모델과의 차이</h1><p class="lead">받아서 내 컴퓨터에서 쓸 수 있는 모델과 서버에서만 쓰는 모델을 비교합니다. 성능 차이, 필요한 메모리 계산, 라이선스에서 볼 곳, 공개의 단계를 정리합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>AI 모델은 크게 두 가지로 나뉩니다. 회사의 서버에만 있어 인터넷으로 질문을 보내는 닫힌 모델과, 파일로 공개되어 내 컴퓨터에서 움직일 수 있는 공개 모델입니다. 성능은 대개 닫힌 모델이 앞섭니다. 2026년 5월의 한 분석은 그 차이를 평균 넉 달 정도로 보았습니다.</p>
+<h2>무엇이 다른가</h2>
+</div><div class="art bd ">
+<table><tr><th></th><th>닫힌 모델</th><th>공개 모델</th></tr><tr><td>성능</td><td>가장 앞섬</td><td>몇 달 뒤처짐</td></tr><tr><td>자료</td><td>회사의 서버로 보냄</td><td>내 기기 안에 남음</td></tr><tr><td>변경</td><td>회사가 바꾸거나 없앨 수 있음</td><td>받아 둔 파일은 그대로</td></tr><tr><td>비용</td><td>쓴 만큼</td><td>기기와 전기</td></tr><tr><td>준비</td><td>가입하면 바로</td><td>설치와 충분한 메모리</td></tr></table>
+<p>공개 모델이 필요한 경우는 분명합니다. 자료를 밖으로 보낼 수 없는 병원과 법률 사무소, 인터넷이 없는 현장, 몇 년 뒤에 같은 결과를 다시 확인해야 하는 연구입니다. 직접 쓰지 않는 사람에게도 영향이 있습니다. 쓸 만한 무료 대안이 있으면 닫힌 모델의 가격이 마음대로 오르기 어렵습니다.</p>
+<h2>내 컴퓨터에서 돌아갈까</h2>
+<p>모델의 크기는 매개변수의 수로 나타냅니다. 필요한 메모리는 어림할 수 있습니다.</p>
+<div class="fx">메모리 = 매개변수의 수 × 하나에 쓰는 비트 ÷ 8, 여기에 여유분 20%</div>
+<table><tr><th>모델 크기</th><th>16비트</th><th>4비트로 줄였을 때</th></tr><tr><td>40억</td><td>약 10GB</td><td>약 2.4GB</td></tr><tr><td>80억</td><td>약 19GB</td><td>약 5GB</td></tr><tr><td>300억</td><td>약 72GB</td><td>약 18GB</td></tr><tr><td>700억</td><td>약 168GB</td><td>약 42GB</td></tr></table>
+<p>4비트로 줄이면 정확도가 조금 떨어지는 대신 일반 노트북에서도 80억 규모를 쓸 수 있습니다. Ollama나 LM Studio 같은 프로그램을 설치하면 모델을 골라 내려받는 것으로 시작할 수 있습니다. 메모리가 16기가바이트라면 80억 규모부터 시험해 보세요.</p>
+<h2>공개의 단계</h2>
+<p>공개라는 말은 여러 뜻으로 쓰입니다. 무엇이 공개되었는지에 따라 할 수 있는 일이 달라집니다.</p>
+<table><tr><th>공개한 것</th><th>할 수 있는 일</th><th>할 수 없는 일</th></tr><tr><td>가중치만</td><td>받아서 쓰기, 추가로 학습시키기</td><td>무엇을 배웠는지 확인하기</td></tr><tr><td>가중치와 학습 코드</td><td>과정을 이해하고 응용하기</td><td>같은 모델을 다시 만들기</td></tr><tr><td>학습 자료까지</td><td>처음부터 다시 만들어 검증하기</td><td>비용이 커서 가능한 곳은 적음</td></tr></table>
+<p>가중치만 공개한 모델을 오픈소스라고 부르는 경우가 많지만, 오픈소스라는 말에는 오래된 정의가 있습니다. 누구나 어떤 목적으로든 쓰고 고치고 나눌 수 있어야 합니다. <a class="lk" href="blog/free.html">오픈소스의 뜻</a>에 비추어 정확히는 공개 가중치 모델이라고 부르는 편이 맞습니다.</p>
+<h2>라이선스에서 볼 곳</h2>
+<ol><li>상업적으로 쓸 수 있는지 확인합니다. 연구용으로만 허락하는 모델이 있습니다.</li><li>사용자 수에 따른 제한이 있는지 봅니다. 아주 큰 회사는 따로 허락을 받게 하기도 합니다.</li><li>금지된 용도의 목록을 읽습니다.</li><li>결과물로 다른 모델을 학습시켜도 되는지 확인합니다.</li><li>고친 모델을 나눌 때 원래 이름과 고지를 남겨야 하는지 봅니다.</li></ol>
+<p>Apache 2.0이나 MIT라고 적혀 있으면 대부분의 용도에 제한이 없습니다. 회사가 직접 만든 라이선스라면 끝까지 읽어야 합니다.</p>
+<h2>위험에 관한 논쟁</h2>
+<p>공개한 모델은 거두어들일 수 없고, 안전장치를 떼어 내 나쁜 일에 쓸 수도 있습니다. 모델이 강력해질수록 이 걱정은 커집니다. 반대로 가장 강한 모델을 몇 회사만 가지고 있으면 밖에서 검증할 수 없습니다. 두 주장 모두 근거가 있습니다. 어떤 능력이 있는 모델이 어떤 피해로 이어질 수 있는지 구체적으로 밝힌 뒤 단계마다 판단해야 할 문제라고 봅니다.</p>
+<h2>순수소프트가 관심을 두는 이유</h2>
+<p><a class="lk" href="blog/on-device.html">휴대폰 안에서 움직이는 AI</a>를 앱에 넣으려면 모델 파일을 앱과 함께 나누어 줄 수 있어야 하고, 그것은 공개 모델로만 가능합니다. 문서를 밖으로 보내지 않는 도구를 만드는 쪽에서는 최고의 성능보다 내 기기에서 움직인다는 조건이 먼저입니다.</p>
+<p class="ref">참고: <a target="_blank" rel="noopener" class="lk" href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI, 공개 모델과 닫힌 모델의 차이 (2026.5)</a></p></div></div></div></article><div class="raw"><div class="src"><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/energy.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/c-energy.webp" alt=""><div><span>AI</span><h3>AI에게 질문 하나 하면 전기가 얼마나 들까</h3><p>짧은 질문은 약 0.3Wh, 오래 생각하며 도구를 쓰는 요청은 약 50Wh입니다. 샤워, 전등과 비교하고, 전체로 모았을 때 왜 문제가 되는지 계산합니다.</p></div></a><a class="post " href="blog/ai-cad.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-ai-cad.webp" alt=""><div><span>AI</span><h3>AI로 3D 모델 만들기, 지금 어디까지 되나</h3><p>말로 부탁하면 부품이 나옵니다. 2026년 평가에서 가장 앞선 모델이 설계 의도까지 맞힌 비율은 52%였습니다. 잘되는 일과 안되는 일, 부탁하는 요령을 정리합니다.</p></div></a><a class="post " href="blog/api-key.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-api-key.webp" alt=""><div><span>AI</span><h3>내 API 키로 AI를 쓰는 앱, 비용과 안전</h3><p>순수3D의 AI는 사용자가 직접 받은 키로 움직입니다. 한 달에 얼마가 드는지, 구독과 무엇이 다른지, 키를 안전하게 다루는 방법을 정리합니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>공개된 모델이 중요한 이유</h1><p>가장 뛰어난 AI는 대개 닫혀 있습니다. 조금 뒤에서 따라오는 공개 모델이 왜 모두에게 중요한지 이야기합니다.</p><p>AI 모델에는 두 종류가 있습니다. 하나는 회사의 서버에만 있고 우리는 인터넷으로 질문을 보내 답을 받습니다. 다른 하나는 모델 자체가 공개되어 있어서 누구나 받아 자기 컴퓨터에서 움직일 수 있습니다. 뒤의 것을 공개 가중치 모델이라고 부릅니다.</p>
-<p>가장 뛰어난 모델은 대개 앞쪽에 있습니다. 2026년 5월에 나온 한 분석에 따르면 공개 모델은 가장 앞선 닫힌 모델을 평균 넉 달쯤 뒤에서 따라가고 있었습니다. 넉 달이면 짧아 보이기도 하고 길어 보이기도 합니다. 그 넉 달의 차이에도 불구하고 공개 모델이 있다는 사실은 생각보다 큰 뜻을 갖습니다.</p>
-<h2>닫힌 모델에 기댈 때 생기는 일</h2>
-
-<p>서버에 있는 모델은 회사가 언제든 바꿀 수 있습니다. 어제까지 잘되던 일이 오늘 다르게 움직여도 이유를 알기 어렵습니다. 값을 올릴 수 있고, 오래된 모델을 없앨 수 있고, 어떤 나라에는 제공하지 않을 수 있습니다. 회사가 나빠서가 아니라 그럴 수 있는 구조이기 때문입니다.</p>
-<p>공개된 모델은 받아 둔 순간 내 것입니다. 만든 회사가 사라져도 움직입니다. 병원이나 법원처럼 자료를 밖으로 보낼 수 없는 곳에서도 안에 두고 쓸 수 있습니다. 5년 전의 결과를 다시 확인해야 하는 연구자에게는 같은 모델이 그대로 있다는 것이 무엇보다 중요합니다.</p>
-<h2>가격을 붙잡아 주는 것</h2>
-<p>공개 모델을 직접 쓰지 않는 사람도 덕을 봅니다. 쓸 만한 대안이 공짜로 있으면 닫힌 모델의 회사가 값을 마음대로 올리기 어렵습니다. 리눅스가 있어서 서버 운영체제의 값이 붙잡혀 있던 것과 비슷합니다. 넉 달 뒤처진 모델이라도 대부분의 일에는 충분하기 때문입니다.</p>
-<h2>열려 있다는 말의 여러 뜻</h2>
-<p>공개라는 말에는 주의가 필요합니다. 모델의 숫자만 공개하고 무엇으로 학습했는지는 밝히지 않는 경우가 많습니다. 요리를 나누어 주지만 재료와 조리법은 말하지 않는 셈입니다. 쓰는 데 조건이 붙기도 합니다. 사용자가 아주 많은 회사는 따로 허락을 받아야 한다거나, 어떤 용도로는 쓰지 못한다는 식입니다. 그래서 오픈소스라고 부를 수 있는지를 두고 논쟁이 계속되고 있습니다.</p>
-<table><tr><th>공개한 것</th><th>할 수 있는 일</th><th>할 수 없는 일</th></tr><tr><td>모델의 숫자만</td><td>받아서 쓰기, 조금 고치기</td><td>왜 그렇게 답하는지 끝까지 따지기</td></tr><tr><td>숫자와 학습 코드</td><td>과정을 이해하고 흉내 내기</td><td>똑같이 다시 만들기</td></tr><tr><td>학습 자료까지</td><td>처음부터 다시 만들어 확인하기</td><td>비용이 커서 할 수 있는 곳은 적음</td></tr></table>
-<p>우리는 공개한 것이 조금이라도 많은 쪽을 고맙게 여기되, 이름은 정확하게 부르는 편이 좋다고 생각합니다. <a class="lk" href="blog/free.html">오픈소스의 뜻</a>은 오랜 시간 많은 사람이 지켜 온 것이기 때문입니다.</p>
-<h2>위험에 대하여</h2>
-<p>공개된 모델은 나쁜 일에도 쓸 수 있고, 한번 공개하면 거두어들일 수 없습니다. 이 걱정은 진지하게 받아들여야 합니다. 모델이 강해질수록 모두 공개하는 것이 언제나 옳다고 말하기는 어렵습니다. 한편으로는 소수의 회사만 가장 강한 도구를 가지고 있는 세상에도 위험이 있습니다. 바깥에서 들여다볼 수 없으니 무엇이 잘못되고 있는지도 알기 어렵습니다.</p>
-<p>이 균형에 대해 우리가 정답을 가지고 있지는 않습니다. 다만 위험하니 닫아야 한다는 주장이 정말 위험 때문인지, 장사 때문인지는 매번 따져 볼 필요가 있습니다.</p>
-<h2>작은 팀에게</h2>
-<p>두 사람이 만드는 순수소프트에게 공개 모델은 가능성의 문입니다. <a class="lk" href="blog/on-device.html">휴대폰 안에서 움직이는 AI</a>를 만들려면 모델을 앱 안에 넣어야 하고, 그것은 공개된 모델로만 할 수 있습니다. 인터넷이 없는 곳에서도, 돈을 내지 않아도, 문서를 밖으로 보내지 않고도 쓸 수 있는 AI. 아직은 능력이 모자라지만 해마다 좋아지고 있습니다.</p>
-<p>가장 뛰어난 것과 모두의 것이 언제나 같지는 않습니다. 넉 달 뒤에서 따라오는 모두의 것이 있다는 사실이, 우리에게는 가장 앞선 것이 얼마나 뛰어난지보다 중요하게 느껴질 때가 있습니다.</p>
-<p class="ref">참고: <a class="lk" href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI, 공개 모델과 닫힌 모델의 차이 (2026.5)</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

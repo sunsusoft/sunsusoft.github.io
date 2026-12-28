@@ -3,63 +3,75 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-threshold">
 <title>그림자 속의 글자를 되살리는 방법 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.">
+<meta name="description" content="기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다. 종이를 찍은 사진에는 대개 그림자가 있습니다. 손이나 휴대폰이 빛을 가리기 때문입니다. 사람은 그림자 속의 글자도 쉽게 읽지만, 프로그램에게는 간단한 문제가 아닙니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/threshold.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="그림자 속의 글자를 되살리는 방법">
-<meta property="og:description" content="기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/threshold.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"그림자 속의 글자를 되살리는 방법","description":"기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-threshold.jpg","url":"https://sunsusoft.github.io/blog/threshold.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="그림자 속의 글자를 되살리는 방법">
+<meta property="og:description" content="기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다. 종이를 찍은 사진에는 대개 그림자가 있습니다. 손이나 휴대폰이 빛을 가리기 때문입니다. 사람은 그림자 속의 글자도 쉽게 읽지만, 프로그램에게는 간단한 문제가 아닙니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/threshold.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-threshold.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="그림자 속의 글자를 되살리는 방법">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="스캔">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/threshold.html#post","headline":"그림자 속의 글자를 되살리는 방법","description":"기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.","image":"https://sunsusoft.github.io/og/b-threshold.jpg","url":"https://sunsusoft.github.io/blog/threshold.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/threshold.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"스캔","wordCount":470,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"스캔","item":"https://sunsusoft.github.io/blog-scan.html"},{"@type":"ListItem","position":4,"name":"그림자 속의 글자를 되살리는 방법","item":"https://sunsusoft.github.io/blog/threshold.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>그림자 속의 글자를 되살리는 방법</h1><p>기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.</p><p>종이를 찍은 사진에는 대개 그림자가 있습니다. 손이나 휴대폰이 빛을 가리기 때문입니다. 사람은 그림자 속의 글자도 쉽게 읽지만, 프로그램에게는 간단한 문제가 아닙니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-scan.html">스캔</a></p><h1>그림자 속의 글자를 되살리는 방법</h1><p class="lead">기준값 하나로는 풀 수 없는 문제를 주변과 비교하는 방법으로 해결합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>종이를 찍은 사진에는 대개 그림자가 있습니다. 손이나 휴대폰이 빛을 가리기 때문입니다. 사람은 그림자 속의 글자도 쉽게 읽지만, 프로그램에게는 간단한 문제가 아닙니다.</p>
 <h2>기준값 하나의 한계</h2>
 <p>가장 단순한 방법은 밝기의 기준을 하나 정하는 것입니다. 기준보다 어두우면 글자, 밝으면 종이로 봅니다. 그림자가 없다면 잘 동작합니다. 하지만 그림자 속의 종이는 밝은 곳의 글자보다 어두울 수 있습니다. 이런 경우에는 어떤 기준을 골라도 한쪽은 반드시 틀립니다. 먼저 기준값을 움직여 확인해 보고, 그다음 '주변과 비교'로 바꿔 보세요.</p>
-
+</div><div class="art bd ">
 <h2>주변과 비교하기</h2>
 <p>사람의 눈은 절대적인 밝기보다 주변과의 차이를 봅니다. 프로그램도 같은 방법을 쓸 수 있습니다. 점마다 주변 영역의 평균을 구하고, 평균보다 충분히 어두우면 글자로 판단합니다. 여기에 밝기가 얼마나 흩어져 있는지를 함께 보면 글자가 없는 빈 곳에 얼룩이 생기는 것을 줄일 수 있습니다. 위의 그림은 소볼라라는 연구자가 제안한 식을 사용했습니다.</p>
 <div class="fx">기준 = 평균 × (1 + 민감도 × (표준편차 ÷ 128 - 1))</div>
+<h2>숫자를 넣어 확인하기</h2>
+<p>민감도를 0.2로 두고 두 곳의 기준을 계산해 보겠습니다. 밝기는 0이 검정, 255가 흰색입니다.</p>
+<table><tr><th>위치</th><th>평균</th><th>표준편차</th><th>계산한 기준</th><th>판단</th></tr><tr><td>밝은 곳의 빈 종이</td><td>200</td><td>5</td><td>162</td><td>종이(200)가 기준보다 밝아 흰색</td></tr><tr><td>그림자 속의 글자</td><td>90</td><td>40</td><td>78</td><td>글자(40)는 검정, 종이(110)는 흰색</td></tr></table>
+<p>기준값 하나를 128로 정했다면 그림자 속의 종이까지 모두 검게 변합니다. 주변을 보고 정하면 밝은 곳에서는 162, 그림자 속에서는 78로 기준이 스스로 달라집니다. 표준편차가 작은 곳에서는 기준이 평균보다 훨씬 낮아지므로 종이의 얼룩이 글자로 바뀌지 않습니다.</p>
+<h2>기준값을 자동으로 고르는 방법</h2>
+<p>그림자가 없는 문서라면 기준값 하나로도 충분하고, 그 값도 자동으로 찾을 수 있습니다. 1979년 일본의 오쓰 노부유키가 발표한 방법은 밝기의 분포를 두 무리로 나누었을 때 무리 사이의 차이가 가장 커지는 지점을 고릅니다. 계산이 빠르고 조절할 값이 없어 평판 스캐너로 읽은 문서에 잘 맞습니다. 휴대폰으로 찍은 문서에 주변과 비교하는 방법을 쓰는 이유는 하나입니다. 빛을 통제할 수 없기 때문입니다.</p>
 <h2>빠르게 계산하기</h2>
 <p>점마다 주변 천 개의 점을 더하면 1,200만 화소 사진 한 장에 100억 번이 넘는 계산이 필요합니다. 대신 왼쪽 위 모서리부터 각 점까지의 합을 미리 구해 둡니다. 그러면 어떤 크기의 영역이든 네 개의 값을 더하고 빼서 합을 얻을 수 있습니다. 비교할 범위를 넓혀도 속도가 느려지지 않는 이유입니다.</p>
 <h2>파일 크기도 달라집니다</h2>
@@ -67,7 +79,13 @@
 <table><tr><th>저장 방식</th><th>압축하기 전의 크기</th><th>어울리는 문서</th></tr><tr><td>컬러</td><td>약 26MB</td><td>도장, 서명, 사진이 있는 문서</td></tr><tr><td>회색조</td><td>약 8.7MB</td><td>연필로 쓴 글, 흐린 복사본</td></tr><tr><td>흑백</td><td>약 1.1MB</td><td>인쇄한 글, 팩스로 보낼 문서</td></tr></table>
 <p>실제로는 압축해서 저장하므로 훨씬 작아지지만 비율은 비슷하게 남습니다. 메일로 보낼 스무 장짜리 계약서라면 이 차이가 큽니다.</p>
 <h2>적당한 범위</h2>
-<p>비교할 범위가 글자의 획보다 좁으면 굵은 글자의 속이 비고, 너무 넓으면 그림자의 경계에서 다시 문제가 생깁니다. 글자 크기에 맞춰 정해야 합니다. 도장이나 서명처럼 색이 중요한 문서는 흑백으로 바꾸지 않는 편이 낫습니다. 좋은 결과는 문서의 목적에 따라 달라집니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<p>비교할 범위가 글자의 획보다 좁으면 굵은 글자의 속이 비고, 너무 넓으면 그림자의 경계에서 다시 문제가 생깁니다. 글자 크기에 맞춰 정해야 합니다. 도장이나 서명처럼 색이 중요한 문서는 흑백으로 바꾸지 않는 편이 낫습니다. 좋은 결과는 문서의 목적에 따라 달라집니다.</p>
+<table><tr><th>문서</th><th>권하는 설정</th></tr><tr><td>연필로 쓴 글</td><td>민감도를 낮추거나 회색조로 저장합니다</td></tr><tr><td>형광펜을 칠한 책</td><td>흑백으로 바꾸면 노란색은 사라지고 진한 파란색은 검게 남습니다. 컬러가 안전합니다</td></tr><tr><td>영수증</td><td>글자가 옅으므로 먼저 밝기를 고르게 한 다음 흑백으로 바꿉니다</td></tr><tr><td>뒷면이 비치는 얇은 종이</td><td>검은 종이를 뒤에 대고 찍으면 비침이 줄어듭니다</td></tr></table></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="scanner.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-scanner.webp" alt="순수스캐너"><div><b>순수스캐너</b><span>종이 문서를 PDF로 변환하고, 개인정보를 가린 뒤 공유합니다.</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/flatten.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-flatten.webp" alt=""><div><span>스캔</span><h3>비스듬히 찍은 종이를 반듯하게 펴는 방법</h3><p>모서리 네 개의 위치만 알면 사다리꼴로 찍힌 종이를 직사각형으로 되돌릴 수 있습니다.</p></div></a><a class="post " href="blog/scanner.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/r-scanner.webp" alt=""><div><span>스캔</span><h3>문서를 서버로 보내지 않는 스캐너</h3><p>촬영부터 개인정보 가리기까지 기기 안에서 끝나는 순수스캐너를 준비하고 있습니다.</p></div></a><a class="post " href="blog/anon.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-anon.webp" alt=""><div><span>스캔</span><h3>이름을 지워도 누구인지 알 수 있습니다</h3><p>동네, 성별, 생년월일만으로 대부분의 사람은 한 명으로 좁혀집니다. 익명이라고 생각한 자료가 어떻게 풀리는지 계산하고, 공개하기 전에 점검할 것을 정리했습니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -3,71 +3,84 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-pdf-plan">
 <title>PDF 도면에서 길이를 재는 방법 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="도면을 PDF로 받는 일이 많습니다. 자를 대기 전에 확인해야 할 것이 하나 있습니다. 이 종이가 줄어든 종이인지입니다.">
+<meta name="description" content="1:100이라고 적혀 있어도 그대로 재면 틀릴 수 있습니다. PDF 도면의 축척을 맞추는 순서와 오차를 줄이는 방법, 재면 안 되는 경우를 설명합니다. 현장에서는 도면을 PDF로 받는 일이 많습니다. CAD가 없어도 열 수 있고 실수로 고칠 염려도 없습니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/pdf-plan.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="PDF 도면에서 길이를 재는 방법">
-<meta property="og:description" content="도면을 PDF로 받는 일이 많습니다. 자를 대기 전에 확인해야 할 것이 하나 있습니다. 이 종이가 줄어든 종이인지입니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/pdf-plan.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PDF 도면에서 길이를 재는 방법","description":"도면을 PDF로 받는 일이 많습니다. 자를 대기 전에 확인해야 할 것이 하나 있습니다. 이 종이가 줄어든 종이인지입니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-pdf-plan.jpg","url":"https://sunsusoft.github.io/blog/pdf-plan.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="PDF 도면에서 길이를 재는 방법">
+<meta property="og:description" content="1:100이라고 적혀 있어도 그대로 재면 틀릴 수 있습니다. PDF 도면의 축척을 맞추는 순서와 오차를 줄이는 방법, 재면 안 되는 경우를 설명합니다. 현장에서는 도면을 PDF로 받는 일이 많습니다. CAD가 없어도 열 수 있고 실수로 고칠 염려도 없습니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/pdf-plan.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/c-pdf-plan.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF 도면에서 길이를 재는 방법">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="도면">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/pdf-plan.html#post","headline":"PDF 도면에서 길이를 재는 방법","description":"1:100이라고 적혀 있어도 그대로 재면 틀릴 수 있습니다. PDF 도면의 축척을 맞추는 순서와 오차를 줄이는 방법, 재면 안 되는 경우를 설명합니다.","image":"https://sunsusoft.github.io/og/c-pdf-plan.jpg","url":"https://sunsusoft.github.io/blog/pdf-plan.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/pdf-plan.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"도면","wordCount":386,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"도면","item":"https://sunsusoft.github.io/blog-plan.html"},{"@type":"ListItem","position":4,"name":"PDF 도면에서 길이를 재는 방법","item":"https://sunsusoft.github.io/blog/pdf-plan.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-plan.html">도면</a></p><h1>PDF 도면에서 길이를 재는 방법</h1><p class="lead">1:100이라고 적혀 있어도 그대로 재면 틀릴 수 있습니다. PDF 도면의 축척을 맞추는 순서와 오차를 줄이는 방법, 재면 안 되는 경우를 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>현장에서는 도면을 PDF로 받는 일이 많습니다. CAD가 없어도 열 수 있고 실수로 고칠 염려도 없습니다. 하지만 길이를 재려면 확인할 것이 있습니다. PDF의 종이 크기가 원래 도면의 크기와 같은지입니다.</p>
+</div><div class="art bd ">
+<h2>적힌 축척이 맞지 않는 이유</h2>
+<p>1:100은 원래 크기로 인쇄했을 때 종이의 1mm가 실제 100mm라는 뜻입니다. A1으로 그린 도면을 A3로 저장하면 모든 길이가 절반이 되지만 도면에 적힌 글자는 그대로 1:100입니다.</p>
+<table><tr><th>원래 용지</th><th>저장한 용지</th><th>실제 축척</th><th>5m 벽을 재면</th></tr><tr><td>A1, 1:100</td><td>A1</td><td>1:100</td><td>5.00m</td></tr><tr><td>A1, 1:100</td><td>A2</td><td>약 1:141</td><td>3.54m</td></tr><tr><td>A1, 1:100</td><td>A3</td><td>1:200</td><td>2.50m</td></tr><tr><td>A1, 1:100</td><td>여백에 맞춤 97%</td><td>약 1:103</td><td>4.85m</td></tr></table>
+<p>절반으로 줄면 이상하다는 것을 바로 알 수 있습니다. 마지막 줄이 위험합니다. 인쇄할 때 용지에 맞춤이 켜져 있으면 여백만큼 조금 줄어드는데, 5m에서 15cm가 틀리고도 눈으로는 알아차리기 어렵습니다.</p>
+<h2>축척을 맞추는 순서</h2>
+<ol><li>도면에서 숫자가 적힌 치수 가운데 가장 긴 것을 고릅니다.</li><li>치수선의 양 끝을 확대해서 정확히 짚습니다.</li><li>적힌 숫자를 실제 길이로 넣습니다. 단위가 mm인지 m인지 확인합니다.</li><li>방향이 다른 치수 하나를 재어 맞는지 봅니다. 가로로 맞추었다면 세로를 잽니다.</li><li>두 번째 값이 1% 넘게 다르면 스캔하면서 늘어났거나 비뚤어진 도면입니다. 가로와 세로의 축척을 따로 다루어야 합니다.</li></ol>
+<p>순수CAD에서는 PDF 도면을 열어 두 점을 짚고 실제 길이를 넣으면 축척이 맞춰집니다. 그 뒤에는 거리와 면적을 바로 잴 수 있습니다. PDF는 보기 전용이라 원본은 바뀌지 않습니다.</p>
+<h2>긴 치수로 맞추어야 하는 이유</h2>
+<p>화면에서 점을 짚을 때의 오차는 길이와 상관없이 비슷합니다. 양 끝에서 합쳐 1cm를 잘못 짚었다고 하면, 1m짜리 문으로 맞추었을 때는 1%가 틀리고 10m짜리 벽으로 맞추었을 때는 0.1%가 틀립니다. 이후에 재는 모든 길이에 같은 비율이 곱해지므로, 20m를 잴 때의 차이는 20cm와 2cm로 벌어집니다. 면적은 비율이 두 번 곱해져 오차도 두 배가 됩니다.</p>
+<h2>벡터 PDF와 스캔 PDF</h2>
+<ul><li>설계 프로그램에서 저장한 PDF는 선의 좌표가 들어 있습니다. 아무리 확대해도 선이 또렷하고 정확한 끝점을 찾을 수 있습니다.</li><li>종이를 스캔한 PDF는 사진입니다. 확대하면 점이 보입니다. 300dpi로 스캔한 1:100 도면에서 점 하나는 실제 8.5mm에 해당하므로 그보다 정밀하게 잴 수는 없습니다.</li></ul>
+<p>스캔 도면은 종이가 접힌 자국과 렌즈의 왜곡 때문에 위치마다 축척이 조금씩 다릅니다. 재려는 곳 가까이에 있는 치수로 맞추는 것이 전체를 한 번에 맞추는 것보다 정확합니다.</p>
+<h2>재지 않아야 할 때</h2>
+<p>많은 도면에 축척으로 재지 말고 적힌 치수를 따르라는 문구가 있습니다. 급하게 변경하면서 그림은 그대로 두고 숫자만 고치는 일이 있기 때문입니다. 그림과 숫자가 다르면 숫자가 우선입니다. 치수 아래에 밑줄이 있거나 NTS라고 적혀 있으면 그 부분은 축척에 맞게 그리지 않았다는 뜻입니다.</p>
+<p>PDF에서 잰 값은 자재의 양을 어림하거나, 가구가 들어갈지 살펴보거나, 전화로 위치를 설명하는 데 충분합니다. 자르거나 주문해야 하는 치수라면 원본 도면을 받거나 현장에서 직접 재시기 바랍니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="cad.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-cad.webp" alt="순수CAD"><div><b>순수CAD</b><span>DWG와 DXF 도면을 현장에서 열람하고, 측정하고, 편집합니다.</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/tolerance.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-tolerance.webp" alt=""><div><span>도면</span><h3>공차를 적는 이유</h3><p>20±0.1은 대충 만들어도 된다는 뜻이 아닙니다. 공차를 어디에 얼마나 적을지, 여러 부품의 오차가 어떻게 쌓이는지 계산 예와 함께 설명합니다.</p></div></a><a class="post " href="blog/block.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-block.webp" alt=""><div><span>도면</span><h3>블록으로 그린 도면</h3><p>의자 300개를 300번 그리지 않고 한 번 그려 300곳에 놓습니다. 블록의 원리, 속성으로 수량을 세는 법, 블록을 풀면 잃는 것을 정리했습니다.</p></div></a><a class="post " href="blog/far.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-far.webp" alt=""><div><span>도면</span><h3>원점에서 너무 먼 도면</h3><p>확대하면 원이 각지고 선이 떨리는 도면이 있습니다. 파일이 깨진 것이 아니라 좌표가 너무 큰 것입니다. 원인을 확인하고 해결하는 순서를 정리했습니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>PDF 도면에서 길이를 재는 방법</h1><p>도면을 PDF로 받는 일이 많습니다. 자를 대기 전에 확인해야 할 것이 하나 있습니다. 이 종이가 줄어든 종이인지입니다.</p><p>현장에서 도면을 PDF로 받는 일이 흔합니다. 설계 프로그램이 없어도 열 수 있고, 마음대로 고칠 수 없으니 보내는 쪽도 편합니다. 그런데 이 PDF에서 길이를 재려면 먼저 알아야 할 것이 있습니다.</p>
-
-<h2>축척은 원래의 종이에서만 맞습니다</h2>
-<p>도면에 1:100이라고 적혀 있으면 종이의 1mm가 실제의 100mm라는 뜻입니다. 이 약속은 원래 크기의 종이에서만 지켜집니다. A1 크기로 그린 도면을 사무실의 A3 프린터로 뽑으면 길이가 절반이 됩니다. 그런데 도면에 적힌 글자는 여전히 1:100입니다. 종이는 줄었는데 글자는 그 사실을 모릅니다.</p>
-<p>그대로 자를 대고 100을 곱하면 벽의 길이가 절반으로 나옵니다. 반으로 틀리면 이상하다는 것을 금방 알아차립니다. 더 위험한 것은 조금 틀리는 경우입니다. 프린터의 여백에 맞추어 97%로 줄여 뽑으면 5미터에서 15센티미터가 틀립니다. 문틀이 들어가지 않을 만큼이면서 눈으로는 알 수 없는 차이입니다.</p>
-<h2>치수를 하나 찾으세요</h2>
-<p>그래서 재기 전에 한 가지를 확인합니다. 도면에서 숫자가 적힌 치수를 하나 고르고, 그 길이를 직접 재어 봅니다. 도면에 6,000이라고 적힌 벽이 자로 30mm라면 실제 축척은 1:200입니다. 이제 다른 곳도 200을 곱하면 됩니다. 적힌 축척보다 적힌 치수를 믿는 것입니다.</p>
-<p>순수CAD는 PDF 도면을 볼 때 이 과정을 화면에서 하게 합니다. 치수를 아는 두 점을 짚고 실제 길이를 넣으면 축척이 맞추어집니다. 그 뒤로는 거리와 넓이를 바로 잴 수 있습니다. PDF는 고치지 않고 보기만 합니다.</p>
-<h2>긴 것으로 맞추세요</h2>
-<p>기준으로 삼을 치수는 길수록 좋습니다. 손가락으로 점을 짚을 때 생기는 오차는 언제나 비슷합니다. 1미터짜리 문으로 맞추다가 1센티미터를 틀리면 전체가 1% 틀어집니다. 같은 1센티미터를 10미터짜리 벽에서 틀리면 0.1%입니다. 가로와 세로로 한 번씩 맞추어 두 값이 같은지 확인하면 더 좋습니다. 다르다면 스캔하면서 비뚤어졌거나 한쪽으로 늘어난 도면입니다.</p>
-<h2>선으로 된 PDF와 사진으로 된 PDF</h2>
-<p>PDF 도면에는 두 종류가 있습니다. 설계 프로그램에서 바로 만든 것은 선의 자리가 숫자로 들어 있어서 아무리 확대해도 또렷합니다. 종이를 스캔한 것은 사진입니다. 확대하면 점이 보입니다. 앞의 것은 선의 끝점에 정확히 맞출 수 있고, 뒤의 것은 눈으로 짐작해야 합니다. 확대해 보면 바로 구별할 수 있습니다.</p>
-<h2>재지 말아야 할 때</h2>
-<p>마지막으로 오래된 원칙이 하나 있습니다. 많은 도면의 구석에는 재지 말고 적힌 치수를 따르라는 말이 적혀 있습니다. 도면이 급하게 고쳐질 때 그림은 그대로 두고 숫자만 바꾸는 일이 있기 때문입니다. 그림과 숫자가 다르면 숫자가 맞습니다.</p>
-<p>그래서 PDF에서 잰 길이는 어림하는 데 쓰는 것이 안전합니다. 자재를 대강 셈하거나, 가구가 들어갈지 살펴보거나, 말로 전하는 데는 충분합니다. 잘라야 하는 것이라면 원래의 도면을 받거나 현장에서 직접 재어야 합니다. 도구가 알려 준 숫자를 어디까지 믿을지 아는 것도 재는 일의 일부입니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -3,73 +3,83 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-jpeg">
 <title>사진을 저장할 때 버려지는 것 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="사진 파일에는 원래 정보의 10분의 1도 남지 않습니다. 그런데도 우리는 알아차리지 못합니다. 무엇을 골라 버렸기 때문일까요.">
+<meta name="description" content="1,200만 화소의 사진은 원래 36MB인데 저장하면 3MB가 됩니다. JPEG가 무엇을 버리는지, 문서와 도면은 어떤 형식으로 저장해야 하는지 설명합니다. 1,200만 화소의 사진에는 점마다 빨강, 초록, 파랑 세 값이 있으므로 그대로 저장하면 36MB입니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/jpeg.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="사진을 저장할 때 버려지는 것">
-<meta property="og:description" content="사진 파일에는 원래 정보의 10분의 1도 남지 않습니다. 그런데도 우리는 알아차리지 못합니다. 무엇을 골라 버렸기 때문일까요.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/jpeg.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"사진을 저장할 때 버려지는 것","description":"사진 파일에는 원래 정보의 10분의 1도 남지 않습니다. 그런데도 우리는 알아차리지 못합니다. 무엇을 골라 버렸기 때문일까요.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-jpeg.jpg","url":"https://sunsusoft.github.io/blog/jpeg.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="사진을 저장할 때 버려지는 것">
+<meta property="og:description" content="1,200만 화소의 사진은 원래 36MB인데 저장하면 3MB가 됩니다. JPEG가 무엇을 버리는지, 문서와 도면은 어떤 형식으로 저장해야 하는지 설명합니다. 1,200만 화소의 사진에는 점마다 빨강, 초록, 파랑 세 값이 있으므로 그대로 저장하면 36MB입니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/jpeg.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-jpeg.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사진을 저장할 때 버려지는 것">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="스캔">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/jpeg.html#post","headline":"사진을 저장할 때 버려지는 것","description":"1,200만 화소의 사진은 원래 36MB인데 저장하면 3MB가 됩니다. JPEG가 무엇을 버리는지, 문서와 도면은 어떤 형식으로 저장해야 하는지 설명합니다.","image":"https://sunsusoft.github.io/og/b-jpeg.jpg","url":"https://sunsusoft.github.io/blog/jpeg.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/jpeg.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"스캔","wordCount":387,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"스캔","item":"https://sunsusoft.github.io/blog-scan.html"},{"@type":"ListItem","position":4,"name":"사진을 저장할 때 버려지는 것","item":"https://sunsusoft.github.io/blog/jpeg.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-scan.html">스캔</a></p><h1>사진을 저장할 때 버려지는 것</h1><p class="lead">1,200만 화소의 사진은 원래 36MB인데 저장하면 3MB가 됩니다. JPEG가 무엇을 버리는지, 문서와 도면은 어떤 형식으로 저장해야 하는지 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>1,200만 화소의 사진에는 점마다 빨강, 초록, 파랑 세 값이 있으므로 그대로 저장하면 36MB입니다. 휴대폰에 저장되는 파일은 3MB 안팎입니다. 90%가 넘게 사라졌는데 눈으로는 알아차리기 어렵습니다. 1992년에 표준이 된 JPEG는 사람이 잘 보지 못하는 정보를 골라 버립니다.</p>
+</div><div class="art bd ">
+<h2>세 번에 걸쳐 줄입니다</h2>
+<p>첫째, 색을 줄입니다. 사람의 눈은 밝기의 변화에 예민하고 색의 변화에는 둔합니다. 밝기는 모든 점에 남기고 색은 가로세로 절반만 저장하면, 이 단계에서만 전체 값이 절반으로 줄어듭니다.</p>
+<p>둘째, 자잘한 무늬를 줄입니다. 사진을 가로세로 여덟 점의 네모로 나누고, 64개의 밝기를 완만한 변화부터 자잘한 변화까지 64개의 무늬를 섞은 비율로 바꿉니다. 하늘이나 벽처럼 부드러운 곳에서는 대부분의 비율이 0에 가깝습니다. 작은 값을 0으로 만들고 남은 값도 어림해서 적습니다. 정보를 버리는 것은 바로 이 단계이고, 품질을 낮춘다는 것은 더 거칠게 어림한다는 뜻입니다.</p>
+<p>셋째, 남은 값을 <a class="lk" href="blog/compress.html">자주 나오는 것에 짧은 번호를 주는 방법</a>으로 다시 줄입니다. 이 단계에서는 잃는 것이 없습니다.</p>
+<h2>글자가 번져 보이는 이유</h2>
+<p>검은 글자의 날카로운 가장자리는 자잘한 무늬를 많이 섞어야 나타낼 수 있습니다. 그 무늬를 버렸기 때문에 글자 둘레에 얼룩이 생깁니다. 품질을 더 낮추면 여덟 점짜리 네모의 경계가 바둑판처럼 드러납니다. 문서와 도면에 JPEG가 맞지 않는 이유입니다.</p>
+<table><tr><th>저장할 것</th><th>알맞은 형식</th><th>이유</th></tr><tr><td>풍경, 인물 사진</td><td>JPEG, HEIC, WebP</td><td>부드러운 변화가 많습니다</td></tr><tr><td>화면 캡처, 도표</td><td>PNG</td><td>버리지 않으면서도 작습니다</td></tr><tr><td>로고, 아이콘</td><td>SVG</td><td>확대해도 깨지지 않습니다</td></tr><tr><td>종이 문서 여러 장</td><td>PDF</td><td>쪽을 묶고 글자 인식을 함께 담습니다</td></tr><tr><td>도면</td><td>DWG, DXF 또는 벡터 PDF</td><td>선의 좌표가 남습니다</td></tr></table>
+<h2>다시 저장할 때마다 나빠집니다</h2>
+<p>파일을 열거나 복사하는 것으로는 화질이 변하지 않습니다. 편집해서 다시 JPEG로 저장할 때마다 어림을 한 번 더 합니다. 메신저로 여러 번 전달된 사진이 뭉개지는 것은 보낼 때마다 줄이고 다시 저장하기 때문입니다. 중요한 사진은 원본으로 보내기를 고르거나 파일로 보냅니다. 여러 번 고칠 사진은 중간 과정을 PNG나 편집 프로그램의 형식으로 저장하고, 마지막에 한 번만 JPEG로 만듭니다.</p>
+<h2>스캔 문서의 크기 정하기</h2>
+<p>A4 한 장을 200dpi로 스캔하면 1,654 × 2,339점, 약 387만 화소입니다. 줄이지 않으면 컬러는 11.6MB, 흑백 두 가지 색으로만 저장하면 0.5MB입니다.</p>
+<ul><li>보관하고 검색할 문서는 200dpi 회색조로 충분합니다.</li><li>글자가 8포인트보다 작거나 인쇄해서 제출할 문서는 300dpi로 합니다.</li><li>도장과 형광펜의 색이 의미 있는 문서만 컬러로 남깁니다.</li><li>용량 제한이 있다면 해상도보다 색을 먼저 줄입니다. 글자는 색보다 해상도의 영향을 크게 받습니다.</li></ul>
+<h2>버리면 안 되는 사진</h2>
+<p>JPEG는 사람의 눈을 기준으로 버릴 것을 정했습니다. 눈으로 감상하는 것이 목적이 아니라면 기준이 달라집니다. 의료 영상, 측량 사진, 증거로 쓸 사진, 나중에 AI로 분석할 사진에서는 눈에 띄지 않는 미세한 차이가 중요할 수 있습니다. 이런 사진은 카메라의 원본 형식이나 손실이 없는 형식으로 남기고, 보기 위한 사본을 따로 만드는 것이 안전합니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="scanner.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-scanner.webp" alt="순수스캐너"><div><b>순수스캐너</b><span>종이 문서를 PDF로 변환하고, 개인정보를 가린 뒤 공유합니다.</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/ocr.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-ocr.webp" alt=""><div><span>스캔</span><h3>글자 인식은 무엇을 보고 판단하는가</h3><p>사진 속 글자가 복사할 수 있는 글자로 바뀌는 과정과 자주 틀리는 글자, 인식률 99%의 실제 의미, 잘 읽히게 찍는 방법을 설명합니다.</p></div></a><a class="post " href="blog/privacy.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-privacy.webp" alt=""><div><span>스캔</span><h3>개인정보를 찾는 규칙과 그 한계</h3><p>주민등록번호와 카드 번호를 찾는 규칙을 직접 시험하고, 규칙이 놓치는 것을 확인합니다.</p></div></a><a class="post " href="blog/redact.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-redact.webp" alt=""><div><span>스캔</span><h3>검은 상자로 덮은 글자는 지워지지 않습니다</h3><p>문서의 개인정보를 가릴 때 파일 안에서 실제로 일어나는 일과 제대로 가리는 방법입니다.</p></div></a></div></div></div></div></div></div>
 </main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>사진을 저장할 때 버려지는 것</h1><p>사진 파일에는 원래 정보의 10분의 1도 남지 않습니다. 그런데도 우리는 알아차리지 못합니다. 무엇을 골라 버렸기 때문일까요.</p><p>1,200만 화소의 사진을 있는 그대로 저장하면 36메가바이트입니다. 실제로 휴대폰에 저장되는 파일은 3메가바이트쯤입니다. 열에 아홉이 사라졌습니다. 그런데 사진을 보면 무엇이 없어졌는지 알 수 없습니다.</p>
-
-<h2>눈이 둔한 곳</h2>
-<p>사람의 눈은 모든 것에 똑같이 예민하지 않습니다. 밝기의 차이는 잘 알아보지만 색의 차이에는 둔합니다. 큰 덩어리는 잘 보지만 아주 자잘한 무늬에는 둔합니다. 1992년에 표준이 된 JPEG는 이 둔한 곳을 찾아서 버립니다.</p>
-<p>첫 번째로 밝기와 색을 나눕니다. 밝기는 그대로 두고 색은 가로세로 절반으로 줄여 저장하는 일이 많습니다. 색의 넷 가운데 셋을 버린 것인데 거의 아무도 모릅니다.</p>
-<h2>여덟 칸짜리 네모</h2>
-<p>두 번째로 사진을 가로세로 여덟 점짜리 작은 네모로 나눕니다. 네모 하나에는 점이 예순네 개 있습니다. 이것을 점마다의 밝기로 적는 대신, 완만한 물결과 자잘한 물결을 얼마나 섞으면 이 모양이 되는지로 바꾸어 적습니다. 숫자의 개수는 여전히 예순네 개입니다. 아직 아무것도 버리지 않았습니다.</p>
-<p>그런데 이렇게 바꾸고 나면 대부분의 네모에서 완만한 물결의 숫자만 크고 자잘한 물결의 숫자는 0에 가깝습니다. 하늘이나 벽이나 얼굴처럼 부드럽게 변하는 곳이 많기 때문입니다. 0에 가까운 것을 0으로 바꾸고, 남은 숫자도 대강 어림합니다. 위의 그림에서 품질을 낮추면 파란 칸이 하나씩 사라지는 것을 보실 수 있습니다. 이 단계가 버리는 단계입니다.</p>
-<h2>왜 네모가 보일까</h2>
-<p>너무 많이 버리면 네모마다 밝기 하나만 남습니다. 옆의 네모와 어긋나서 경계가 보입니다. 화질이 나쁜 사진에서 보이는 바둑판무늬가 이것입니다. 검은 글자 둘레에 얼룩이 끼는 것도 같은 까닭입니다. 글자의 날카로운 가장자리를 나타내려면 자잘한 물결이 많이 필요한데 그것을 버렸기 때문입니다.</p>
-<p>그래서 글자가 있는 화면이나 도면은 JPEG로 저장하지 않는 편이 좋습니다. 이런 그림에는 아무것도 버리지 않는 PNG가 맞습니다. 사진은 JPEG, 글자와 선은 PNG라고 기억하시면 대부분 맞습니다.</p>
-<h2>저장할 때마다 버려집니다</h2>
-<p>버린 것은 돌아오지 않습니다. 사진을 열어 조금 고치고 다시 저장하면 한 번 더 버립니다. 메신저로 받은 사진을 다시 보내고 또 보내면 점점 뭉개집니다. 원본을 따로 남겨 두는 일이 중요한 까닭입니다.</p>
-<p>여는 것만으로는 나빠지지 않습니다. 복사해도 나빠지지 않습니다. 다시 저장할 때만 나빠집니다.</p>
-<h2>무엇을 버려도 되는가</h2>
-<p>더 새로운 형식은 같은 크기에 더 많이 담습니다. 이 홈페이지의 그림도 대부분 WebP라는 형식입니다. 그래도 바탕에 있는 생각은 같습니다. 사람이 알아차리지 못할 것을 골라 버리는 것입니다.</p>
-<p>이 생각에는 용기가 필요했을 것입니다. 정보를 버리는 일은 언제나 망설여집니다. 그런데 무엇이 중요한지 정확히 알면 열에 아홉을 버려도 괜찮았습니다. 반대로 사람의 눈이 아니라 기계가 볼 사진이라면 이야기가 달라집니다. 의료 사진이나 증거 사진에서는 눈에 띄지 않는 무늬가 중요할 수 있습니다. 무엇을 버려도 되는지는 누가 무엇을 위해 보는지에 달려 있습니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

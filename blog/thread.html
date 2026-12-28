@@ -3,73 +3,87 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<meta name="route" content="post-thread">
 <title>나사는 어떻게 힘을 키우는가 | 순수소프트</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="손으로 돌린 나사가 몇백 킬로그램의 힘으로 조입니다. 그 힘은 비탈길에서 나옵니다.">
+<meta name="description" content="5kg으로 돌린 렌치가 볼트를 380kg으로 조입니다. 나사의 원리와 실제로 쓰이는 힘의 비율, 3D 프린터로 나사를 만들 때의 기준을 설명합니다. 나사는 가장 흔한 기계입니다.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/thread.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="순수소프트">
-<meta property="og:title" content="나사는 어떻게 힘을 키우는가">
-<meta property="og:description" content="손으로 돌린 나사가 몇백 킬로그램의 힘으로 조입니다. 그 힘은 비탈길에서 나옵니다.">
 <meta property="og:locale" content="ko_KR">
-<link rel="canonical" href="https://sunsusoft.github.io/blog/thread.html">
-<meta property="article:published_time" content="2026-12-28">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"나사는 어떻게 힘을 키우는가","description":"손으로 돌린 나사가 몇백 킬로그램의 힘으로 조입니다. 그 힘은 비탈길에서 나옵니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-thread.jpg","url":"https://sunsusoft.github.io/blog/thread.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
-<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:title" content="나사는 어떻게 힘을 키우는가">
+<meta property="og:description" content="5kg으로 돌린 렌치가 볼트를 380kg으로 조입니다. 나사의 원리와 실제로 쓰이는 힘의 비율, 3D 프린터로 나사를 만들 때의 기준을 설명합니다. 나사는 가장 흔한 기계입니다.">
 <meta property="og:url" content="https://sunsusoft.github.io/blog/thread.html">
 <meta property="og:image" content="https://sunsusoft.github.io/og/b-thread.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="나사는 어떻게 힘을 키우는가">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="3D 설계">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://sunsusoft.github.io/blog/thread.html#post","headline":"나사는 어떻게 힘을 키우는가","description":"5kg으로 돌린 렌치가 볼트를 380kg으로 조입니다. 나사의 원리와 실제로 쓰이는 힘의 비율, 3D 프린터로 나사를 만들 때의 기준을 설명합니다.","image":"https://sunsusoft.github.io/og/b-thread.jpg","url":"https://sunsusoft.github.io/blog/thread.html","mainEntityOfPage":"https://sunsusoft.github.io/blog/thread.html","datePublished":"2026-12-28T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","inLanguage":"ko","articleSection":"3D 설계","wordCount":434,"author":{"@id":"https://sunsusoft.github.io/#org"},"publisher":{"@id":"https://sunsusoft.github.io/#org"},"isPartOf":{"@id":"https://sunsusoft.github.io/blog.html#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"순수소프트","item":"https://sunsusoft.github.io/"},{"@type":"ListItem","position":2,"name":"블로그","item":"https://sunsusoft.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"3D 설계","item":"https://sunsusoft.github.io/blog-3d.html"},{"@type":"ListItem","position":4,"name":"나사는 어떻게 힘을 키우는가","item":"https://sunsusoft.github.io/blog/thread.html"}]},{"@type":"Organization","@id":"https://sunsusoft.github.io/#org","name":"순수소프트","alternateName":"Sunsusoft","url":"https://sunsusoft.github.io/","logo":{"@type":"ImageObject","url":"https://sunsusoft.github.io/img/icon-512.png","width":512,"height":512},"email":"supasoft@naver.com","description":"광고와 구독, 회원 가입이 없는 앱을 만듭니다. 한글과 워드, 엑셀, PDF를 여는 순수오피스, DWG 도면을 보는 순수CAD, 휴대폰으로 설계하는 순수3D를 무료로 받을 수 있습니다.","sameAs":["https://github.com/sunsusoft","https://jwgo.github.io/sunsuoffice/","https://jwgo.github.io/sunsucad/"]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="flow.js">
+<link rel="modulepreload" href="typeset.js">
+<link rel="modulepreload" href="pics.js">
+<link rel="modulepreload" href="sitecss.js">
+<link rel="modulepreload" href="posts.js">
+<link rel="modulepreload" href="deep.js">
+<link rel="modulepreload" href="grow.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="reels.js">
+<link rel="modulepreload" href="shelf.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="meta.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raw.css">
 </head>
 <body>
 <a class="skip" href="#home">본문으로</a>
-<header></header>
+<header><div class="raw"><div class="src"><div class="hd "><a class="lg" href="./"><img width="304" height="92" src="img/logo-light.svg" alt="순수소프트"></a><div><a href="products.html">제품</a><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html" class="cur">블로그</a></div></div></div></div></header>
 <main>
-<div data-view="home">
+<div data-view="home" hidden>
   <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
-  <section class="dive" id="dive" aria-label="제품">
-    <div class="tank world" data-tone="dark">
-      <div class="sea"></div>
-      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
-      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
-      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
-      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
-      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
-      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
-    </div>
-  </section>
+  <div class="stack" id="stack"></div>
   <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
   <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
   <div class="sheet"><div id="homeEnd"></div></div>
 </div>
 <div data-view="product" hidden></div>
-<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
-<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
-<div data-view="plain" hidden></div>
-</main>
-<footer data-tone="night"></footer>
-<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>나사는 어떻게 힘을 키우는가</h1><p>손으로 돌린 나사가 몇백 킬로그램의 힘으로 조입니다. 그 힘은 비탈길에서 나옵니다.</p><p>병뚜껑, 의자 다리, 안경테, 비행기의 날개. 우리 주변에서 가장 많이 쓰이는 기계는 나사입니다. 너무 흔해서 기계라고 생각하지도 않습니다. 손가락 두 개로 돌렸을 뿐인데 두 물건을 손으로는 떼어 낼 수 없게 붙여 놓습니다.</p>
-
-<h2>감아 놓은 비탈길</h2>
-<p>종이를 직각 삼각형으로 잘라 연필에 감아 보세요. 비스듬한 변이 나사산이 됩니다. 나사는 비탈길을 기둥에 감아 놓은 것입니다. 무거운 짐을 곧바로 들어 올리는 것보다 완만한 비탈로 밀어 올리는 것이 쉬운 것처럼, 나사도 여러 바퀴에 걸쳐 조금씩 끌어당깁니다.</p>
-<p>바깥지름이 10mm이고 산 사이가 1.5mm인 나사를 생각해 봅시다. 나사 둘레를 한 바퀴 돌면 31mm를 가지만 앞으로는 1.5mm만 나아갑니다. 여기에 렌치가 더해집니다. 긴 손잡이 끝을 잡고 돌리면 손은 한 바퀴에 940mm를 움직입니다. 손이 940을 갈 때 나사가 1.5를 가니 힘은 그만큼 커집니다.</p>
-<h2>대부분은 마찰에 쓰입니다</h2>
-<p>계산대로라면 5kg으로 밀어 3톤이 넘는 힘을 내야 합니다. 실제로는 그 8분의 1쯤입니다. 나머지는 마찰을 이기는 데 쓰입니다. 나사산끼리 비비고, 머리 아래쪽이 바닥을 비빕니다.</p>
-<p>아까운 낭비처럼 보입니다. 하지만 마찰이 없다면 나사는 쓸모가 없습니다. 비탈이 미끄러우면 짐이 저절로 내려오듯, 손을 떼는 순간 나사가 풀려 버릴 것입니다. 완만한 비탈과 마찰이 함께 있기 때문에 조인 자리에 머무릅니다. 버려지는 것처럼 보이는 힘이 사실은 붙잡고 있는 힘입니다.</p>
-<h2>산 사이의 간격</h2>
-<p>간격이 좁은 나사는 많이 돌려야 하지만 세게 조이고 잘 풀리지 않습니다. 떨림이 많은 자동차와 정밀한 기계에 씁니다. 간격이 넓은 나사는 빨리 들어가고 먼지가 끼어도 잘 돌아갑니다. 물병의 뚜껑이 그렇습니다. 하루에 몇 번씩 여닫는 것을 열 바퀴 돌려야 한다면 아무도 쓰지 않을 것입니다.</p>
-<h2>모두가 같은 나사를 쓰기까지</h2>
-<p>19세기 초까지 나사는 만드는 공장마다 달랐습니다. 어느 공장에서 산 볼트는 다른 공장의 너트에 맞지 않았습니다. 1841년에 영국의 조지프 휘트워스가 여러 공장의 나사를 모아 재고 평균을 내어, 각도와 간격을 하나로 정하자고 제안했습니다. 철도 회사들이 받아들이면서 널리 퍼졌습니다.</p>
-<p>지금 여러분이 산 나사에 M10이라고 적혀 있다면 바깥지름이 10mm이고 산의 각도가 60도라는 뜻입니다. 적혀 있지 않아도 간격은 1.5mm입니다. 온 세계가 그렇게 약속했습니다.</p>
+<div data-view="story" hidden><section id="words"></section><div class="sheet"><div id="storyFlow"></div></div></div>
+<div data-view="open" hidden><section id="openTop"></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain"><article><div class="raw"><div class="src"><div class="art"><p class="by"><a class="lk" href="blog.html">블로그</a> <a class="lk" href="blog-3d.html">3D 설계</a></p><h1>나사는 어떻게 힘을 키우는가</h1><p class="lead">5kg으로 돌린 렌치가 볼트를 380kg으로 조입니다. 나사의 원리와 실제로 쓰이는 힘의 비율, 3D 프린터로 나사를 만들 때의 기준을 설명합니다.</p><p class="mut"><time datetime="2026-12-28">2026년 12월 28일</time>, 읽는 데 약 4분</p></div></div></div><div class="raw"><div class="src"><div class="art bd b0"><p>나사는 가장 흔한 기계입니다. 손잡이 150mm인 렌치를 5kg의 힘으로 돌리면 M10 볼트는 두 물건을 약 380kg으로 조입니다. 전기도 유압도 쓰지 않습니다. 이 힘이 어디에서 나오는지, 그리고 왜 이론보다 훨씬 작은지 살펴보겠습니다.</p>
+</div><div class="art bd ">
+<h2>감아 놓은 경사면</h2>
+<p>직각 삼각형으로 자른 종이를 연필에 감으면 빗변이 나사산이 됩니다. 무거운 짐을 곧바로 드는 것보다 완만한 경사로 미는 것이 쉬운 것과 같은 원리입니다. 나사는 여러 바퀴를 도는 대신 한 바퀴에 조금씩만 나아갑니다.</p>
+<p>M10 볼트는 한 바퀴에 1.5mm 나아갑니다. 그동안 렌치의 끝은 둘레를 따라 942mm를 움직입니다. 움직인 거리의 비율만큼 힘이 커지므로 이론으로는 628배, 5kg이면 3,140kg이 되어야 합니다.</p>
+<div class="fx">한 바퀴의 둘레: 2 × 3.14 × 150mm = 942mm<br>힘의 배율: 942 ÷ 1.5 = 628배</div>
+<h2>힘의 90%는 마찰에 쓰입니다</h2>
+<p>실제로는 약 380kg입니다. 마찰 계수를 0.15로 놓고 계산하면 돌리는 힘은 이렇게 나뉩니다.</p>
+<table><tr><th>쓰이는 곳</th><th>비율</th></tr><tr><td>볼트 머리와 바닥의 마찰</td><td>약 49%</td></tr><tr><td>나사산끼리의 마찰</td><td>약 39%</td></tr><tr><td>실제로 조이는 힘</td><td>약 12%</td></tr></table>
+<p>낭비처럼 보이지만 마찰이 없으면 나사는 저절로 풀립니다. M10의 경사는 3도에 불과해서, 마찰이 경사를 따라 미끄러지려는 힘보다 훨씬 큽니다. 그래서 손을 떼도 조인 상태가 유지됩니다.</p>
+<p>이 표에는 실용적인 뜻이 있습니다. 같은 힘으로 돌려도 볼트에 기름이 묻어 있으면 마찰이 줄어 훨씬 세게 조여집니다. 설명서에 마른 상태의 조임값이 적혀 있는데 기름을 바르고 같은 값으로 조이면 볼트가 늘어나거나 끊어질 수 있습니다.</p>
+<h2>간격이 좁은 나사와 넓은 나사</h2>
+<p>같은 M10에도 간격이 1.5mm인 보통나사와 1.25mm, 1mm인 가는나사가 있습니다. 가는나사는 조금 더 세게 조여지고 경사가 완만해 덜 풀리며, 얇은 벽에도 나사산이 여러 개 걸립니다. 대신 먼지에 약하고 비스듬히 끼우면 쉽게 뭉개집니다. 자주 풀고 조이거나 거친 환경이라면 보통나사가 낫습니다. 물병 뚜껑처럼 간격이 아주 넓은 나사는 반 바퀴 만에 열리는 것이 목적입니다.</p>
+<h2>M10이라는 이름에 담긴 약속</h2>
+<p>19세기 초까지 나사는 공장마다 달랐습니다. 1841년 영국의 조지프 휘트워스가 여러 공장의 나사를 재어 각도와 간격을 통일하자고 제안했고, 철도 회사들이 받아들이면서 퍼졌습니다. 지금의 미터나사는 산의 각도가 60도이고, 간격을 적지 않으면 정해진 보통나사라는 뜻입니다. M6은 1.0mm, M8은 1.25mm, M10은 1.5mm입니다.</p>
+<h2>풀리지 않게 하려면</h2>
+<p>나사를 풀리게 하는 가장 큰 원인은 옆으로 흔들리는 힘입니다. 두 물건이 미끄러질 때마다 나사산이 조금씩 돌아갑니다. 충분히 세게 조여 미끄러지지 않게 하는 것이 첫 번째 대책입니다. 그다음이 나사 고정제나 안쪽에 나일론을 넣은 너트입니다. 흔히 끼우는 스프링 와셔는 시험에서 풀림을 거의 막지 못한다는 결과가 많습니다.</p>
 <h2>3D 프린터로 나사를 만들 때</h2>
-<p>순수3D에도 나사산을 만드는 기능이 있습니다. 직접 출력해 보면 생각보다 잘됩니다. 다만 몇 가지를 지키는 것이 좋습니다.</p>
-<ul><li>지름이 8mm보다 작은 나사는 출력하지 말고 사서 쓰는 편이 낫습니다. 산이 너무 작아 뭉개집니다.</li><li>수나사와 암나사 사이에 틈을 둡니다. 종이 도면의 크기 그대로 만들면 들어가지 않습니다.</li><li>기둥을 세워서 출력합니다. 산은 깨끗하게 나오지만 <a class="lk" href="blog/layer.html">층을 따라 부러지기 쉬우니</a> 큰 힘을 받는 곳에는 쓰지 않습니다.</li><li>자주 풀고 조이는 곳에는 금속 너트를 묻어 두는 방법이 좋습니다.</li></ul>
-<p>나사는 2천 년도 더 된 발명입니다. 비탈길이라는 단순한 생각을 감아 놓은 것만으로 사람의 손이 몇백 킬로그램을 다루게 되었습니다. 도구가 하는 일이 대개 그렇습니다. 없던 힘을 만들어 내기보다 우리가 가진 작은 힘을 모으고 붙잡아 둡니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<ul><li>M8보다 작은 나사는 산의 높이가 노즐 폭과 비슷해져 뭉개집니다. 사서 쓰는 편이 낫습니다.</li><li>수나사와 암나사의 지름에 <a class="lk" href="blog/fit.html">0.3mm에서 0.4mm의 틈</a>을 둡니다. 규격 그대로 만들면 들어가지 않습니다.</li><li>세워서 출력하면 산이 깨끗하지만 <a class="lk" href="blog/layer.html">층을 따라 끊어지기 쉽습니다</a>. 당기는 힘을 받는 곳에는 금속 볼트를 씁니다.</li><li>플라스틱끼리 맞물리는 뚜껑이라면 간격을 3mm 이상으로 넓히고 산을 둥글게 하는 편이 오래갑니다.</li><li>자주 여닫는 곳에는 열로 눌러 심는 금속 너트가 좋습니다. 나사산을 직접 만드는 것보다 튼튼하고 정확합니다.</li></ul>
+<p>순수3D에는 나사산을 만드는 기능이 있습니다. 지름과 간격을 정하면 형상이 만들어지므로, 출력하기 전에 틈을 준 크기로 바꾸어 확인해 보시기 바랍니다.</p></div></div></div></article><div class="raw"><div class="src"><div class="s wht s1"><div class="w"><div class="rows mk"><a class="rw" href="three-d.html"><img fetchpriority="high" width="1200" height="750" class="" src="img/r-three-d.webp" alt="순수3D"><div><b>순수3D</b><span>스케치부터 3D 프린트까지, 손과 AI로 완성하는 모바일 3D 설계</span></div></a></div></div></div><div class="s tint"><div class="w"><h2>이어서 읽기</h2><div class="g3 ps "><a class="post " href="blog/infill.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-infill.webp" alt=""><div><span>3D 설계</span><h3>속을 얼마나 채워야 할까</h3><p>3D 프린터의 속 채움을 100%로 하면 가장 튼튼할까요. 무게, 시간, 강도를 비교하고 용도에 맞는 값을 고르는 기준을 정리했습니다.</p></div></a><a class="post " href="blog/fit.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/c-fit.webp" alt=""><div><span>3D 설계</span><h3>끼워 맞춤의 틈</h3><p>10mm 구멍에는 10mm 축이 들어가지 않습니다. 움직이는 맞춤과 고정되는 맞춤에 필요한 틈을 표로 정리하고, 내 프린터의 값을 찾는 방법을 설명합니다.</p></div></a><a class="post " href="blog/layer.html"><img loading="lazy" decoding="async" width="1200" height="750" class="" src="img/b-layerstr.webp" alt=""><div><span>3D 설계</span><h3>출력물은 왜 층을 따라 부러지는가</h3><p>3D 프린터로 만든 고리가 쉽게 부러졌다면 재료보다 출력 방향을 먼저 의심해야 합니다. 층 방향에 따른 강도 차이와 대책을 정리했습니다.</p></div></a></div></div></div></div></div></div>
+</main>
+<footer data-tone="night"><div class="raw"><div class="src"><div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img width="304" height="92" src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
+<div><b>제품</b><a href="office.html">순수오피스</a><a href="cad.html">순수CAD</a><a href="three-d.html">순수3D</a><a href="scanner.html">순수스캐너</a><a href="remote.html">순수리모트</a></div><div><b>순수소프트</b><a href="story.html">소개</a><a href="open-source.html">오픈소스</a><a href="blog.html">블로그</a></div><div><b>받기</b><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">순수오피스</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.omnicad.app">순수CAD</a><a target="_blank" rel="noopener" href="https://play.google.com/store/search?q=%EC%88%9C%EC%88%983D&c=apps">순수3D</a></div></div>
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div></div></div></footer>
+<noscript><style>.sink,.deep,.grove,.grove .tank,.film,.film .reel,.pan,.shelf{height:auto!important;min-height:0!important;position:static!important;margin:0!important;border-radius:0!important;background:#fff!important}main{padding-top:64px}.reel::before,.dim{display:none!important}.deep .in,main .cap{position:static!important;width:auto!important;padding:44px max(20px,calc((100vw - 1240px)/2 + 40px))!important;visibility:visible!important}main .raw .src{color:#17191d!important}.rise{background:#fff!important;padding:40px 0!important}.sheet{margin-top:0;border-radius:0}[data-view=plain]{padding-top:0}</style></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>
