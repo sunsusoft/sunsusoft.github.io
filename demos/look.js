@@ -17,7 +17,7 @@ export function spacing(el) {
 
 /* 글자와 배경의 밝기 차이 */
 export function contrast(el) {
-  const d = demo(el, { title: '글자색을 옅게 하며 읽어 보기', note: '흰 바탕에 놓인 글자의 밝기를 바꿉니다. 대비는 국제 접근성 지침의 식으로 계산했습니다.', h: 296, draw }), s = d.range('글자의 옅은 정도', 0, 92, d.cover ? 40 : 58, '%', 1), blur = d.toggle('햇빛 아래에서 보기', false);
+  const d = demo(el, { title: '글자색을 옅게 하며 읽어 보기', note: '흰 바탕에 놓인 글자의 밝기를 바꿉니다. 대비는 국제 접근성 지침의 식으로 계산했습니다.', h: () => 296, draw }), s = d.range('글자의 옅은 정도', 0, 92, d.cover ? 40 : 58, '%', 1), blur = d.toggle('햇빛 아래에서 보기', false);
   function draw(g, w, h) {
     const c = rgb('#0b2a55').map(v => mix(v, 255, s.v / 100)), bg = blur.v ? [255, 255, 255] : [255, 255, 255], ink = blur.v ? c.map(v => mix(v, 255, .42)) : c, r = ratio(c, bg), R = ratio(ink, bg), W = Math.min(620, w - 32), x = (w - W) / 2; box(g, x, 16, W, h - 98, 20, '#fff', '#d5e6f4'); const f = hex(ink); txt(g, '접수가 끝났습니다', x + 28, 62, { size: 30, w: 800, c: f }); txt(g, '결과는 1월 20일까지 문자로 알려 드립니다.', x + 28, 108, { size: 18, w: 500, c: f, max: W - 50 }); txt(g, '바뀐 내용이 있으면 1월 10일 전에 연락해 주세요.', x + 28, 142, { size: 15, w: 500, c: f, max: W - 50 }); txt(g, '문의 02-000-0000', x + 28, 172, { size: 12, w: 500, c: f });
     const L = 20, V = w - 40, y = h - 46, X = q => L + V * clamp(Math.log(q) / Math.log(21)); box(g, L, y - 7, V, 14, 7, '#e3f0fa'); box(g, L, y - 7, X(r) - L, 14, 7, r >= 4.5 ? C.blue : r >= 3 ? '#c98500' : C.red); for (const [q, n] of [[3, '3 큰 글자'], [4.5, '4.5 본문'], [7, '7 더 엄격한 기준']]) { path(g, [[X(q), y - 12], [X(q), y + 12]], { c: C.ink, w: 2 }); txt(g, w < 560 ? n.split(' ')[0] : n, X(q) + (w < 560 ? 0 : 5), y + 26, { size: 13, w: 600, c: C.mute, a: w < 560 ? 'center' : 'left' }); }
@@ -28,7 +28,7 @@ export function contrast(el) {
 
 /* 버튼까지 가는 시간 */
 export function fitts(el) {
-  const d = demo(el, { title: '크기와 거리에 따라 달라지는 누르는 시간', note: '피츠의 법칙으로 계산한 평균적인 시간입니다. 사람과 기기에 따라 다릅니다.', h: 240, draw }), D = d.range('버튼까지의 거리', 40, 420, 300, 'px', 10), S = d.range('버튼의 크기', 12, 96, d.cover ? 48 : 24, 'px', 2);
+  const d = demo(el, { title: '크기와 거리에 따라 달라지는 누르는 시간', note: '피츠의 법칙으로 계산한 평균적인 시간입니다. 사람과 기기에 따라 다릅니다.', h: () => 240, draw }), D = d.range('버튼까지의 거리', 40, 420, 300, 'px', 10), S = d.range('버튼의 크기', 12, 96, d.cover ? 48 : 24, 'px', 2);
   function draw(g, w, h) {
     const k = Math.min(1, (w - 150) / 420), x0 = 44, y = 86, x1 = x0 + D.v * k + 20, id = Math.log2(D.v / S.v + 1), t = 200 + 150 * id, miss = clamp(.32 * Math.exp(-(S.v - 12) / 16), .004, 1); path(g, [[x0, y], [x1, y]], { c: '#b4cfe6', w: 2, dash: [5, 6] }); for (let i = 0; i < 46; i++) { const a = i * 2.4, r = Math.sqrt((i + .5) / 46) * 26; const px = x1 + Math.cos(a) * r, py = y + Math.sin(a) * r, inn = Math.abs(px - x1) < S.v / 2 && Math.abs(py - y) < S.v / 2; g.globalAlpha = .55; dot(g, px, py, 2.6, inn ? '#ffffff' : C.red); g.globalAlpha = 1; }
     box(g, x1 - S.v / 2, y - S.v / 2, S.v, S.v, Math.min(12, S.v * .25), C.blue); for (let i = 0; i < 46; i++) { const a = i * 2.4, r = Math.sqrt((i + .5) / 46) * 26, px = x1 + Math.cos(a) * r, py = y + Math.sin(a) * r, inn = Math.abs(px - x1) < S.v / 2 && Math.abs(py - y) < S.v / 2; dot(g, px, py, 2.4, inn ? '#cfe2ff' : C.red + 'aa'); } dot(g, x0, y, 15, '#fff', C.ink, 2.5); dot(g, x0, y, 5, C.ink); txt(g, '지금 손가락', x0 - 24, y + 36, { size: 13, w: 600, c: C.mute }); tag(g, `${D.v}px`, (x0 + x1) / 2, y - 18, { bg: '#dcebfa', c: C.ink, size: 13 });
@@ -40,7 +40,7 @@ export function fitts(el) {
 /* 움직임의 속도 변화 */
 const EASE = [['같은 속도', t => t, '기계처럼 움직입니다. 시작과 끝이 갑작스럽습니다.'], ['빠르게 나와 천천히 멈춤', t => 1 - (1 - t) ** 3, '누르자마자 반응하고 부드럽게 자리를 잡습니다. 새로 나타나는 것에 어울립니다.'], ['천천히 나가 빠르게 사라짐', t => t ** 3, '떠나는 것에 어울립니다. 나타나는 것에 쓰면 굼뜨게 느껴집니다.'], ['용수철', t => 1 - Math.exp(-6 * t) * Math.cos(9 * t) * (1 - t ** 8) - 0, '무게가 있는 물건처럼 조금 지나쳤다 돌아옵니다. 자주 보는 화면에서는 지칠 수 있습니다.']];
 export function easing(el) {
-  const d = demo(el, { title: '같은 거리를 다르게 움직이기', note: '네 상자는 같은 때 출발해 같은 때 도착합니다.', h: 300, play: true, draw }), ms = d.range('걸리는 시간', 100, 1200, 400, 'ms', 50);
+  const d = demo(el, { title: '같은 거리를 다르게 움직이기', note: '네 상자는 같은 때 출발해 같은 때 도착합니다.', h: () => 300, play: true, draw }), ms = d.range('걸리는 시간', 100, 1200, 400, 'ms', 50);
   function draw(g, w, h, t) {
     const T = ms.v / 1000, cyc = T + .9, q = d.cover ? .42 : clamp((t % cyc) / T), sm = w < 560, L = sm ? 24 : 250, R = w - 92; EASE.forEach(([n, f], i) => { const y = 58 + i * 64; txt(g, n, 20, sm ? y - 22 : y, { size: 15, w: 700 }); box(g, L, y - 3, R - L + 34, 6, 3, '#dcebf7'); for (let k = 0; k <= 12; k++) dot(g, L + 17 + (R - L) * f(k / 12), y, 2.6, '#8fb7da'); const x = L + (R - L) * f(q); g.save(); g.shadowColor = '#1b64ff55'; g.shadowBlur = 12; g.shadowOffsetY = 3; box(g, x, y - 17, 34, 34, 10, C.blue); g.restore(); });
     d.say(`${ms.v < 200 ? '너무 짧아 움직임보다 깜빡임에 가깝습니다.' : ms.v <= 400 ? '화면을 바꾸는 데 알맞은 길이입니다. 기다린다고 느끼지 않습니다.' : ms.v <= 700 ? '큰 화면이 바뀔 때는 괜찮지만, 자주 쓰는 단추라면 길게 느껴집니다.' : '사람을 기다리게 하는 길이입니다. 처음에는 멋있지만 백 번째에는 답답합니다.'} 작은 점은 같은 시간 간격마다 지나는 자리입니다. 촘촘한 곳이 느린 곳입니다.`);

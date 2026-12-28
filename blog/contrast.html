@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-contrast">
+<title>보이는 색과 읽히는 색 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="연한 회색 글자는 세련되어 보이지만 읽기 어렵습니다. 대비를 숫자로 재는 방법과 그 한계를 소개합니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="보이는 색과 읽히는 색">
+<meta property="og:description" content="연한 회색 글자는 세련되어 보이지만 읽기 어렵습니다. 대비를 숫자로 재는 방법과 그 한계를 소개합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/contrast.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"보이는 색과 읽히는 색","description":"연한 회색 글자는 세련되어 보이지만 읽기 어렵습니다. 대비를 숫자로 재는 방법과 그 한계를 소개합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/c-contrast.jpg","url":"https://sunsusoft.github.io/blog/contrast.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/contrast.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/c-contrast.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink" id="sink"><section class="deep" id="deep" data-tone="light"><div class="in" data-in="top"><div data-text></div></div><div class="in" data-in="low"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>보이는 색과 읽히는 색</h1><p>연한 회색 글자는 세련되어 보이지만 읽기 어렵습니다. 대비를 숫자로 재는 방법과 그 한계를 소개합니다.</p><p>디자이너의 모니터는 크고 밝고 색이 정확합니다. 그 앞에서 고른 연한 회색 글자는 우아해 보입니다. 같은 화면을 햇빛 아래의 버스 정류장에서, 몇 년 된 휴대폰으로, 예순 살의 눈으로 보면 글자가 사라집니다. 보이는 것과 읽히는 것 사이에는 거리가 있습니다.</p>
+
+<h2>숫자로 재는 대비</h2>
+<p>웹 접근성 지침은 글자와 바탕의 밝기 차이를 비율로 계산합니다. 같은 색이면 1, 검은색과 흰색이면 21입니다. 보통 크기의 글자는 4.5 이상, 큰 글자는 3 이상이 되어야 한다고 정하고 있습니다. 더 높은 기준에서는 7을 권합니다.</p>
+<p>이 숫자는 임의로 정한 것이 아니라 시력이 약해진 눈에서 대비를 느끼는 능력이 얼마나 줄어드는지를 바탕으로 했습니다. 4.5는 시력이 0.5쯤인 사람도 읽을 수 있게 하려는 값입니다. 안경을 두고 온 날의 여러분도 여기에 들어갑니다.</p>
+<h2>색이 다르면 되는 것 아닌가</h2>
+<p>빨간 바탕에 초록 글자는 색이 전혀 다르지만 읽기 힘듭니다. 눈이 글자의 모양을 알아보는 데에는 색보다 밝기의 차이가 훨씬 중요하기 때문입니다. 화면을 흑백으로 바꾸어 보면 금방 알 수 있습니다. 흑백에서 사라지는 글자는 많은 사람에게도 사라집니다.</p>
+<p>남성 열두 명 가운데 한 명쯤은 빨강과 초록을 구별하기 어려워합니다. 그래서 오류를 빨간색으로만 알리면 어떤 사람에게는 아무 일도 없는 화면이 됩니다. 색과 함께 글자나 모양을 써야 합니다. 이 블로그의 그림에서 선마다 이름을 붙여 두는 것도 같은 이유입니다.</p>
+<h2>계산과 느낌이 다를 때</h2>
+<p>지금 쓰는 계산식은 1990년대의 화면을 바탕으로 만들어져서 사람의 느낌과 어긋날 때가 있습니다. 특히 어두운 바탕에서 그렇습니다. 숫자로는 통과했는데 읽기 힘들고, 통과하지 못했는데 잘 보이는 조합이 있습니다. 더 정확한 계산법이 논의되고 있고 언젠가 바뀔 것입니다.</p>
+<p>그래서 숫자는 바닥이지 목표가 아니라고 생각합니다. 4.5를 겨우 넘기는 색을 찾는 것이 아니라, 실제 기기에서 화면 밝기를 낮추고 읽어 보는 것이 마지막 확인입니다.</p>
+<h2>진하면 다 좋은가</h2>
+<p>완전한 검은색과 흰색은 대비가 가장 크지만 오래 읽으면 눈부시다고 느끼는 분들이 있습니다. 난독증이 있는 분 가운데에는 대비가 너무 강하면 글자가 흔들려 보인다고 말하는 경우도 있습니다. 그래서 이 홈페이지의 글자는 새까만 색 대신 아주 짙은 회색을 씁니다. 대비는 충분하면서 조금 부드럽습니다.</p>
+<h2>중요하지 않다고 흐리게 하지 않기</h2>
+<p>연한 글자가 많아지는 까닭은 대개 중요한 것을 돋보이게 하려고 나머지를 흐리게 하기 때문입니다. 그런데 정말 중요하지 않다면 지우면 됩니다. 남겨 두었다면 누군가는 읽어야 하는 것입니다. 약관의 연회색 글씨처럼, 읽히지 않기를 바라면서 적어 두는 글은 디자인의 문제가 아니라 정직함의 문제입니다.</p>
+<p>덜 중요한 것은 흐리게 하는 대신 작게 하거나, 아래로 옮기거나, 누르면 펼쳐지게 할 수 있습니다. 읽고 싶은 사람은 읽을 수 있어야 합니다. 화면에 있는 모든 글자는 누군가 읽을 수 있을 때 비로소 화면에 있는 것입니다.</p>
+<p class="ref">참고: <a class="lk" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C 접근성 지침, 최소 대비</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
