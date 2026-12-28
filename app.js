@@ -1,8 +1,7 @@
-// app.js: routes and what each stage lets you do. The words live in pages.js, products.js and posts.js.
-import { Stage, MODES, mix, smooth } from './stage.js';
+// app.js: 주소에 따라 화면을 바꾸고, 물과 3D 장면을 손과 스크롤에 잇습니다. 글은 pages.js, products.js, posts.js에 있습니다.
 import { Flow } from './flow.js';
 import { Water, DEEP } from './water.js';
-import * as D from './docs.js';
+import { engine } from './typeset.js';
 import * as P from './pages.js';
 import { products } from './products.js';
 import { posts } from './posts.js';
@@ -10,127 +9,115 @@ import { posts } from './posts.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = () => innerWidth <= 820;
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-let live = [], stop = null;
-const stage = (el, o) => { const s = new Stage(el, { onLink: u => location.hash = u, ...o }); live.push(s); return s; };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = t => (t = clamp(t), t * t * (3 - 2 * t));
+let live = [], ends = [], turn = 0;
 const flow = (el, html, o) => { const f = new Flow(el, html, o); live.push(f); return f; };
 const water = (el, html, look, ink) => { const f = flow($('[data-text]', el), html, { cls: narrow() ? 'pl pls' : 'pl', still: true }); if (ink) f.tint(ink); live.push(new Water(el, f, look)); };
-const press = (g, b) => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
-const cap = () => narrow() ? 'cps' : 'cp';
+const press = (list, b) => list.forEach(x => x.setAttribute('aria-pressed', x === b));
+const listen = (t, n, f, o) => { t.addEventListener(n, f, o); ends.push(() => t.removeEventListener(n, f, o)); };
+const words = (el, html, ink, big = 'cp', small = 'cps') => { const f = flow(el, html, { cls: narrow() ? small : big, still: true }); f.tint(ink); return f; };
 
-// free area for the page: right of the copy on wide screens, above it on phones
-const beside = (w, h) => narrow() ? { x: 20, y: 24, w: w - 40, h: h * .42 - 30 } : { x: w * .49, y: 40, w: w * .47, h: h - 132 };
-const solo = (w, h) => narrow() ? { x: 34, y: 40, w: w - 68, h: h - 70 } : beside(w, h);
+// 3D 장면은 글이 먼저 보인 다음에 받습니다
+async function world(el, o) {
+  const now = turn; await engine.catch(() => {}); await new Promise(r => (window.requestIdleCallback || (f => setTimeout(f, 60)))(r, { timeout: 500 }));
+  if (now !== turn) return null; const { World } = await import('./world.js'); if (now !== turn) return null;
+  const w = new World(el, o); live.push(w); if (el.classList.contains('flat') && !$('.sea', el)) { el.style.backgroundImage = `url(${still(o.scenes[0])})`; ends.push(() => { el.style.backgroundImage = ''; }); } return w;
+}
+const nearby = (el, f) => { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); f(); } }, { rootMargin: '120% 0px' }); io.observe(el); ends.push(() => io.disconnect()); };
+const beside = (w, h) => narrow() ? { x: 0, y: 66, w, h: h * .5 - 62, W: 9, H: 8 } : { x: w * .45, y: 66, w: w * .53, h: h - 130 };
+const above = el => (w, h) => narrow() ? { x: 0, y: 62, w, h: $('.gap', el).offsetHeight - 74, W: 9, H: 8 } : { x: w * .47, y: 50, w: w * .51, h: Math.min(h, innerHeight) - 90 };
+const shore = (w, h) => narrow() ? { x: 0, y: h * .46, w, h: h * .4, W: 7.8, H: 8.6 } : { x: w * .44, y: 60, w: w * .54, h: h - 120, W: 9.4, H: 9 };
 
-/* home */
+// WebGL이 없는 브라우저에서는 같은 장면의 그림을 보여 줍니다
+const still = id => id === 'tree' ? 'img/r-tree.webp' : `img/${narrow() ? 'r' : 'tw'}-${id}.webp`;
+
+/* 메인 */
 function home() {
-  const capf = $$('.steps [data-cap]').map((e, i) => flow(e, P.caps[i], { cls: cap() }));
-  for (const k of ['homeA', 'homeA2', 'homeA3', 'homeB']) flow($('#' + k), P[k]);
   water($('#pool'), P.intro);
-  const el = $('#hero'), steps = $('.steps'), secs = $$('.steps section'), jump = $('#jump');
-  const order = ['office', 'cad', 'solid'], widths = [660, 520, 520];
-  const grounds = ['#dbeeff', '#1240e6', '#8fe0bd'].map(rgb), inks = ['#17191d', '#ffffff', '#17191d'];
-  let at = -1;
-  const s = stage(el, { html: D.homeDoc, width: 660, mode: 'office', place: beside, fitH: 640, onReady: () => { at = -1; track(); } });
-  function track() {
-    const H = innerHeight; let p = 0;
-    secs.forEach((e, i) => { if (i) p += smooth((1 - (e.getBoundingClientRect().top / H) - .12) / .76); });
-    const i = Math.min(1, Math.floor(p)), t = p - i, a = grounds[i], b = grounds[i + 1], near = Math.round(p);
-    el.style.backgroundColor = `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t))})`;
-    capf.forEach(f => f.tint(inks[near]));
-    s.goal = mix(MODES[order[i]], MODES[order[i + 1]], t);
-    if (near !== at) {
-      at = near; press(jump, jump.children[near]);
-      s.o.ground = '#1240e6';
-      if (s.ready && s.page.w !== widths[near]) s.reflow(widths[near]);
-    }
-    s.wake();
-  }
-  const to = i => scrollTo({ top: scrollY + secs[i].getBoundingClientRect().top - 60 + (i ? 4 : 0), behavior: calm.matches ? 'auto' : 'smooth' });
-  jump.onclick = e => e.target.dataset.i && to(+e.target.dataset.i);
-  addEventListener('scroll', track, { passive: true }); track();
-
-  return () => removeEventListener('scroll', track);
+  const el = $('#dive'), tank = $('.tank', el), sea = $('.sea', el), caps = $$('.cap', el), jump = $('#jump'), go = $$('button', jump), n = P.dive.length, STEP = 1.1;
+  caps.forEach((c, i) => words($('[data-cap]', c), P.caps[i], '#ffffff'));
+  flow($('#change'), P.change, { read: true }).tint('#ffffff'); words($('#grove [data-cap]'), P.grove, '#17191d', 'ct', 'cts'); flow($('#homeEnd'), P.homeEnd);
+  let w = null, tree = null, near = -1;
+  const act = (name, k, v) => w?.items[P.dive.indexOf(name)]?.act(k, v), q = s => $$(s, tank);
+  const told = (name, s) => {
+    if (name === 'office') press(q('[data-open]'), q('[data-open]')[s.i]);
+    if (name === 'three-d') press(q('[data-step]'), q('[data-step]')[s.step]);
+    if (name === 'remote') $('[data-link]', tank).textContent = s.on ? '접속 끊기' : '다시 접속';
+  };
+  const track = () => {
+    const H = tank.offsetHeight, s = -el.getBoundingClientRect().top / H, r = clamp((s - 1) / STEP, 0, n - 1), f = Math.floor(r), p = calm.matches ? Math.round(r) : f + smooth((r - f - .28) / .44), line = s < 1 ? 1.02 - s * 1.07 : -1;
+    w?.go(p, line); sea.style.transform = `translateY(${clamp(line) * 100}%)`; tank.classList.toggle('under', line < .4); jump.classList.toggle('off', line > .25);
+    const tn = line > .03 ? '' : 'dark'; if (tank.dataset.tone !== tn) { tank.dataset.tone = tn; tone(); }
+    caps.forEach((c, i) => { const k = clamp(1 - Math.abs(p - i) * 2.7) * (i ? 1 : clamp((s - .74) / .22)) * (i < n - 1 ? 1 : clamp(1 + tank.getBoundingClientRect().top / H * 3.4)); c.style.visibility = k > .01 ? 'visible' : 'hidden'; c.style.opacity = k; c.style.transform = `translateY(${(i - p) * 110}px)`; });
+    const c = Math.round(p); if (c !== near) { near = c; press(go, go[c]); if (tank.classList.contains('flat')) sea.style.backgroundImage = `url(${still(P.dive[c])})`; }
+    if (tree) { const g = $('#grove').getBoundingClientRect(), m = tree.items[0]; if (m) m.goal = clamp((H * .75 - g.top) / (H * 1.05), .1, 1); }
+  };
+  listen(window, 'scroll', track, { passive: true }); listen(window, 'resize', track); track();
+  const at = i => scrollTo({ top: el.offsetTop + tank.offsetHeight * (1 + i * STEP + (i ? .02 : .06)), behavior: calm.matches ? 'auto' : 'smooth' });
+  listen(jump, 'click', e => { const i = go.indexOf(e.target); if (i >= 0) at(i); });
+  listen(tank, 'click', e => {
+    const b = e.target.closest?.('.tools button'); if (!b) return; const d = b.dataset;
+    if (d.open) act('office', 'open', +d.open); if (d.step) act('three-d', 'step', +d.step); if ('scan' in d) act('scanner', 'scan');
+    if ('hide' in d) { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); act('scanner', 'hide', v); }
+    if ('link' in d) act('remote', 'link', b.textContent !== '접속 끊기');
+  });
+  world(tank, { scenes: P.dive, place: beside, dive: true, onstate: told }).then(x => { w = x; near = -1; if (x) track(); });
+  nearby($('#grove'), () => world($('#grove .tank'), { scenes: ['tree'], place: shore }).then(x => { tree = x; track(); }));
 }
 
-/* products */
-const range = (id, name, min, max, v) => `<label class="rng">${name}<input type="range" id="${id}" min="${min}" max="${max}" value="${v}"><output id="${id}o"></output></label>`;
-const controls = {
-  office: () => `<label>문서 제목<input type="text" id="ti" maxlength="40" value="겨울 이웃 나눔 주간을 엽니다"></label>${range('wi', '종이 폭', 320, 820, 560)}`,
-  cad: () => range('li', '거실 폭', 220, 420, 310) + range('de', '집 깊이', 330, 520, 420),
-'three-d': () => range('n', '칸', 1, 6, 4) + range('tw', '폭', 280, 560, 460) + range('td', '깊이', 180, 380, 280) + range('th', '높이', 30, 180, 110),
-  remote: () => `<div class="tabs"><button id="cut">접속 끊기</button><button id="cmd">명령 실행</button></div>`,
-  scanner: () => range('cr', '구김', 0, 180, 100) + `<button class="btn soft" id="hide" aria-pressed="false">개인정보 가리기</button>`,
-};
-const mm = n => (Math.round(n) * D.PLAN.unit).toLocaleString('ko-KR');
-const run = {
-  office(el) {
-    const ti = $('#ti'), wi = $('#wi'), o = $('#wio'), html = () => D.officeDoc({ title: ti.value });
-    const width = v => { v = Math.round(v); wi.value = v; o.textContent = v + 'px'; s.ready && s.reflow(v); };
-    const s = stage(el, { html: html(), width: 560, mode: 'office', place: solo, fitW: 560, fitH: 780, minW: 320, maxW: 820, onEdge: width });
-    o.textContent = '560px'; ti.oninput = () => s.ready && s.set(html()); wi.oninput = () => width(+wi.value);
-  },
-  cad(el) {
-    const li = $('#li'), de = $('#de'), p = () => ({ living: +li.value, depth: +de.value });
-    const show = () => { $('#lio').textContent = mm(p().living); $('#deo').textContent = mm(p().depth); };
-    const s = stage(el, { html: D.planDoc(p()), width: 560, mode: 'cad', place: solo, fitW: 620, fitH: 460, paper: false, unit: mm, ground: '#1240e6' });
-    show(); li.oninput = de.oninput = () => { show(); if (s.ready) s.set(D.planDoc(p()), p().living + 250); };
-  },
-  'three-d'(el) {
-    const ids = ['n', 'tw', 'td', 'th'], v = () => { const [n, w, d, h] = ids.map(i => +$('#' + i).value); return { n, w, d, h }; };
-    const show = () => ids.forEach((i, k) => { const x = +$('#' + i).value; $(`#${i}o`).textContent = k ? x / 2 + 'mm' : x + '칸'; });
-    const s = stage(el, { html: D.trayDoc(v()), width: v().w, mode: { ...MODES.solid, zoom: .72 }, place: solo, fitW: 560, fitH: 440, paper: false, orbit: true, label: '치수를 바꿀 수 있는 칸막이 정리함' });
-    show(); ids.forEach(i => $('#' + i).oninput = () => { show(); s.ready && s.set(D.trayDoc(v()), v().w); });
-  },
-  remote(el) {
-    let n = 3, on = true, back = false; const cut = $('#cut'), cmd = $('#cmd');
-    const s = stage(el, { html: D.termDoc({ n, on, back }), width: 540, mode: 'office', place: solo, paper: false, fitW: 560, fitH: 520, label: '원격 터미널 화면 예시' });
-    const draw = () => { cut.textContent = on ? '접속 끊기' : '다시 접속'; cmd.disabled = !on; s.ready && s.set(D.termDoc({ n, on, back })); };
-    cut.onclick = () => { on = !on; back = on; draw(); }; cmd.onclick = () => { n++; back = false; draw(); };
-  },
-  scanner(el) {
-    const cr = $('#cr'), s = stage(el, { html: D.scanDoc(false), width: 500, mode: 'scanner', place: solo, label: '스캔하는 종이 문서 예시' });
-    const show = () => { $('#cro').textContent = cr.value + '%'; s.crumple = Math.max(.02, cr.value / 100); s.wake(); };
-    let on = false; $('#hide').onclick = e => { on = !on; e.target.textContent = on ? '가리기 취소' : '개인정보 가리기'; e.target.setAttribute('aria-pressed', on); s.ready && s.set(D.scanDoc(on)); };
-    cr.oninput = show; show();
-  },
+/* 제품 */
+const range = (id, name, min, max, v, unit = '') => `<label class="rng">${name}<input type="range" id="${id}" min="${min}" max="${max}" value="${v}"><output id="${id}o">${v}${unit}</output></label>`;
+const tools = {
+  office: '<div class="tools" role="group" aria-label="열어 볼 문서"><button aria-pressed="true">한글</button><button>워드</button><button>엑셀</button><button>파워포인트</button><button>PDF</button></div>',
+  cad: '', 'three-d': `<div class="dials">${range('sun', '가운데 톱니', 9, 20, 12, '개')}${range('count', '유성기어', 2, 5, 3, '개')}${range('thick', '두께', 6, 24, 12, 'mm')}</div>`,
+  scanner: '<div class="tools"><button id="scan">다시 스캔</button><button id="hide" aria-pressed="true">개인정보 가리기</button></div>', remote: '<div class="tools"><button id="link">접속 끊기</button></div>',
 };
 function product(id) {
-  const i = products.findIndex(p => p.id === id), p = products[i], el = $('[data-view=product]');
-  el.innerHTML = `<div class="top" style="--g:${p.ground};--i:${p.ink}"><div class="stage" role="group" aria-label="${p.name} 체험"></div>
-    <div class="cap"><div class="t"></div><div class="ctl">${controls[id]()}</div></div></div><div class="b"></div>`;
-  flow($('.t', el), P.productTop(p), { cls: cap() }).tint(p.ink);
-  flow($('.b', el), P.productBody(p, products[(i + 1) % products.length]));
-  run[id]($('.stage', el));
+  const i = products.findIndex(p => p.id === id), p = products[i], view = $('[data-view=product]');
+  view.innerHTML = `<section class="top world" data-tone="dark"><div class="gap"></div><div class="cap"><div data-cap></div>${tools[id]}<p class="tip">${p.hint}</p></div></section><div class="sheet"><div class="b"></div></div>`;
+  const el = $('.top', view); words($('[data-cap]', el), P.productTop(p), '#ffffff', 'ct', 'cts'); flow($('.b', view), P.productBody(p, products[(i + 1) % products.length]));
+  let w = null; const act = (k, v) => w?.items[0]?.act(k, v), b = $$('.tools button', el);
+  const onstate = (_, s) => { if (id === 'office') press(b, b[s.i]); if (id === 'remote') b[0].textContent = s.on ? '접속 끊기' : '다시 접속'; };
+  if (id === 'office') b.forEach((x, k) => x.onclick = () => act('open', k));
+  if (id === 'remote') b[0].onclick = () => act('link', b[0].textContent !== '접속 끊기');
+  if (id === 'scanner') { b[0].onclick = () => act('scan'); b[1].onclick = () => { const v = b[1].getAttribute('aria-pressed') !== 'true'; b[1].setAttribute('aria-pressed', v); act('hide', v); }; }
+  if (id === 'three-d') $$('input', el).forEach(x => x.oninput = () => { $('#' + x.id + 'o').textContent = x.value + (x.id === 'thick' ? 'mm' : '개'); act(x.id, +x.value); });
+  world(el, { scenes: [id], place: above(el), onstate }).then(x => { w = x; if (id === 'three-d') { const f = () => w?.items[0] ? w.items[0].act('step', 3) : w && requestAnimationFrame(f); setTimeout(f, 4200); } });
 }
-function story() {
-  water($('#words'), P.dream, DEEP, '#ffffff');
-  flow($('#storyFlow'), P.story);
-}
+function story() { water($('#words'), P.dream, DEEP, '#ffffff'); flow($('#storyChange'), P.storyChange, { read: true }).tint('#ffffff'); flow($('#storyFlow'), P.story); }
+function open() { const el = $('#openTop'); words($('[data-cap]', el), P.openTop, '#17191d', 'ct', 'cts'); flow($('#openFlow'), P.openSource); world(el, { scenes: ['tree'], place: (w, h) => narrow() ? { x: 0, y: $('.cap', el).offsetHeight - 6, w, h: $('.gap', el).offsetHeight * .84, W: 7.8, H: 8.6 } : shore(w, Math.min(h, innerHeight)) }); }
 const plain = html => () => { const el = $('[data-view=plain]'); el.innerHTML = '<div></div>'; flow(el.firstChild, html); };
 
-/* routes */
-const head = new Flow($('header'), P.header('')), foot = new Flow($('footer'), P.footer);
-let view = null;
+/* 머리글: 물이나 하늘 위에서는 투명하고, 글 위에서는 흰색입니다 */
+const bar = $('header'), head = new Flow(bar, P.header(''), { still: true }), foot = new Flow($('footer'), P.footer);
+let cur = '', look = '';
+function tone() {
+  let t = ''; for (const e of $$('[data-tone]')) { if (!e.offsetParent && getComputedStyle(e).position !== 'fixed' && !e.getClientRects().length) continue; const r = e.getBoundingClientRect(); if (e.dataset.tone && r.top <= 32 && r.bottom > 32) t = r.top > -24 ? e.dataset.tone : e.dataset.tone === 'light' ? '' : 'night'; }
+  const s = $$('.sheet').find(e => e.getClientRects().length); if (s && s.getBoundingClientRect().top < 40) t = '';
+  const k = cur + t; if (k === look) return; look = k; bar.classList.toggle('clear', t === 'dark' || t === 'light'); bar.classList.toggle('night', t === 'night'); bar.classList.toggle('lit', t === 'light'); head.set(P.header(cur, t === 'dark' || t === 'night'));
+}
+addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone);
+
+/* 주소. 뒤로 가면 보던 자리로 돌아갑니다 */
+const names = { products: '제품', story: '소개', 'open-source': '오픈소스', blog: '블로그' };
 function route() {
-  let id = location.hash.slice(1) || 'home';
-  if (id === 'company') id = 'story';
-  const p = posts.find(x => x.id === id);
-  const t = p?.title || products.find(x => x.id === id)?.name || { products: '제품', story: '소개', 'open-source': '오픈소스', blog: '블로그' }[id];
-  document.title = t ? t + ' | 순수소프트' : '순수소프트: 광고 없는 오피스, CAD, 3D';
+  let id = location.hash.slice(1) || 'home'; if (id === 'company') id = 'story';
+  const p = posts.find(x => x.id === id), t = p?.title || products.find(x => x.id === id)?.name || names[id];
+  document.title = t ? t + ' | 순수소프트' : '순수소프트: 인간의 창작을 위한 소프트웨어';
   if (p) show('plain', 'blog', plain(P.article(p)));
   else if (products.some(x => x.id === id)) show('product', 'products', () => product(id));
   else if (id === 'products') show('plain', id, plain(P.productsPage));
-  else if (id === 'open-source') show('plain', id, plain(P.openSource));
+  else if (id === 'open-source') show('open', id, open);
   else if (id === 'blog') show('plain', id, plain(P.blog));
   else if (id === 'story') show('story', id, story);
-  else show('home', 'home', () => { stop = home(); });
+  else show('home', 'home', home);
 }
-function show(name, id, start = () => { stop = home(); }) {
-  stop?.(); stop = null;
-  live.forEach(s => { if (s instanceof Stage) { const keep = [...s.el.children].filter(c => c.tagName !== 'CANVAS'); s.destroy(); s.el.append(...keep); s.el.classList.remove('ready'); } else s.destroy(); }); live = [];
-  view = name; $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== name);
-  head.set(P.header(id)); scrollTo(0, 0); start();
+function show(name, id, start) {
+  const y = history.state?.y || 0; turn++; ends.forEach(f => f()); ends = []; live.forEach(s => s.destroy()); live = [];
+  $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== name); cur = id; start(); scrollTo({ top: y, behavior: 'instant' }); dispatchEvent(new Event('scroll')); tone();
+  if (y) engine.then(() => requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }))).catch(() => {});
 }
+try { history.scrollRestoration = 'manual'; } catch {}
+let mark = 0; addEventListener('scroll', () => { clearTimeout(mark); const at = location.hash; mark = setTimeout(() => { if (at === location.hash) try { history.replaceState({ y: Math.round(scrollY) }, ''); } catch {} }, 160); }, { passive: true });
 $('.skip').onclick = e => { e.preventDefault(); $('main').tabIndex = -1; $('main').focus(); };
 addEventListener('hashchange', route); route();

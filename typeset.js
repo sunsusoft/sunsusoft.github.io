@@ -62,9 +62,6 @@ export const engine = (async () => {
 
 export const fontOf = id => fonts[id];
 export const css = rgba => `rgba(${rgba >>> 24},${rgba >>> 16 & 255},${rgba >>> 8 & 255},${(rgba & 255) / 255})`;
-// Convention used by the 3D view: an alpha between 0x40 and 0xfe is read as a height, not as opacity.
-export const heightOf = rgba => { const a = rgba & 255; return a >= 64 && a < 255 ? 255 - a : 0; };
-export const solid = rgba => heightOf(rgba) ? (rgba | 255) >>> 0 : rgba;
 
 export class Page {
   constructor(html, width) {
@@ -99,16 +96,16 @@ export class Page {
   close() { if (this.ptr) M._lh_close(this.ptr); this.ptr = 0; }
 }
 
-// Plain 2D replay: used for the scanner texture, small illustrations and the article reader.
+// Plain 2D replay, used for the textures in the 3D scenes.
 export function paint(ctx, page) { for (const i of page.items) paintItem(ctx, i); }
 export function paintItem(ctx, i, ink, again) {
   if (i.t === 'img') {
     const im = loaded(i.id, again);
     ctx.save(); ctx.beginPath(); ctx.roundRect(i.x, i.y, i.w, i.h, i.r); ctx.clip();
-    if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, i.x, i.y, i.w, i.h); } else if (!i.quiet) { ctx.fillStyle = '#e3e6ea'; ctx.fillRect(i.x, i.y, i.w, i.h); }
+    if (im) { const z = (i.zoom || 0) / 2; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, i.x - i.w * z, i.y - i.h * z, i.w * (1 + z * 2), i.h * (1 + z * 2)); } else if (!i.quiet) { ctx.fillStyle = '#d3e8f8'; ctx.fillRect(i.x, i.y, i.w, i.h); }
     ctx.restore();
   } else {
-    ctx.fillStyle = ctx.strokeStyle = ink || css(solid(i.rgba));
+    ctx.fillStyle = ctx.strokeStyle = ink || css(i.rgba);
     if (i.t === 'text') {
       ctx.font = fonts[i.font].css;
       ctx.textBaseline = 'alphabetic';
@@ -120,17 +117,4 @@ export function paintItem(ctx, i, ink, again) {
       ctx.roundRect(i.x + i.bw / 2, i.y + i.bw / 2, i.w - i.bw, i.h - i.bw, Math.max(0, i.r - i.bw / 2)); ctx.stroke();
     }
   }
-}
-
-// Draws an HTML string into a canvas at the canvas' own CSS width.
-export function drawInto(canvas, html, fixed) {
-  const box = canvas.clientWidth, w = fixed || box, k = Math.min(3, devicePixelRatio || 1) * box / w;
-  const page = new Page(html, w);
-  canvas.width = Math.round(w * k);
-  canvas.height = Math.min(16000, Math.round(page.h * k));
-  canvas.style.aspectRatio = `${w} / ${page.h}`;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(k, 0, 0, k, 0, 0);
-  paint(ctx, page);
-  return page;
 }
