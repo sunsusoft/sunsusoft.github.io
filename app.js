@@ -4,7 +4,7 @@ import { Water, DEEP } from './water.js';
 import { engine } from './typeset.js';
 import * as P from './pages.js';
 import { products } from './products.js';
-import { posts } from './posts.js';
+import { posts, tags, write, link } from './posts.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,6 +87,14 @@ function product(id) {
 function story() { water($('#words'), P.dream, DEEP, '#ffffff'); flow($('#storyChange'), P.storyChange, { read: true }).tint('#ffffff'); flow($('#storyFlow'), P.story); }
 function open() { const el = $('#openTop'); words($('[data-cap]', el), P.openTop, '#17191d', 'ct', 'cts'); flow($('#openFlow'), P.openSource); world(el, { scenes: ['tree'], place: (w, h) => narrow() ? { x: 0, y: $('.cap', el).offsetHeight - 6, w, h: $('.gap', el).offsetHeight * .84, W: 7.8, H: 8.6 } : shore(w, Math.min(h, innerHeight)) }); }
 const plain = html => () => { const el = $('[data-view=plain]'); el.innerHTML = '<div></div>'; flow(el.firstChild, html); };
+// 글은 litehtml 조판과 직접 만져 보는 그림을 번갈아 놓습니다
+const read = p => async () => {
+  const el = $('[data-view=plain]'), now = turn, put = (tag, cls = '') => { const x = document.createElement(tag); x.className = cls; el.append(x); return x; }; el.innerHTML = '';
+  flow(put('div'), P.articleTop(p)); const [text, { mount }] = await Promise.all([write(p), import('./demos/index.js')]); if (now !== turn) return;
+  const parts = text.split(/<!--demo:([\w-]+)-->/), jobs = []; parts.forEach((s, i) => { if (i % 2) { const x = put('section', 'dm'); jobs.push(mount(x, s).then(d => { if (now === turn) live.push(d); else d.destroy(); }).catch(() => x.remove())); } else if (s.trim()) flow(put('div'), `<div class="art bd ${i ? '' : 'b0'}">${s}</div>`); });
+  const end = put('div', 'share'), b = document.createElement('button'); b.className = 'dm-btn'; b.textContent = '이 글의 주소 복사'; b.onclick = async () => { try { await navigator.clipboard.writeText(link(p)); b.textContent = '복사했습니다'; } catch { b.textContent = link(p); } }; end.append(b);
+  flow(put('div'), P.articleEnd(p)); await Promise.all(jobs);
+};
 
 /* 머리글: 물이나 하늘 위에서는 투명하고, 글 위에서는 흰색입니다 */
 const bar = $('header'), head = new Flow(bar, P.header(''), { still: true }), foot = new Flow($('footer'), P.footer);
@@ -101,21 +109,23 @@ addEventListener('scroll', tone, { passive: true }); addEventListener('resize', 
 /* 주소. 뒤로 가면 보던 자리로 돌아갑니다 */
 const names = { products: '제품', story: '소개', 'open-source': '오픈소스', blog: '블로그' };
 function route() {
-  let id = location.hash.slice(1) || 'home'; if (id === 'company') id = 'story';
-  const p = posts.find(x => x.id === id), t = p?.title || products.find(x => x.id === id)?.name || names[id];
+  let id = location.hash.slice(1) || $('meta[name=route]')?.content || 'home'; if (id === 'company') id = 'story';
+  const p = posts.find(x => x.id === id), k = tags.find(x => x.id === id), t = p?.title || (k && k.name + ' 블로그') || products.find(x => x.id === id)?.name || names[id];
   document.title = t ? t + ' | 순수소프트' : '순수소프트: 인간의 창작을 위한 소프트웨어';
-  if (p) show('plain', 'blog', plain(P.article(p)));
+  $('link[rel=canonical]').href = p ? link(p) : 'https://sunsusoft.github.io/';
+  if (p) show('plain', 'blog', read(p));
+  else if (k) show('plain', 'blog', plain(P.blog(k)));
   else if (products.some(x => x.id === id)) show('product', 'products', () => product(id));
   else if (id === 'products') show('plain', id, plain(P.productsPage));
   else if (id === 'open-source') show('open', id, open);
-  else if (id === 'blog') show('plain', id, plain(P.blog));
+  else if (id === 'blog') show('plain', id, plain(P.blog()));
   else if (id === 'story') show('story', id, story);
   else show('home', 'home', home);
 }
 function show(name, id, start) {
   const y = history.state?.y || 0; turn++; ends.forEach(f => f()); ends = []; live.forEach(s => s.destroy()); live = [];
-  $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== name); cur = id; start(); scrollTo({ top: y, behavior: 'instant' }); dispatchEvent(new Event('scroll')); tone();
-  if (y) engine.then(() => requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }))).catch(() => {});
+  $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== name); cur = id; const made = start(); scrollTo({ top: y, behavior: 'instant' }); dispatchEvent(new Event('scroll')); tone();
+  const now = turn; if (y) Promise.all([engine, made]).then(() => requestAnimationFrame(() => { if (now === turn) scrollTo({ top: y, behavior: 'instant' }); })).catch(() => {});
 }
 try { history.scrollRestoration = 'manual'; } catch {}
 let mark = 0; addEventListener('scroll', () => { clearTimeout(mark); const at = location.hash; mark = setTimeout(() => { if (at === location.hash) try { history.replaceState({ y: Math.round(scrollY) }, ''); } catch {} }, 160); }, { passive: true });

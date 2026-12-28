@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-gear">
+<title>유성기어의 비율은 어떻게 정해지는가 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="톱니 수를 바꾸면 비율이 달라지고, 조합에 따라 조립할 수 없는 기어가 되기도 합니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="유성기어의 비율은 어떻게 정해지는가">
+<meta property="og:description" content="톱니 수를 바꾸면 비율이 달라지고, 조합에 따라 조립할 수 없는 기어가 되기도 합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/gear.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"유성기어의 비율은 어떻게 정해지는가","description":"톱니 수를 바꾸면 비율이 달라지고, 조합에 따라 조립할 수 없는 기어가 되기도 합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-gear.jpg","url":"https://sunsusoft.github.io/blog/gear.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/gear.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/b-gear.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>유성기어의 비율은 어떻게 정해지는가</h1><p>톱니 수를 바꾸면 비율이 달라지고, 조합에 따라 조립할 수 없는 기어가 되기도 합니다.</p><p>유성기어는 작은 공간에서 큰 감속비를 얻기 위해 쓰는 구조입니다. 전동 드릴, 자동 변속기, 로봇의 관절에 들어 있습니다. 가운데 기어 하나, 그 둘레를 도는 유성기어 여러 개, 이들을 감싸는 바깥 링, 그리고 유성기어의 축을 붙잡는 캐리어로 이루어집니다.</p>
+<h2>무엇을 고정하느냐에 따라 달라집니다</h2>
+<p>같은 기어라도 링, 캐리어, 가운데 기어 중 무엇을 고정하는지에 따라 비율과 회전 방향이 바뀝니다. 자동 변속기는 이 성질을 이용해 부품 몇 개로 여러 단의 비율을 만듭니다.</p>
+
+<table><tr><th>고정하는 부품</th><th>입력과 출력</th><th>비율</th></tr><tr><td>바깥 링</td><td>가운데 기어로 돌리고 캐리어로 받습니다</td><td>1 + R/S</td></tr><tr><td>캐리어</td><td>가운데 기어로 돌리고 링으로 받습니다</td><td>R/S, 반대 방향</td></tr><tr><td>가운데 기어</td><td>링으로 돌리고 캐리어로 받습니다</td><td>1 + S/R</td></tr></table>
+<p>S는 가운데 기어의 톱니 수, R은 링의 톱니 수입니다. S가 12개, R이 42개라면 링을 고정했을 때 1 + 42/12, 즉 4.5 대 1입니다. 모터가 1,000번 도는 동안 출력은 222번 돕니다.</p>
+<h2>마음대로 정할 수 없는 숫자</h2>
+<p>톱니 수에는 두 가지 조건이 있습니다. 첫째, 세 종류의 기어가 한 줄로 맞물려야 하므로 링의 톱니 수는 가운데 기어에 유성기어의 두 배를 더한 값이어야 합니다.</p>
+<div class="fx">R = S + 2P</div>
+<p>둘째, 유성기어를 같은 간격으로 놓으려면 S와 R의 합이 유성기어의 수로 나누어떨어져야 합니다. 위에서 유성기어를 네 개로 바꿔 보세요. 12와 42의 합인 54는 4로 나누어떨어지지 않아서 톱니가 맞지 않습니다. 가운데 톱니를 13개로 바꾸면 합이 56이 되어 다시 맞습니다.</p>
+<h2>유성기어끼리 부딪히지 않으려면</h2>
+<p>두 조건을 만족해도 조립할 수 없는 경우가 있습니다. 유성기어가 너무 크거나 많으면 옆에 있는 유성기어와 톱니 끝이 부딪힙니다. 표준 톱니라면 다음 조건으로 확인합니다.</p>
+<div class="fx">(S + P) × sin(180° ÷ 유성기어 수) &gt; P + 2</div>
+<table><tr><th>가운데 S</th><th>유성 P</th><th>링 R</th><th>링 고정 비율</th><th>놓을 수 있는 개수</th></tr><tr><td>12</td><td>12</td><td>36</td><td>4 : 1</td><td>3개, 4개</td></tr><tr><td>12</td><td>15</td><td>42</td><td>4.5 : 1</td><td>3개</td></tr><tr><td>18</td><td>18</td><td>54</td><td>4 : 1</td><td>3개, 4개</td></tr><tr><td>20</td><td>10</td><td>40</td><td>3 : 1</td><td>3개부터 6개까지</td></tr><tr><td>12</td><td>24</td><td>60</td><td>6 : 1</td><td>3개. 4개는 서로 부딪힙니다</td></tr></table>
+<p>비율을 높이려면 유성기어가 커져야 하고, 커지면 개수를 늘릴 수 없습니다. 더 큰 감속이 필요하면 한 단을 키우는 대신 여러 단을 이어 붙입니다. 4.5 대 1인 기어를 두 단 연결하면 20.25 대 1이 됩니다.</p>
+<h2>조립하기 전에 알 수 있는 것</h2>
+<p>이 조건을 모르고 부품을 출력하면 조립하는 단계에서야 문제를 발견합니다. 순수3D에서는 기어를 맞물려 회전시키고 부품 사이의 간섭을 확인할 수 있습니다. 화면에서 틀리는 비용은 거의 없고, 재료를 쓴 다음에 틀리는 비용은 큽니다. 설계 도구의 역할은 틀릴 기회를 앞으로 옮기는 것이라고 생각합니다.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

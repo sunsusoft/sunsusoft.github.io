@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-units">
+<title>30mm는 파일에 어떻게 저장되는가 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="한글, 워드, 파워포인트가 쓰는 단위와 반올림 오차를 비교합니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="30mm는 파일에 어떻게 저장되는가">
+<meta property="og:description" content="한글, 워드, 파워포인트가 쓰는 단위와 반올림 오차를 비교합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/units.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"30mm는 파일에 어떻게 저장되는가","description":"한글, 워드, 파워포인트가 쓰는 단위와 반올림 오차를 비교합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-units.jpg","url":"https://sunsusoft.github.io/blog/units.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/units.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/b-units.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>30mm는 파일에 어떻게 저장되는가</h1><p>한글, 워드, 파워포인트가 쓰는 단위와 반올림 오차를 비교합니다.</p><p>문서의 여백을 30mm로 정하면 파일에는 30이라고 저장될까요? 그렇지 않습니다. 형식마다 고유한 단위가 있고, 저장할 때 그 단위의 정수로 바꿉니다.</p>
+<h2>7200이라는 숫자</h2>
+<p>한글 문서의 기본 단위는 1/7200인치입니다. HWPUNIT이라고 부릅니다. A4 용지의 폭 210mm는 59,528, 왼쪽 여백 30mm는 8,504로 저장됩니다. 글자 크기 10포인트는 정확히 1,000입니다. 1포인트가 1/72인치이므로 100배가 되어 계산이 깔끔합니다.</p>
+<p>워드는 1/1440인치인 트윕을 주로 쓰고, 파워포인트와 그림은 EMU를 씁니다. EMU는 1인치가 914,400입니다. 이렇게 큰 수를 고른 이유는 인치와 미터를 모두 정수로 나타내기 위해서입니다. 1인치는 1959년부터 정확히 2.54cm이고, 914,400을 2.54로 나누면 360,000이 되어 1cm도 1mm도 정수가 됩니다.</p>
+
+<h2>한눈에 비교하기</h2>
+<table><tr><th>길이</th><th>한글</th><th>워드</th><th>파워포인트</th></tr><tr><td>1인치</td><td>7,200</td><td>1,440</td><td>914,400</td></tr><tr><td>1포인트</td><td>100</td><td>20</td><td>12,700</td></tr><tr><td>1cm</td><td>약 2,834.6</td><td>약 566.9</td><td>360,000</td></tr><tr><td>1mm</td><td>약 283.5</td><td>약 56.7</td><td>36,000</td></tr></table>
+<p>한글과 워드의 단위는 인치와 포인트에서 정수가 되고, 밀리미터에서는 소수가 됩니다. 우리가 문서에 입력하는 값은 대부분 밀리미터이므로 저장할 때마다 반올림이 일어납니다. 파워포인트의 단위에서는 네 가지가 모두 정수입니다.</p>
+<h2>반올림은 쌓입니다</h2>
+<p>0.2마이크로미터의 오차는 눈에 보이지 않습니다. 하지만 표의 칸 100개를 각각 반올림한 폭과 표 전체를 반올림한 폭은 달라질 수 있습니다. 형식을 바꿀 때도 오차가 생깁니다. HWP를 워드로 바꾸면 7,200분의 1이 1,440분의 1이 되면서 다섯 단계가 하나로 합쳐집니다.</p>
+<p>픽셀로 저장하면 문제가 눈에 보이기 시작합니다. 96dpi 기준 1픽셀은 약 0.26mm입니다. 여백을 픽셀로 반올림하는 순간 0.1mm 이상 어긋날 수 있고, 줄의 끝에서 글자 하나가 다음 줄로 넘어가기에 충분한 차이입니다. 그래서 문서 앱은 화면에 그리는 마지막 순간까지 원래 단위로 계산해야 합니다.</p>
+<h2>1mm를 다시 1mm로</h2>
+<p>사용자가 입력한 30mm가 저장했다 열었을 때 30.0002mm로 보이면 곤란합니다. 저장된 정수를 그대로 보여 주지 않고, 사용자가 쓰는 단위에서 의미 있는 자리까지만 반올림해 보여 줘야 합니다. 정확하게 계산하는 것과 적절하게 보여 주는 것은 다른 문제이고, 둘 다 필요합니다.</p>
+<p class="ref">참고: <a class="lk" href="https://learn.microsoft.com/en-us/archive/blogs/murrays/ninch-and-emu">Microsoft, EMU 단위에 대한 설명</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

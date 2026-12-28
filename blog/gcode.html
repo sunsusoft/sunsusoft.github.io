@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-gcode">
+<title>G코드를 읽는 방법 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="기계를 움직이는 한 줄 한 줄을 고치면서 경로가 어떻게 달라지는지 봅니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="G코드를 읽는 방법">
+<meta property="og:description" content="기계를 움직이는 한 줄 한 줄을 고치면서 경로가 어떻게 달라지는지 봅니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/gcode.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"G코드를 읽는 방법","description":"기계를 움직이는 한 줄 한 줄을 고치면서 경로가 어떻게 달라지는지 봅니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-gcode.jpg","url":"https://sunsusoft.github.io/blog/gcode.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/gcode.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/b-gcode.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>G코드를 읽는 방법</h1><p>기계를 움직이는 한 줄 한 줄을 고치면서 경로가 어떻게 달라지는지 봅니다.</p><p>CNC 기계와 3D 프린터는 G코드라는 텍스트를 읽어 움직입니다. 한 줄이 한 번의 동작입니다. 1950년대의 수치 제어 기계에서 시작된 오래된 언어이지만 구조가 단순해서 지금도 널리 쓰입니다.</p>
+<h2>네 가지만 알면 읽을 수 있습니다</h2>
+<table><tr><th>코드</th><th>뜻</th></tr><tr><td>G0</td><td>자르지 않고 빠르게 이동합니다</td></tr><tr><td>G1</td><td>정해진 속도로 직선을 따라 자릅니다</td></tr><tr><td>G2, G3</td><td>시계 방향, 반시계 방향으로 원호를 따라 자릅니다</td></tr><tr><td>F</td><td>자르는 속도입니다. 보통 1분에 몇 밀리미터인지로 적습니다</td></tr></table>
+<p>X, Y, Z는 도착할 위치입니다. 원호에는 I와 J가 붙는데, 시작점에서 원의 중심까지의 거리입니다. 아래에서 숫자를 고쳐 보세요. 원호의 I나 J를 바꾸면 중심이 어긋나 경로가 이상해지는 것도 볼 수 있습니다.</p>
+
+<h2>짧은 프로그램 읽기</h2>
+<table><tr><th>코드</th><th>하는 일</th></tr><tr><td>G21</td><td>길이의 단위를 밀리미터로 정합니다</td></tr><tr><td>G90</td><td>이후의 좌표를 원점에서 잰 거리로 읽습니다</td></tr><tr><td>G0 Z5</td><td>공구를 재료 위 5mm로 올립니다</td></tr><tr><td>G0 X0 Y0</td><td>시작할 위치로 이동합니다</td></tr><tr><td>M3 S10000</td><td>공구를 1분에 10,000번 회전시킵니다</td></tr><tr><td>G1 Z-1 F200</td><td>1분에 200mm의 속도로 1mm 깊이까지 내려갑니다</td></tr><tr><td>G1 X40 F600</td><td>X 방향으로 40mm까지 자릅니다</td></tr><tr><td>G0 Z5</td><td>공구를 다시 올립니다</td></tr><tr><td>M5</td><td>회전을 멈춥니다</td></tr><tr><td>M30</td><td>프로그램을 끝냅니다</td></tr></table>
+<p>40mm 길이의 홈 하나를 파는 프로그램입니다. 이동하기 전에 공구를 올리고, 회전을 시작한 다음 내려가는 순서가 중요합니다. 순서가 바뀌면 멈춘 공구가 재료에 부딪힙니다.</p>
+<h2>3D 프린터에서는</h2>
+<p>3D 프린터의 G코드도 같은 문법을 씁니다. 여기에 플라스틱을 밀어내는 양을 뜻하는 E가 더해집니다. M104는 노즐의 온도를 정하고, M109는 그 온도가 될 때까지 기다립니다. G28은 원점을 찾아가는 명령입니다. 출력 파일을 글 편집기로 열어 첫 스무 줄만 읽어 보면 프린터가 시작할 때 무엇을 하는지 알 수 있습니다.</p>
+<h2>현재 상태를 기억하는 언어</h2>
+<p>G코드는 앞에서 정한 값을 계속 유지합니다. 속도를 한 번 정하면 다시 바꿀 때까지 같은 속도로 움직이고, G90으로 절대 좌표를 정하면 이후의 모든 숫자를 원점에서 잰 거리로 이해합니다. G91을 만나면 그때부터는 현재 위치에서 움직일 거리로 바뀝니다. 같은 X10이라도 앞에 무엇이 있었는지에 따라 전혀 다른 곳으로 갑니다.</p>
+<h2>화면과 기계의 차이</h2>
+<p>경로가 화면에서 맞게 보여도 기계에서는 다른 문제가 생길 수 있습니다. 재료를 고정한 클램프에 공구가 부딪히거나, 원점을 잘못 맞추거나, 한 번에 너무 깊이 깎아 공구가 부러지기도 합니다. 화면의 그림은 이런 상황을 모두 알지 못합니다.</p>
+<p>순수3D는 만든 경로를 화면에서 미리 가공해 과도하게 파고드는 부분을 찾아 줍니다. 하지만 클램프나 공구 홀더와의 충돌은 검사하지 않으며, 실제 기계로 검증한 적은 아직 없습니다. 가공하기 전에는 공구를 재료 위로 띄운 상태에서 경로를 한 번 돌려 보고, 반드시 기계에서 다시 확인해 주세요.</p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

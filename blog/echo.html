@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-echo">
+<title>입력한 글자를 먼저 보여 주는 터미널 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="서버의 답을 기다리지 않고 결과를 예측해 보여 주는 방법과, 예측이 틀렸을 때의 태도입니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="입력한 글자를 먼저 보여 주는 터미널">
+<meta property="og:description" content="서버의 답을 기다리지 않고 결과를 예측해 보여 주는 방법과, 예측이 틀렸을 때의 태도입니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/echo.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"입력한 글자를 먼저 보여 주는 터미널","description":"서버의 답을 기다리지 않고 결과를 예측해 보여 주는 방법과, 예측이 틀렸을 때의 태도입니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-echo.jpg","url":"https://sunsusoft.github.io/blog/echo.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/echo.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/b-echo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>입력한 글자를 먼저 보여 주는 터미널</h1><p>서버의 답을 기다리지 않고 결과를 예측해 보여 주는 방법과, 예측이 틀렸을 때의 태도입니다.</p><p>터미널에서 글자 하나를 입력하면 그 글자는 서버까지 갔다가 돌아온 다음에야 화면에 나타납니다. 서버가 가까우면 느끼지 못하지만, 이동통신망이나 해외 서버에서는 글자가 늦게 따라옵니다.</p>
+<h2>왕복 시간이 보이는 순간</h2>
+<p>두 터미널에 같은 글자가 입력됩니다. 위는 서버의 답을 기다렸다가 표시하고, 아래는 먼저 표시한 다음 확인합니다. 왕복 시간을 0.5초 이상으로 늘리고 직접 입력해 보세요. 밑줄이 있는 글자는 아직 확인되지 않은 글자입니다.</p>
+
+<h2>결과를 예측하는 방법</h2>
+<p>이 방식은 2012년에 공개된 Mosh라는 프로그램으로 널리 알려졌습니다. 대부분의 글자 입력은 결과가 뻔합니다. a를 누르면 커서 자리에 a가 나타나고 커서가 한 칸 움직입니다. 그러니 답을 기다리지 않고 먼저 보여 줄 수 있습니다.</p>
+<p>Mosh를 만든 연구자들이 실제 사용 기록으로 측정한 결과, 입력의 70%를 바로 표시할 수 있었습니다. 3세대 이동통신망에서 응답 시간의 중앙값은 SSH가 503ms, Mosh가 5ms 미만이었습니다.</p>
+<h2>틀렸을 때의 태도</h2>
+<p>예측이 항상 맞지는 않습니다. 비밀번호를 입력할 때는 글자가 나타나지 않아야 하고, 편집기에서는 같은 키가 전혀 다른 일을 합니다. 논문에서는 잘못 표시한 경우가 0.9%였고, 다음 응답이 도착하면 바로 고쳐졌습니다.</p>
+<p>이 방식에서 배울 점은 확인되지 않은 내용을 구별해 보여 준다는 것입니다. 연결이 느릴 때는 확인되지 않은 글자에 밑줄을 그어, 사용자가 아직 확정되지 않았다는 사실을 알 수 있게 합니다. 빠르게 보여 주는 것과 정직하게 보여 주는 것은 함께 할 수 있습니다.</p>
+<h2>거리는 줄일 수 없습니다</h2>
+<p>서버의 성능을 높이면 처리 시간은 줄지만 왕복 시간에는 한계가 있습니다. 광섬유 속의 빛은 1초에 약 20만 킬로미터를 갑니다. 서울에서 뉴욕까지는 약 11,000킬로미터이므로 직선으로 이어도 가는 데 55밀리초, 왕복에 110밀리초가 걸립니다. 실제 경로는 더 길고 중간에 여러 장비를 거치므로 보통 이보다 훨씬 늦습니다.</p>
+<p><a class="lk" href="blog/tenth.html">0.1초의 의미</a>에서 살펴본 기준으로는 빛의 속도만으로도 즉각적인 반응의 한계를 넘습니다. 기술로 없앨 수 없는 지연이라면 보여 주는 방식을 바꿔야 합니다. 먼저 보여 주고 나중에 확인하는 설계는 이런 조건에서 나왔습니다.</p>
+<h2>한글 입력</h2>
+<p>한글은 글자가 조합되는 동안 모양이 계속 바뀝니다. ㅎ이 하가 되고 한이 됩니다. 조합이 끝나기 전의 글자를 서버로 보내면 안 되므로, 화면에서만 보여 주다가 완성된 글자를 보내야 합니다. 순수리모트가 입력한 글자를 먼저 표시하는 기능은 한글을 편하게 입력하는 데에도 필요합니다.</p>
+<p class="ref">참고: <a class="lk" href="https://www.usenix.org/conference/atc12/technical-sessions/presentation/winstein">Winstein, Balakrishnan, Mosh: An Interactive Remote Shell for Mobile Clients (USENIX ATC 2012)</a></p><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

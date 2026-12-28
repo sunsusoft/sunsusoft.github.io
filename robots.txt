@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sunsusoft.github.io/sitemap.xml

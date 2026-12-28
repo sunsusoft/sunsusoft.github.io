@@ -1,6 +1,6 @@
 // pages.js: 사이트의 글과 화면 구성. 여기서 만든 HTML을 litehtml이 그대로 조판합니다.
 import { products } from './products.js';
-import { posts } from './posts.js';
+import { posts, tags, date } from './posts.js';
 
 const sec = (cls, body) => `<div class="s ${cls}"><div class="w">${body}</div></div>`;
 const cards = (n, a) => `<div class="g${n}">${a.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
@@ -12,8 +12,8 @@ const gh = (path, name) => `<a class="lk" href="https://github.com/${path}">${na
 const mail = '<a class="lk" href="mailto:supasoft@naver.com">supasoft@naver.com</a>';
 const by = id => products.find(p => p.id === id);
 
-const covers = { 'post-change': 'r-sprout', 'post-parents': 'r-office', 'post-cad': 'r-cad', 'post-history': 'r-three-d', 'post-remote': 'r-remote', 'post-scanner': 'r-scanner', 'post-open-source': 'r-tree', 'post-litehtml': 'r-papers' };
-function post(p, big) { return `<a class="post ${big ? 'bg' : ''}" href="#${p.id}">${pic(covers[p.id], '')}<div><span>${p.tag}</span><h3>${p.title}</h3><p>${p.lead}</p></div></a>`; }
+const post = (p, big) => `<a class="post ${big ? 'bg' : ''}" href="#${p.id}">${pic(p.img, '')}<div><span>${p.tag}${p.demo ? ', 직접 해 보기' : ''}</span><h3>${p.title}</h3><p>${p.lead}</p></div></a>`;
+const picked = ids => ids.map(id => posts.find(p => p.id === id));
 
 /* 머리글 */
 export const header = (cur, dark) => `<div class="hd ${dark ? 'dk' : ''}"><a class="lg" href="#home"><img src="img/logo-${dark ? 'dark' : 'light'}.svg" alt="순수소프트"></a><div>${[['products', '제품'], ['story', '소개'], ['open-source', '오픈소스'], ['blog', '블로그']].map(([id, n]) => `<a href="#${id}"${id === cur ? ' class="cur"' : ''}>${n}</a>`).join('')}</div></div>`;
@@ -31,7 +31,7 @@ export const grove = `<h1>오픈소스 생태계와 함께 성장합니다</h1><
 const none = [['광고', '사용자의 주의를 수익으로 바꾸지 않습니다.'], ['유료 구독', '기능을 요금제로 나누지 않습니다.'], ['회원 가입', '설치하면 모든 기능을 바로 사용할 수 있습니다.'], ['인터넷 권한', '순수오피스와 순수CAD는 인터넷 권한을 요청하지 않습니다. 파일은 기기 안에 머무릅니다.']];
 export const homeEnd = sec('wht', `<h2>우리가 넣지 않기로 한 것</h2><div class="g4 zero">${none.map(([a, b], i) => `<div class="card">${pic('z-' + (i + 1), '0')}<h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`)
 + sec('wht s0', two('광고와 구독이 없는 이유', `<p class="lead">기존 소프트웨어 산업은 개발에 든 비용을 회수하기 위해 광고와 구독을 선택했습니다. 그 결과 문서 하나를 여는 데에도 광고를 보고 요금을 내야 하는 환경이 만들어졌습니다.</p><p class="lead">AI와 오픈소스는 이 전제를 바꿨습니다. 적은 인원으로도 완성도 있는 소프트웨어를 만들 수 있다면, 사용자의 시간과 주의를 비용으로 요구할 이유가 없습니다.</p><div class="act"><a class="btn k" href="#story">우리의 철학</a></div>`))
-+ sec('tint', `<h2>블로그</h2><div class="g3 ps">${posts.slice(0, 3).map(p => post(p)).join('')}</div><div class="act"><a class="btn w2" href="#blog">글 모두 보기</a></div>`);
++ sec('tint', `<h2>블로그</h2><div class="g3 ps">${picked(['post-change', 'post-gear', 'post-redact', 'post-snap', 'post-undo', 'post-tree']).map(p => post(p)).join('')}</div><div class="act"><a class="btn w2" href="#blog">글 ${posts.length}편 모두 보기</a></div>`);
 
 /* 제품 */
 const get = p => p.store ? `<a class="btn" href="${p.store}">Google Play에서 받기</a>${p.site ? `<a class="btn w2" href="${p.site}">도움말</a>` : ''}` : '';
@@ -47,7 +47,8 @@ export const productBody = (p, next) => {
     + sec('tint', `<h2>주요 기능</h2>${table(null, p.spec)}`)
     + sec('ink', `<h2>개인정보와 안전</h2>${cards(3, p.keep)}`)
     + sec('wht', two('자주 묻는 질문', p.faq.map(([q, a]) => `<div class="q"><h3>${q}</h3><p>${a}</p></div>`).join('')))
-    + (p.store ? `<div class="s tint get"><div class="w"><h2>${p.name}</h2><p class="lead">${p.on}</p><div class="act">${get(p)}</div></div></div>` : '')
+    + sec('tint', `<h2>관련 글</h2>${grid(posts.filter(x => x.tag === p.blog).slice(0, 3))}<div class="act"><a class="btn w2" href="#${tags.find(t => t.name === p.blog).id}">${p.blog} 글 모두 보기</a></div>`)
+    + (p.store ? `<div class="s wht get"><div class="w"><h2>${p.name}</h2><p class="lead">${p.on}</p><div class="act">${get(p)}</div></div></div>` : '')
     + sec('wht nxt', `<h2>다음 제품</h2><div class="tls">${tile(next, true)}</div>`);
 };
 
@@ -83,9 +84,11 @@ export const openSource = sec('wht', `<h2>사용한 오픈소스</h2>${table(['�
   ['acadrust', '고친 파일을 MPL 2.0에 따라 공개하고, 수정 내용을 앱 안 라이선스 화면에 넣었습니다.']])}`);
 
 /* 블로그 */
-const rest = posts.slice(1), even = rest.length - rest.length % 3;
-export const blog = `<div class="s top"><div class="w"><h1>블로그</h1><p class="lead">우리의 생각과 제품을 만드는 과정을 기록합니다.</p>${post(posts[0], true)}<div class="g3 ps">${rest.slice(0, even).map(p => post(p)).join('')}</div>${rest.slice(even).map(p => post(p, true)).join('')}</div></div>`;
-export const article = p => { const i = posts.indexOf(p), next = [1, 2].map(k => posts[(i + k) % posts.length]); return `<div class="art"><a class="lk" href="#blog">블로그</a><h1>${p.title}</h1><p class="lead">${p.lead}</p><p class="mut">${p.tag}, ${p.date}</p></div><div class="w cv">${pic(covers[p.id], '', 'full')}</div><div class="art bd">${p.body}</div>` + sec('tint', `<h2>다른 글</h2><div class="g2 ps">${next.map(n => post(n)).join('')}</div>`); };
+const grid = (list, cls = '') => `<div class="g3 ps ${cls}">${list.map(p => post(p)).join('')}</div>`;
+const of = k => posts.filter(p => p.tag === k.name);
+export const blog = k => `<div class="s top"><div class="w"><h1>블로그</h1><p class="lead">우리의 생각과 제품을 만드는 과정을 기록합니다. 글 안의 그림은 대부분 직접 만지고 바꿔 볼 수 있습니다.</p><div class="tabs"><a href="#blog"${k ? '' : ' class="cur"'}>전체 ${posts.length}</a>${tags.map(t => `<a href="#${t.id}"${t === k ? ' class="cur"' : ''}>${t.name} ${of(t).length}</a>`).join('')}</div>${k ? grid(of(k), 'ls') : post(posts[0], true) + grid(posts.slice(1), 'ls')}</div></div>`;
+export const articleTop = p => { const k = tags.find(t => t.name === p.tag); return `<div class="art"><p class="by"><a class="lk" href="#blog">블로그</a> <a class="lk" href="#${k.id}">${p.tag}</a></p><h1>${p.title}</h1><p class="lead">${p.lead}</p><p class="mut">${date}, 읽는 데 약 ${p.min}분</p></div>${p.img.startsWith('r-') ? `<div class="w cv">${pic(p.img, '', 'full')}</div>` : ''}`; };
+export const articleEnd = p => { const same = posts.filter(x => x.tag === p.tag && x !== p), i = posts.indexOf(p), more = [...same.slice(posts.filter(x => x.tag === p.tag).indexOf(p) % Math.max(1, same.length)), ...same, ...posts.slice(i + 1), ...posts].filter((x, n, a) => x !== p && a.indexOf(x) === n).slice(0, 3); return sec('tint', `<h2>이어서 읽기</h2>${grid(more)}`); };
 
 export const footer = `<div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img src="img/logo-dark.svg" alt="순수소프트" style="width:132px;height:40px"><p class="mut" style="margin-top:14px;max-width:360px">인간의 창작을 위한 소프트웨어</p><a href="mailto:supasoft@naver.com">supasoft@naver.com</a></div>
 <div><b>제품</b>${products.map(p => `<a href="#${p.id}">${p.name}</a>`).join('')}</div><div><b>순수소프트</b><a href="#story">소개</a><a href="#open-source">오픈소스</a><a href="#blog">블로그</a></div><div><b>받기</b>${products.filter(p => p.store).map(p => `<a href="${p.store}">${p.name}</a>`).join('')}</div></div>

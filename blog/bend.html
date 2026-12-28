@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="route" content="post-bend">
+<title>철판을 접으면 길이가 달라집니다 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:title" content="철판을 접으면 길이가 달라집니다">
+<meta property="og:description" content="펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sunsusoft.github.io/blog/bend.html">
+<meta property="article:published_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"철판을 접으면 길이가 달라집니다","description":"펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.","datePublished":"2026-12-28","image":"https://sunsusoft.github.io/og/b-bend.jpg","url":"https://sunsusoft.github.io/blog/bend.html","inLanguage":"ko","author":{"@type":"Organization","name":"순수소프트","url":"https://sunsusoft.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="순수소프트 블로그" href="feed.xml">
+<meta property="og:url" content="https://sunsusoft.github.io/blog/bend.html">
+<meta property="og:image" content="https://sunsusoft.github.io/og/b-bend.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 2h13l7 7v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='%231b64ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-ExtraBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">본문으로</a>
+<header></header>
+<main>
+<div data-view="home">
+  <div class="sink"><section class="pool" id="pool" data-tone="light"><div class="in"><div data-text></div></div></section></div>
+  <section class="dive" id="dive" aria-label="제품">
+    <div class="tank world" data-tone="dark">
+      <div class="sea"></div>
+      <div class="cap" data-for="office"><div data-cap></div><div class="tools" role="group" aria-label="열어 볼 문서"><button data-open="0" aria-pressed="true">한글</button><button data-open="1">워드</button><button data-open="2">엑셀</button><button data-open="3">파워포인트</button><button data-open="4">PDF</button></div></div>
+      <div class="cap" data-for="cad"><div data-cap></div><p class="tip">벽 모서리 두 곳을 선택하면 거리를 측정합니다.</p></div>
+      <div class="cap" data-for="three-d"><div data-cap></div><div class="tools" role="group" aria-label="만드는 순서"><button data-step="0">스케치</button><button data-step="1">돌출</button><button data-step="2">원형 패턴</button><button data-step="3">회전</button></div></div>
+      <div class="cap" data-for="scanner"><div data-cap></div><div class="tools"><button data-scan>다시 스캔</button><button data-hide aria-pressed="true">개인정보 가리기</button></div></div>
+      <div class="cap" data-for="remote"><div data-cap></div><div class="tools"><button data-link>접속 끊기</button></div></div>
+      <div class="jump" id="jump" role="group" aria-label="제품으로 이동"><button>오피스</button><button>CAD</button><button>3D</button><button>스캐너</button><button>리모트</button></div>
+    </div>
+  </section>
+  <section class="rise" data-tone="night"><div class="wide"><div id="change"></div></div></section>
+  <section class="grove" id="grove"><div class="tank world sky" data-tone="light"><div class="cap"><div data-cap></div></div></div></section>
+  <div class="sheet"><div id="homeEnd"></div></div>
+</div>
+<div data-view="product" hidden></div>
+<div data-view="story" hidden><section class="pool deep" id="words" data-tone="dark"><div class="in"><div data-text></div></div></section><section class="rise flat-end" data-tone="night"><div class="wide"><div id="storyChange"></div></div></section><div id="storyFlow"></div></div>
+<div data-view="open" hidden><section class="top world sky" id="openTop" data-tone="light"><div class="gap"></div><div class="cap"><div data-cap></div></div></section><div class="sheet"><div id="openFlow"></div></div></div>
+<div data-view="plain" hidden></div>
+</main>
+<footer data-tone="night"></footer>
+<noscript><article style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.8"><h1>철판을 접으면 길이가 달라집니다</h1><p>펼친 길이를 계산하는 방법과 K 값의 의미를 접어 보면서 이해합니다.</p><p>50mm와 35mm인 면이 만나는 ㄴ자 부품을 철판으로 만들려면 몇 밀리미터를 잘라야 할까요. 85mm라고 답하면 부품이 맞지 않습니다. 접힌 부분에도 길이가 있고, 접는 동안 철판이 늘어나기 때문입니다.</p>
+<h2>늘어나는 바깥쪽, 줄어드는 안쪽</h2>
+<p>철판을 접으면 바깥쪽 면은 늘어나고 안쪽 면은 줄어듭니다. 그 사이 어딘가에 길이가 변하지 않는 선이 있습니다. 이 선을 중립선이라고 합니다. 접힌 부분의 길이는 중립선을 따라 잰 원호의 길이입니다.</p>
+<div class="fx">접힌 부분의 길이 = 각도(라디안) × (안쪽 반지름 + K × 두께)</div>
+<p>K는 중립선이 두께의 어디쯤 있는지를 나타냅니다. 정확히 가운데라면 0.5입니다. 실제로는 안쪽으로 치우쳐서 대개 0.3에서 0.5 사이의 값을 가집니다.</p>
+
+<h2>차이가 만드는 결과</h2>
+<p>안쪽 반지름 4mm, 두께 3mm, 90도, K 값 0.44로 계산하면 접힌 부분은 8.36mm이고 펼친 길이는 93.36mm입니다. 완성된 부품의 바깥 치수 두 개를 그냥 더하면 99mm가 됩니다. 5.64mm가 남는 셈입니다. 한 번 접는 부품이라면 잘라 내면 되지만, 여러 번 접는 상자라면 구멍의 위치가 모두 어긋납니다.</p>
+<h2>K 값에 따라 얼마나 달라지는가</h2>
+<table><tr><th>K 값</th><th>접힌 부분의 길이</th><th>펼친 길이</th></tr><tr><td>0.30</td><td>7.70mm</td><td>92.70mm</td></tr><tr><td>0.40</td><td>8.17mm</td><td>93.17mm</td></tr><tr><td>0.44</td><td>8.36mm</td><td>93.36mm</td></tr><tr><td>0.50</td><td>8.64mm</td><td>93.64mm</td></tr></table>
+<p>위와 같은 부품에서 K 값만 바꾼 결과입니다. 한 번 접을 때의 차이는 1mm가 되지 않지만, 여섯 번 접으면 5mm를 넘길 수 있습니다. 접는 횟수가 많을수록 K 값을 정확히 알아야 합니다.</p>
+<h2>K 값은 어디서 얻는가</h2>
+<p>K 값은 재료와 두께, 안쪽 반지름, 접는 기계에 따라 달라집니다. 가장 확실한 방법은 같은 재료를 실제로 접어서 재는 것입니다. 길이를 정확히 아는 조각을 접고, 완성된 치수를 재면 공식을 거꾸로 풀어 K 값을 구할 수 있습니다. 제작을 맡긴다면 공장에 물어보는 것이 좋습니다. 공장은 자신의 기계에 맞는 값을 가지고 있습니다.</p>
+<p>순수3D에서 판금 전개도를 만들 때도 K 값을 직접 입력할 수 있습니다. 기본값은 출발점으로만 사용하고, 실제 제작에 쓰기 전에 공장의 값을 확인해 주세요.</p>
+<h2>접기 전에 확인할 것</h2>
+<ul><li>안쪽 반지름이 너무 작으면 바깥 면이 갈라집니다. 단단한 재료일수록 여유 있게 정합니다.</li><li>접는 선 가까이에 있는 구멍은 늘어나 타원이 됩니다. 구멍을 떨어뜨리거나 접은 다음에 뚫습니다.</li><li>접는 면이 너무 짧으면 기계가 잡지 못합니다. 최소 길이는 공장에 확인합니다.</li><li>양쪽에서 접는 선이 만나는 모서리에는 작은 홈을 냅니다. 재료가 겹쳐 찢어지는 것을 막습니다.</li></ul><p><a href="./">순수소프트 홈페이지</a></p></article></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

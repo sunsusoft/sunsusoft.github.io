@@ -1,0 +1,71 @@
+// scan.js: 촬영한 종이와 개인정보에 대한 그림
+import { demo, tap, C, TAU, clamp, mix, num, txt, path, dot, box, tag, handle } from './kit.js';
+import { engine, Page, paint } from '../typeset.js';
+
+/* 견본 문서. 이 글도 litehtml이 조판합니다 */
+const SHEET = `<style>body{margin:0;background:#fff}.p{padding:46px 44px;font:400 15px/1.75 Pretendard;color:#1c2330}h1{font-size:32px;font-weight:800;margin:0 0 4px}.m{color:#5a6675;margin:0 0 22px}table{width:100%;border-collapse:collapse;margin:20px 0}td{border:1px solid #8294a8;padding:9px 12px}.k{background:#e8eff6;font-weight:600;width:30%}h2{font-size:19px;margin:22px 0 6px}p{margin:0 0 10px}</style><div class="p"><h1>장비 사용 신청서</h1><p class="m">신청일 2026년 12월 28일</p><table><tr><td class="k">신청인</td><td>홍길동</td></tr><tr><td class="k">연락처</td><td>010-0000-0000</td></tr><tr><td class="k">장비</td><td>3D 프린터 1대</td></tr><tr><td class="k">기간</td><td>1월 5일부터 1월 9일까지</td></tr></table><h2>사용 목적</h2><p>거치대 시제품을 출력하고 치수를 확인합니다. 출력물은 폭 64mm, 높이 90mm이며 재료는 직접 준비합니다.</p><h2>확인 사항</h2><p>1. 사용 후 출력판을 정리합니다.</p><p>2. 자리를 비울 때는 담당자에게 알립니다.</p><p>3. 고장이 있으면 바로 연락합니다.</p><p>위와 같이 장비 사용을 신청합니다.</p></div>`;
+let sheet; const SW = 595, SH = 842;
+const doc = () => sheet ||= engine.then(() => { const c = document.createElement('canvas'); c.width = SW * 1.5; c.height = SH * 1.5; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.scale(1.5, 1.5); const p = new Page(SHEET, SW); paint(g, p); p.close(); return g.getImageData(0, 0, c.width, c.height); });
+
+/* 사각형과 사각형 사이의 원근 변환 */
+const square = q => { const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, a = x1 - x2, b = x3 - x2, s = x0 - x1 + x2 - x3, c = y1 - y2, e = y3 - y2, t = y0 - y1 + y2 - y3, D = a * e - b * c, g = (s * e - b * t) / D, h = (a * t - s * c) / D; return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1]; };
+const inv3 = m => { const [a, b, c, d, e, f, g, h, i] = m; return [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d]; };
+
+export function flatten(el) {
+  const W = 760, H = 560, T = [[214, 62], [560, 112], [640, 498], [88, 452]], src = document.createElement('canvas'), out = document.createElement('canvas'); let P = [[150, 40], [600, 60], [700, 540], [40, 520]], ok = false, S, v = { k: 1, x: 0, y: 0 };
+  const d = demo(el, { title: '네 모서리를 맞춰 종이 펴기', note: '사진에서 파란 점 네 개를 종이 모서리로 옮겨 보세요. 바로잡은 결과가 함께 바뀝니다.', h: w => w < 600 ? w * .74 + 330 : clamp(w * .46, 300, 420), draw }); src.width = W; src.height = H; out.width = 420; out.height = 594;
+  if (d.cover) P = T.map(p => [...p]);
+  const err = () => P.reduce((s, p, i) => s + Math.hypot(p[0] - T[i][0], p[1] - T[i][1]), 0) / 4;
+  let raf = 0, from = null; const glide = () => { from = from || P.map(p => [...p]); let t = 0; const f = () => { t = Math.min(1, t + .05); P = P.map((_, i) => [mix(from[i][0], T[i][0], t), mix(from[i][1], T[i][1], t)]); fix(); d.redraw(); if (t < 1 && !d.dead) raf = requestAnimationFrame(f); else from = null; }; cancelAnimationFrame(raf); f(); };
+  d.button('모서리 찾아 맞추기', glide, true); d.button('처음으로', () => { cancelAnimationFrame(raf); from = null; P = [[150, 40], [600, 60], [700, 540], [40, 520]]; fix(); });
+  doc().then(D => { // 책상 위에 비스듬히 놓인 종이를 만듭니다
+    const g = src.getContext('2d', { willReadFrequently: true }), G = g.createLinearGradient(0, 0, W, H); G.addColorStop(0, '#2b5f9b'); G.addColorStop(1, '#0d2f61'); g.fillStyle = G; g.fillRect(0, 0, W, H); g.save(); g.shadowColor = '#000a'; g.shadowBlur = 26; g.shadowOffsetX = 12; g.shadowOffsetY = 16; path(g, T, { fill: '#fff', close: true }); g.restore();
+    const I = g.getImageData(0, 0, W, H), m = inv3(square(T)), p = I.data, q = D.data; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const z = m[6] * x + m[7] * y + m[8], a = (m[0] * x + m[1] * y + m[2]) / z, b = (m[3] * x + m[4] * y + m[5]) / z; if (a < 0 || b < 0 || a >= 1 || b >= 1) continue; const fx = a * (D.width - 1.01), fy = b * (D.height - 1.01), X = fx | 0, Y = fy | 0, u = fx - X, w = fy - Y, i = (Y * D.width + X) * 4, j = i + D.width * 4, o = (y * W + x) * 4, L = .78 + .24 * (1 - Math.hypot(x - 180, y - 80) / 760); for (let c = 0; c < 3; c++) p[o + c] = ((q[i + c] * (1 - u) + q[i + 4 + c] * u) * (1 - w) + (q[j + c] * (1 - u) + q[j + 4 + c] * u) * w) * L * [1, .985, .95][c]; } g.putImageData(I, 0, 0); S = I; ok = true; fix(); d.redraw(); }).catch(() => {});
+  function fix() { if (!S) return; const g = out.getContext('2d'), I = g.createImageData(420, 594), m = square(P), p = I.data, q = S.data; for (let y = 0; y < 594; y++) for (let x = 0; x < 420; x++) { const a = x / 420, b = y / 594, z = m[6] * a + m[7] * b + 1, fx = (m[0] * a + m[1] * b + m[2]) / z, fy = (m[3] * a + m[4] * b + m[5]) / z, o = (y * 420 + x) * 4; p[o + 3] = 255; if (!(fx >= 0 && fy >= 0 && fx < W - 1 && fy < H - 1)) continue; const X = fx | 0, Y = fy | 0, u = fx - X, w = fy - Y, i = (Y * W + X) * 4, j = i + W * 4; for (let c = 0; c < 3; c++) p[o + c] = (q[i + c] * (1 - u) + q[i + 4 + c] * u) * (1 - w) + (q[j + c] * (1 - u) + q[j + 4 + c] * u) * w; } g.putImageData(I, 0, 0); }
+  d.drag({ pts: () => P.map(p => [v.x + p[0] * v.k, v.y + p[1] * v.k]), r: 40, move: (i, x, y) => { P[i] = [clamp((x - v.x) / v.k, 0, W), clamp((y - v.y) / v.k, 0, H)]; fix(); } });
+  function draw(g, w, h) {
+    const sm = w < 600, sw = sm ? w - 24 : Math.min((w - 60) * .64, (h - 32) * W / H); v = { k: sw / W, x: sm ? 12 : (w - 40 - sw - (h - 40) * .707) / 2 + 6, y: sm ? 12 : (h - sw * H / W) / 2 }; g.save(); g.beginPath(); g.roundRect(v.x, v.y, sw, sw * H / W, 16); g.clip(); g.drawImage(src, v.x, v.y, sw, sw * H / W); g.restore(); const Q = P.map(p => [v.x + p[0] * v.k, v.y + p[1] * v.k]); path(g, Q, { c: '#8ad4ff', w: 3, close: true, fill: '#1b64ff1f' }); if (!d.cover) Q.forEach((p, i) => handle(g, ...p, d.focus?.(i)));
+    const oh = sm ? 296 : h - 40, ow = oh * .707, ox = sm ? (w - ow) / 2 : v.x + sw + 28, oy = sm ? v.y + sw * H / W + 20 : 20; g.save(); g.shadowColor = '#06205a40'; g.shadowBlur = 16; g.shadowOffsetY = 5; g.fillStyle = '#fff'; g.fillRect(ox, oy, ow, oh); g.restore(); g.imageSmoothingQuality = 'high'; if (ok) g.drawImage(out, ox, oy, ow, oh);
+    if (!d.cover) { const e = err(); d.out({ '모서리 오차': [e.toFixed(0) + '픽셀', e > 12 ? 'bad' : ''], '결과': e < 6 ? '글자가 반듯합니다' : e < 40 ? ['조금 기울었습니다', 'bad'] : ['아직 맞지 않습니다', 'bad'] }); }
+  }
+  return d;
+}
+
+/* 흑백으로 나누기 */
+export function threshold(el) {
+  const W = 480, H = 340; let gray, truth, ii, i2, cv = document.createElement('canvas'), key = ''; cv.width = W; cv.height = H; const raw = document.createElement('canvas'); raw.width = W; raw.height = H;
+  const d = demo(el, { title: '그림자가 진 종이에서 글자 찾기', note: '촬영한 사진과 흑백으로 나눈 결과입니다. 기준값 하나로 전체를 나누면 어디가 문제인지 살펴보세요.', h: w => w < 600 ? w * 1.45 : clamp(w * .37, 240, 340), draw });
+  const mode = d.pick('방법', ['기준값 하나', '주변과 비교'], d.cover ? 1 : 0, s => { a.el.hidden = s.v === 1; b.el.hidden = c.el.hidden = s.v === 0; }), a = d.range('기준값', 20, 235, 120), b = d.range('비교할 범위', 9, 81, 31, '픽셀', 2), c = d.range('민감도', .05, .6, .25, '', .05); a.el.hidden = d.cover; b.el.hidden = c.el.hidden = !d.cover;
+  doc().then(D => { gray = new Float32Array(W * H); truth = new Uint8Array(W * H); ii = new Float64Array((W + 1) * (H + 1)); i2 = new Float64Array((W + 1) * (H + 1)); const g = raw.getContext('2d'), I = g.createImageData(W, H); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < H; y++) { let r = 0, r2 = 0; for (let x = 0; x < W; x++) { const k = D.width / W * .92, X = 40 + x * k | 0, Y = 40 + y * k | 0; let v = 0; for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) v += D.data[((Y + j) * D.width + X + i) * 4] / 4; const o = y * W + x; truth[o] = v < 150 ? 1 : 0; const s = 1 / (1 + Math.exp((x * .8 + y * .75 - 330) / 34)), L = .30 + .68 * s + .05 * Math.sin(x / 90), q = clamp((v * .86 + 30) * L + (rnd() - .5) * 13, 0, 255); gray[o] = q; I.data.set([q * 1.0, q * .985, q * .95, 255], o * 4); r += q; r2 += q * q; ii[(y + 1) * (W + 1) + x + 1] = ii[y * (W + 1) + x + 1] + r; i2[(y + 1) * (W + 1) + x + 1] = i2[y * (W + 1) + x + 1] + r2; } } g.putImageData(I, 0, 0); d.redraw(); }).catch(() => {});
+  let res = [0, 0]; const run = () => { const q = [mode.v, a.v, b.v, c.v] + ''; if (q === key || !gray) return; key = q; const g = cv.getContext('2d'), I = g.createImageData(W, H), R = b.v >> 1, w1 = W + 1; let hit = 0, all = 0, noise = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = y * W + x; let t = a.v; if (mode.v) { const x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1), y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1), n = (x1 - x0) * (y1 - y0), s = m => m[y1 * w1 + x1] - m[y0 * w1 + x1] - m[y1 * w1 + x0] + m[y0 * w1 + x0], m = s(ii) / n, sd = Math.sqrt(Math.max(0, s(i2) / n - m * m)); t = m * (1 + c.v * (sd / 128 - 1)); } const k = gray[o] < t; if (truth[o]) { all++; if (k) hit++; } else if (k) noise++; const e = k ? 16 : 255; I.data.set([e, e, e, 255], o * 4); } g.putImageData(I, 0, 0); res = [hit / all, noise / (W * H - all)]; };
+  function draw(g, w, h) { run(); const sm = w < 600, W2 = sm ? w - 24 : (w - 44) / 2, H2 = W2 * H / W, y = sm ? 12 : (h - H2) / 2; [[raw, 12, y], [cv, sm ? 12 : 32 + W2, sm ? 24 + H2 : y]].forEach(([c, x, y0]) => { g.save(); g.beginPath(); g.roundRect(x, y0, W2, H2, 14); g.clip(); g.fillStyle = '#dfeaf3'; g.fillRect(x, y0, W2, H2); g.drawImage(c, x, y0, W2, H2); g.restore(); }); if (!d.cover) d.out({ '찾아낸 글자': [Math.round(res[0] * 100) + '%', res[0] < .85 ? 'bad' : ''], '배경에 생긴 얼룩': [(res[1] * 100).toFixed(1) + '%', res[1] > .03 ? 'bad' : ''] }); }
+  return d;
+}
+
+/* 검은 상자와 진짜 지우기 */
+export function redact(el) {
+  const Q = [[132, 118, 176, 30, '홍길동'], [132, 160, 176, 30, '000000-0000000'], [132, 202, 240, 30, '010-0000-0000']]; let off = [0, 0], held = false, v = { k: 1, x: 0, y: 0 }, sx, sy;
+  const d = demo(el, { title: '검은 상자를 치워 보기', note: '검은 상자를 손으로 끌어 옮겨 보세요. 그다음 저장 방법을 바꿔 다시 해 보세요. 이름과 번호는 모두 가짜입니다.', h: w => clamp(w * .56, 270, 400), draw }), mode = d.pick('저장 방법', ['상자만 덮기', '내용까지 지우기'], 0, () => { off = [0, 0]; copied = false; say(); }); let copied = false;
+  d.button('전체 선택하고 복사하기', () => { copied = true; say(); }, true); d.button('상자 되돌리기', () => { off = [0, 0]; });
+  const say = () => d.say(copied ? `붙여 넣은 결과: <span class="num">신청서 이름 ${mode.v ? '' : '<mark>홍길동</mark>'} 번호 ${mode.v ? '' : '<mark>000000-0000000</mark>'} 연락처 ${mode.v ? '' : '<mark>010-0000-0000</mark>'} 신청 내용 장비 사용</span>` : '');
+  d.drag({ pts: () => Q.map(q => [v.x + (q[0] + q[2] / 2 + off[0]) * v.k, v.y + (q[1] + q[3] / 2 + off[1]) * v.k]), r: 60, any: (x, y) => { const X = (x - v.x) / v.k - off[0], Y = (y - v.y) / v.k - off[1], i = Q.findIndex(q => X > q[0] - 12 && X < q[0] + q[2] + 12 && Y > q[1] - 6 && Y < q[1] + q[3] + 6); return i < 0 ? undefined : i; }, down: (i, x, y) => { sx = x - off[0] * v.k; sy = y - off[1] * v.k; held = true; }, move: (i, x, y) => { if (!held) { off = [(x - v.x) / v.k - Q[i][0] - Q[i][2] / 2, (y - v.y) / v.k - Q[i][1] - Q[i][3] / 2]; return; } off = [(x - sx) / v.k, (y - sy) / v.k]; }, end: () => { held = false; } }); if (d.cover) off = [150, 34];
+  function draw(g, w, h) {
+    const k = Math.min((w - 40) / 460, (h - 20) / 300); v = { k, x: (w - 440 * k) / 2, y: (h - 296 * k) / 2 }; const X = a => v.x + a * k, Y = b => v.y + b * k; g.save(); g.shadowColor = '#06205a33'; g.shadowBlur = 18; g.shadowOffsetY = 6; box(g, X(0), Y(0), 440 * k, 296 * k, 6, '#fff'); g.restore(); txt(g, '신청서', X(34), Y(58), { size: 28 * k, w: 800 }); path(g, [[X(34), Y(88)], [X(406), Y(88)]], { c: '#b4cfe6', w: 1.5 }); ['이름', '번호', '연락처'].forEach((s, i) => txt(g, s, X(34), Y(133 + i * 42), { size: 17 * k, c: C.mute })); txt(g, '신청 내용', X(34), Y(259), { size: 17 * k, c: C.mute }); txt(g, '장비 사용', X(132), Y(259), { size: 17 * k });
+    if (!mode.v) Q.forEach(q => txt(g, q[4], X(q[0]), Y(q[1] + 15), { size: 18 * k, c: off[0] || off[1] ? C.red : C.ink })); Q.forEach(q => box(g, X(q[0] - 6 + off[0]), Y(q[1] + off[1]), (q[2] + 12) * k, q[3] * k, 3, '#0a0f1c')); const moved = Math.hypot(...off) > 20; if (!d.cover) d.out({ '파일 안의 이름과 번호': mode.v ? '지워짐' : ['남아 있음', 'bad'], '상자를 치우면': moved ? mode.v ? '아무것도 없습니다' : ['그대로 보입니다', 'bad'] : '끌어서 확인해 보세요' });
+  }
+  return d;
+}
+
+/* 규칙으로 개인정보 찾기 */
+const RULE = [
+  ['주민등록번호', /\d{6}-[0-9]\d{6}/g, s => { const n = [...s.replace('-', '')].map(Number), m = n[2] * 10 + n[3], q = n[4] * 10 + n[5], sum = [2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5].reduce((a, w, i) => a + w * n[i], 0); return m < 1 || m > 12 || q < 1 || q > 31 ? '날짜가 아님' : (11 - sum % 11) % 10 === n[12] ? '' : '검증 번호가 맞지 않음'; }],
+  ['카드 번호', /\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}/g, s => { let t = 0; [...s.replace(/\D/g, '')].reverse().forEach((c, i) => { let v = +c; if (i % 2) { v *= 2; if (v > 9) v -= 9; } t += v; }); return t % 10 ? '검증 번호가 맞지 않음' : ''; }],
+  ['전화번호', /(?<!\d)01[016789]-?\d{3,4}-?\d{4}(?!\d)/g, () => ''], ['이메일', /[\w.+-]+@[\w-]+\.[\w.]+/g, () => ''],
+];
+export function privacy(el) {
+  const T = '신청인 홍길동 (000101-9000004)\n연락처 010-0000-0000, hong@example.com\n결제 카드 4242 4242 4242 4242\n부품 번호 991332-1234567, 주문 번호 1234-5678-9012-3456\n담당자 공일공에 천이백삼십사에 오천육백칠십팔', esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const d = demo(el, { title: '규칙으로 찾아보기', note: '글을 직접 고쳐 보세요. 입력한 내용은 이 화면 안에서만 처리합니다. 예시의 번호는 모두 가짜입니다.' }); let s = T, chk = null; d.input('문서의 글', T, v => { s = v; run(); }, 6); const box = d.add('div', 'dm-doc'); chk = d.toggle('검증 번호까지 확인', false, () => run());
+  function run() { const hits = []; RULE.forEach(([n, r, f]) => { for (const m of s.matchAll(r)) { const a = m.index, b = a + m[0].length; if (hits.some(h => a < h.b && b > h.a)) continue; const bad = f(m[0]); hits.push({ a, b, n, bad }); } }); hits.sort((x, y) => x.a - y.a); let o = '', p = 0, on = 0, skip = 0; hits.forEach(h => { const drop = chk.v && h.bad; drop ? skip++ : on++; o += esc(s.slice(p, h.a)) + `<mark class="${drop ? 'no' : ''}" title="${h.n}">${esc(s.slice(h.a, h.b))}<i>${h.n}${h.bad ? ', ' + h.bad : ''}</i></mark>`; p = h.b; }); box.innerHTML = o + esc(s.slice(p)); d.out({ '가리기를 제안할 곳': on + '곳', '규칙에서 제외한 곳': skip + '곳' }); }
+  run(); return d;
+}
