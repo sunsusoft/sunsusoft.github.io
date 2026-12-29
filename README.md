@@ -8,7 +8,8 @@ https://sunsusoft.com 의 소스입니다. 정적 사이트입니다. 글이나 
 - `posts.js` 블로그 글 목록(제목, 분류, 표지, 요약), `writing/` 글 본문
 - `demos/` 글 안에서 직접 만져 보는 그림. 본문에 `<!--demo:이름-->`이라고 적은 자리에 들어갑니다
 - `meta.js` 화면마다 다른 제목과 설명. `page.template`(모든 화면의 틀)과 `home.template`(메인의 틀)
-- `*.html`, `blog/`, `raw.css`, `sitemap.xml`, `feed.xml`, `robots.txt`는 `build-blog.mjs`가 만든 파일입니다. 직접 고치지 마세요. `og/`는 공유할 때 보이는 그림입니다
+- `get.template` 앱을 받는 통합 주소의 화면. `products.js`에 `apple`과 `play`를 모두 적은 제품마다 `get/이름` 주소가 생기고, 아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 보냅니다
+- `*.html`, `blog/`, `get/`, `raw.css`, `sitemap.xml`, `feed.xml`, `robots.txt`는 `build-blog.mjs`가 만든 파일입니다. 직접 고치지 마세요. `og/`는 공유할 때 보이는 그림입니다
 
 화면
 - `sitecss.js` litehtml과 브라우저가 함께 읽는 디자인 시스템

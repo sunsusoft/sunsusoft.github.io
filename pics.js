@@ -227,6 +227,7 @@ export const PICS = {
   'img/w-3d.webp': [1600, 900],
   'img/w-cad.webp': [1600, 900],
   'img/w-office.webp': [1600, 900],
+  'img/w-office-ios.webp': [1600, 840],
   'img/z-1.webp': [560, 560],
   'img/z-2.webp': [560, 560],
   'img/z-3.webp': [560, 560],

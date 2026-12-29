@@ -32,7 +32,7 @@ const inner = s => s.replace(/^<section class="film" style="[^"]*">|<\/section>$
 /* 검색 엔진에 알리는 정보 */
 const org = { '@type': 'Organization', '@id': site + '#org', name: '순수소프트', alternateName: 'Sunsusoft', url: site, logo: { '@type': 'ImageObject', url: site + 'img/icon-512.png', width: 512, height: 512 }, contactPoint: P.people.map(p => ({ '@type': 'ContactPoint', contactType: 'customer support', name: `${p.on} 담당 ${p.name}`, email: p.mail, availableLanguage: 'ko' })), description: about('home').text, sameAs: ['https://github.com/sunsusoft', ...products.filter(p => p.site).map(p => p.site)] };
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: [['순수소프트', site], ...list].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
-const app = p => ({ '@type': 'MobileApplication', '@id': `${site}${p.id}.html#app`, name: p.name, url: `${site}${p.id}.html`, description: plain(p.lead), image: `${site}og/p-${p.id}.jpg`, operatingSystem: p.id === 'scanner' ? 'iOS 18, iPadOS 18' : 'Android', applicationCategory: { office: 'BusinessApplication', cad: 'DesignApplication', 'three-d': 'DesignApplication', scanner: 'BusinessApplication', remote: 'UtilitiesApplication' }[p.id], inLanguage: 'ko', featureList: p.spec.map(([a, b]) => `${a}: ${b}`), publisher: { '@id': site + '#org' }, ...(p.store ? { downloadUrl: p.store, offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' } } : {}) });
+const app = p => ({ '@type': 'MobileApplication', '@id': `${site}${p.id}.html#app`, name: p.name, url: `${site}${p.id}.html`, description: plain(p.lead), image: `${site}og/p-${p.id}.jpg`, operatingSystem: p.id === 'scanner' ? 'iOS 18, iPadOS 18' : p.apple ? 'iOS 16, iPadOS 16, Android' : 'Android', applicationCategory: { office: 'BusinessApplication', cad: 'DesignApplication', 'three-d': 'DesignApplication', scanner: 'BusinessApplication', remote: 'UtilitiesApplication' }[p.id], inLanguage: 'ko', featureList: p.spec.map(([a, b]) => `${a}: ${b}`), publisher: { '@id': site + '#org' }, ...(p.store ? { downloadUrl: p.apple && p.play ? [p.apple, p.play] : p.store, offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' } } : {}) });
 const faq = p => ({ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
 const graph = (...list) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': list }).replace(/</g, '\\u003c')}</script>`;
 const list = (items, name) => ({ '@type': 'ItemList', name, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: link(p), name: p.title })) });
@@ -68,6 +68,13 @@ for (const p of posts) {
   const text = await write(p), t = tags.find(x => x.name === p.tag), words = plain(text), at = link(p), d = cut(`${p.lead} ${words}`, 155); first = true;
   const body = text.split(/<!--demo:[\w:-]+-->/).filter(s => s.trim()).map((s, i) => `<div class="art bd ${i ? '' : 'b0'}">${s}</div>`).join('');
   save(url(p.id), p.id, views('plain', `<article>${raw(P.articleTop(p).replace(date, `<time datetime="${iso}">${date}</time>`)) + raw(body)}</article>` + raw(P.articleEnd(p))), { text: d, head: `<meta property="article:published_time" content="${iso}T09:00:00+09:00">\n<meta property="article:section" content="${t.name}">`, ld: graph({ '@type': 'BlogPosting', '@id': at + '#post', headline: p.title, description: p.lead, image: `${site}og/${p.img}.jpg`, url: at, mainEntityOfPage: at, datePublished: iso + 'T09:00:00+09:00', dateModified: iso + 'T09:00:00+09:00', inLanguage: 'ko', articleSection: t.name, wordCount: words.split(' ').length, author: { '@id': site + '#org' }, publisher: { '@id': site + '#org' }, isPartOf: { '@id': site + 'blog.html#blog' } }, crumbs([['블로그', site + 'blog.html'], [t.name, site + t.id + '.html'], [p.title, at]]), org) });
+}
+
+/* 받는 주소: get/이름. 아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 보내고, 컴퓨터에서는 QR 코드와 두 단추를 보여 줍니다 */
+const tpl = fs.readFileSync(path.join(dir, 'get.template'), 'utf8');
+for (const p of products.filter(p => p.apple && p.play)) {
+  const s = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => esc({ id: p.id, name: p.name, one: p.one + '.', text: `아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.`, apple: p.apple, play: p.play, site, short: p.store.replace('https://', '') }[k]));
+  fs.mkdirSync(path.join(dir, 'get', p.id), { recursive: true }); out(`get/${p.id}.html`, s); out(`get/${p.id}/index.html`, s);
 }
 
 /* 없는 주소 */

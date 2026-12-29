@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>순수오피스 받기 | 순수소프트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="한글, 워드, 엑셀, 파워포인트, PDF를 하나의 앱에서 열고 편집합니다. 아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.">
+<link rel="canonical" href="https://sunsusoft.com/office.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="순수소프트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="순수오피스 받기">
+<meta property="og:description" content="한글, 워드, 엑셀, 파워포인트, PDF를 하나의 앱에서 열고 편집합니다. 아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.">
+<meta property="og:url" content="https://sunsusoft.com/get/office">
+<meta property="og:image" content="https://sunsusoft.com/og/p-office.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9ecff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+<script>
+// 기기에 맞는 스토어로 보냅니다. 아이패드는 맥으로 표시되기도 해서 손가락 입력이 있는지 함께 봅니다
+(function () {
+  var u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1), to = ios ? 'apple' : /Android/.test(u) ? 'play' : '';
+  if (!to) return;
+  document.documentElement.className = 'go ' + to;
+  location.replace({ apple: 'https://apps.apple.com/app/id6852528020', play: 'https://play.google.com/store/apps/details?id=app.sunsuoffice' }[to]);
+})();
+</script>
+<style>
+@font-face{font-family:Pretendard;font-weight:800;src:url(/fonts/Pretendard-ExtraBold.subset.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pretendard;font-weight:600;src:url(/fonts/Pretendard-SemiBold.subset.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font:600 17px/1.65 Pretendard,"Apple SD Gothic Neo",sans-serif;color:#17191d;background:linear-gradient(#cfe7ff,#eef7ff 55%,#fff);word-break:keep-all}
+a{color:inherit;text-decoration:none}header{padding:24px 28px}header img{display:block;width:120px;height:auto}
+main{flex:1;display:flex;align-items:center;justify-content:center;gap:88px;padding:24px 28px 96px}
+.app{width:96px;height:96px;border-radius:22px;display:block;box-shadow:0 14px 34px rgba(16,60,130,.2)}
+h1{margin:28px 0 0;font-weight:800;font-size:52px;line-height:1.2;letter-spacing:-.01em}.t{max-width:470px}.t p{margin:14px 0 0;color:#3a4654}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.b a{padding:15px 24px;border-radius:16px;background:#1b64ff;color:#fff}.b a:hover{background:#0f4fd8}
+.m{display:inline-block;margin-top:26px;color:#1257d8}.m:hover{text-decoration:underline}a:focus-visible{outline:3px solid #0b3f9e;outline-offset:3px;border-radius:16px}
+.q{padding:34px 34px 26px;border-radius:32px;background:#fff;box-shadow:0 24px 60px rgba(16,60,130,.13);text-align:center}.q img{display:block;width:216px;height:216px}.q p{margin:20px 0 0;font-size:15.5px;line-height:1.55;color:#3a4654}
+.w{display:none}.go .w{display:block}.go .n,.go .q{display:none}.apple .p,.play .a{display:none}
+@media (max-width:820px){main{justify-content:flex-start;align-items:flex-start;padding-top:40px}.q{display:none}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/img/logo-ink.svg" alt="순수소프트" width="120" height="26"></a></header>
+<main>
+<div class="t"><img class="app" src="/img/app-office.png" alt="" width="96" height="96"><h1>순수오피스</h1>
+<p class="n">한글, 워드, 엑셀, 파워포인트, PDF를 하나의 앱에서 열고 편집합니다.</p>
+<p class="w a">App Store로 이동하고 있습니다. 열리지 않으면 아래 단추를 눌러 주세요.</p>
+<p class="w p">Google Play로 이동하고 있습니다. 열리지 않으면 아래 단추를 눌러 주세요.</p>
+<div class="b"><a class="a" href="https://apps.apple.com/app/id6852528020">App Store에서 받기</a><a class="p" href="https://play.google.com/store/apps/details?id=app.sunsuoffice">Google Play에서 받기</a></div>
+<a class="m" href="/office.html">순수오피스 소개 보기</a></div>
+<div class="q"><img src="/img/qr-office.svg" alt="sunsusoft.com/get/office 주소가 담긴 QR 코드" width="216" height="216"><p>휴대폰 카메라로 비추면<br>기기에 맞는 스토어가 열립니다.</p></div>
+</main>
+</body>
+</html>

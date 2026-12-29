@@ -12,7 +12,10 @@ const row = (img, h, p, flip) => `<div class="ft ${flip ? 'rv' : ''}"><div class
 const gh = (path, name) => `<a class="lk" href="https://github.com/${path}">${name}</a>`;
 // 문의를 받는 사람. 메일 주소는 여기에서만 고칩니다
 export const people = [{ on: '안드로이드', name: 'ian', mail: 'ian@sunsusoft.com' }, { on: 'iOS', name: 'estaid', mail: 'estaid@sunsusoft.com' }];
-const [ian, estaid] = people, mail = p => `<a class="lk" href="mailto:${p.mail}">${p.mail}</a>`, care = p => p.id === 'scanner' ? estaid : ian;
+const [ian, estaid] = people, mail = p => `<a class="lk" href="mailto:${p.mail}">${p.mail}</a>`, care = p => p.id === 'scanner' ? [estaid] : p.apple ? [ian, estaid] : [ian];
+// 받기 단추. 스토어가 둘이면 단추도 둘입니다
+const stores = (p, cls = '') => [[p.apple, 'App Store'], [p.play, 'Google Play']].filter(x => x[0]).map(([u, n]) => `<a class="btn${cls}" href="${u}">${n}에서 받기</a>`).join('');
+const both = p => p.apple && p.play;
 const by = id => products.find(p => p.id === id);
 
 const opens = () => `<div class="g3 ps">${picked(['post-debt', 'post-freeride', 'post-paradox', 'post-gpl-korea', 'post-fork', 'post-pay']).map(p => post(p)).join('')}</div>`;
@@ -28,33 +31,35 @@ export const roots = `<h2>기준을 먼저 정하고 만듭니다</h2><p>순수�
 export const dream = `<h1>누구나 꿈꾸고 창작하는 세상을 향해</h1><p>순수소프트는 ian과 estaid가 함께하는 창작 활동입니다. 우리는 회사의 형태보다 무엇을 믿고 무엇을 만드는지가 먼저라고 생각합니다. AI 기술로 더 많은 사람이 편하게 살고, 자신의 생각을 실현하기를 바랍니다.</p>`;
 export const dive = ['office', 'cad', 'three-d', 'scanner', 'remote'];
 const says = Object.fromEntries(products.map(p => [p.id, p.one + (/다$/.test(p.one) ? '.' : '')]));
-export const caps = dive.map(by).map(p => `<h2>${p.name}</h2><p class="big">${says[p.id]}</p><div class="act"><a class="btn w2" href="#${p.id}">자세히 보기</a>${p.store ? `<a class="btn gl" href="${p.store}">Google Play에서 받기</a>` : '<span class="soon">출시 준비 중</span>'}</div>`);
+export const caps = dive.map(by).map(p => `<h2>${p.name}</h2><p class="big">${says[p.id]}</p><div class="act"><a class="btn w2" href="#${p.id}">자세히 보기</a>${p.store ? (both(p) ? `<a class="btn gl" href="${p.store}">앱 받기</a>` : stores(p, ' gl')) : '<span class="soon">출시 준비 중</span>'}</div>`);
 
 export const change = `<div class="read"><h2>누구나 소프트웨어를 만드는 시대</h2><p>AI는 소프트웨어를 만드는 데 필요했던 자본과 인력의 장벽을 낮추고 있습니다. 큰 조직만 만들 수 있던 오피스와 CAD를 이제 두 사람이 만듭니다.</p><p>만드는 능력이 보편화되면 차이는 철학에서 나옵니다. 무엇을 만들 것인가. 누구를 위해 만들 것인가. 무엇을 하지 않을 것인가. 이 질문에 답하는 일은 여전히 사람의 몫입니다.</p><p>우리는 앞으로 인간의 일이 꿈꾸고 창작하는 데 더 가까워질 것이라고 생각합니다. 순수소프트는 그 일을 지원하는 소프트웨어를 만듭니다.</p></div>`;
 export const grove = `<h2>오픈소스 생태계와 함께 성장합니다</h2><p>순수소프트의 앱은 오픈소스 생태계 덕분에 존재합니다. 순수오피스는 rhwp를, 순수CAD는 CADCraft와 acadrust를 기반으로 합니다. 개발 과정에서 발견한 문제와 개선한 코드는 원래 프로젝트에 기여합니다.</p><div class="act"><a class="btn" href="#open-source">사용한 오픈소스</a></div>`;
 
-const none = [['광고', '사용자의 주의를 수익으로 바꾸지 않습니다.'], ['유료 구독', '기능을 요금제로 나누지 않습니다.'], ['회원 가입', '설치하면 모든 기능을 바로 사용할 수 있습니다.'], ['인터넷 권한', '순수오피스와 순수CAD는 인터넷 권한을 요청하지 않습니다. 파일은 기기 안에 머무릅니다.']];
+const none = [['광고', '사용자의 주의를 수익으로 바꾸지 않습니다.'], ['유료 구독', '기능을 요금제로 나누지 않습니다.'], ['회원 가입', '설치하면 모든 기능을 바로 사용할 수 있습니다.'], ['인터넷 연결', '순수오피스와 순수CAD에는 인터넷에 연결하는 기능이 없습니다. 파일은 기기 안에 머무릅니다.']];
 export const homeEnd = sec('wht', `<h2>우리가 넣지 않기로 한 것</h2><div class="g4 zero">${none.map(([a, b], i) => `<div class="card">${pic('z-' + (i + 1), '0')}<h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`)
 + sec('wht s0', two('광고와 구독이 없는 이유', `<p class="lead">기존 소프트웨어 산업은 개발에 든 비용을 회수하기 위해 광고와 구독을 선택했습니다. 그 결과 문서 하나를 여는 데에도 광고를 보고 요금을 내야 하는 환경이 만들어졌습니다.</p><p class="lead">AI와 오픈소스는 이 전제를 바꿨습니다. 적은 인원으로도 완성도 있는 소프트웨어를 만들 수 있다면, 사용자의 시간과 주의를 비용으로 요구할 이유가 없습니다.</p><div class="act"><a class="btn k" href="#story">우리의 철학</a></div>`))
 + sec('tint', `<h2>블로그</h2><div class="g3 ps">${picked(['post-change', 'post-gear', 'post-redact', 'post-snap', 'post-undo', 'post-tree']).map(p => post(p)).join('')}</div><div class="act"><a class="btn w2" href="#blog">글 ${posts.length}편 모두 보기</a></div>`);
 
 /* 제품 */
-const get = p => p.store ? `<a class="btn" href="${p.store}">Google Play에서 받기</a>${p.site ? `<a class="btn w2" href="${p.site}">도움말</a>` : ''}` : '';
+const get = p => p.store ? `${stores(p)}${p.site ? `<a class="btn w2" href="${p.site}">도움말</a>` : ''}` : '';
 const SHOT = { office: ['office', 22], cad: ['cad', 37], 'three-d': ['gear', 30], scanner: ['scan', 31], remote: ['remote', 32] };
 const tile = p => `<a class="tl ${p.id === 'office' ? 'lt' : ''}" href="#${p.id}">${pic(`film/${SHOT[p.id][0]}/l${SHOT[p.id][1]}`, p.name, 'wide') + pic('r-' + p.id, '', 'tall')}<div><b>${p.name}</b><span>${says[p.id]}</span>${p.store ? '' : '<i>출시 준비 중</i>'}</div></a>`;
 export const productsPage = `<div class="s top pt"><div class="w"><h1>제품</h1><p class="lead">문서와 도면, 설계와 원격 작업까지. 창작에 필요한 기본 도구를 만듭니다.</p></div></div>`;
 export const scene = ([h, t]) => `<h2>${h}</h2><p>${t}</p>`;
 
-export const productTop = (p, light) => `<h1>${p.title}</h1><p>${p.lead}</p><div class="act">${!p.store ? '<span class="soon">출시 준비 중</span>' : `<a class="btn ${light ? '' : 'w2'}" href="${p.store}">Google Play에서 받기</a>${p.site ? `<a class="btn ${light ? 'w2' : 'gl'}" href="${p.site}">도움말</a>` : ''}`}</div>`;
+export const productTop = (p, light) => `<h1>${p.title}</h1><p>${p.lead}</p><div class="act">${!p.store ? '<span class="soon">출시 준비 중</span>' : `${stores(p, light ? '' : ' w2')}${p.site && !both(p) ? `<a class="btn ${light ? 'w2' : 'gl'}" href="${p.site}">도움말</a>` : ''}`}</div>`;
 const uses = p => sec('wht s0', `<h2>이럴 때 씁니다</h2><div class="uses">${p.uses.map(([h, l]) => `<div class="us"><h3>${h}</h3><div>${l.map((t, i) => `<div class="st"><div><i>${i + 1}</i></div><p>${t}</p></div>`).join('')}</div></div>`).join('')}</div>`);
 export const productBody = (p, next) => {
   const shown = p.feats.filter(f => f[2]), rest = p.feats.filter(f => !f[2]);
   return sec('wht', two('만든 이유', `<p class="lead">${p.why}</p>`))
+    + (p.ios ? sec('wht s0', two(p.ios[2], `<p class="lead">${p.ios[3]}</p>`) + pic(p.ios[0], p.ios[1], 'full gp')) : '')
     + sec('wht s0', shown.map((f, i) => row(pic(f[2], f[3]), f[0], f[1], i % 2)).join('') + (rest.length ? cards(rest.length > 1 ? 2 : 1, rest) : '') + (p.store ? '' : '<p class="mut note">이해를 돕기 위한 이미지이며 실제 앱 화면과 다를 수 있습니다.</p>'))
     + (p.wide ? sec('wht s0', pic(p.wide[0], p.wide[1], 'full')) : '') + uses(p)
     + sec('ink', `<h2>개인정보와 안전</h2>${cards(3, p.keep)}`)
     + sec('wht', `<h2>주요 기능</h2>${table(null, p.spec)}`)
-    + sec('wht s0', two('자주 묻는 질문', [...p.faq, ['찾는 답이 없다면', `${care(p).on} 담당 ${care(p).name}에게 ${mail(care(p))}으로 보내 주세요. 기기 이름과 앱 버전을 함께 적어 주시면 더 빨리 확인할 수 있습니다.`]].map(([q, a]) => `<div class="q"><h3>${q}</h3><p>${a}</p></div>`).join('')))
+    + (p.diff ? sec('wht s0', `<h2>기기별 지원</h2><p class="lead">주요 기능 가운데 일부는 아직 안드로이드에서만 지원합니다.</p>${table(['', '아이폰과 아이패드', '안드로이드'], p.diff)}`) : '')
+    + sec('wht s0', two('자주 묻는 질문', [...p.faq, ['찾는 답이 없다면', `${care(p).map(c => `${c.on} 담당 ${c.name}(${mail(c)})`).join(', ')}에게 보내 주세요. 기기 이름과 앱 버전을 함께 적어 주시면 더 빨리 확인할 수 있습니다.`]].map(([q, a]) => `<div class="q"><h3>${q}</h3><p>${a}</p></div>`).join('')))
     + sec('tint', `<h2>관련 글</h2>${grid(p.read.map(id => posts.find(x => x.id === 'post-' + id)))}<div class="act"><a class="btn w2" href="#${tags.find(t => t.name === p.blog).id}">${p.blog} 글 모두 보기</a></div>`)
     + (p.store ? `<div class="s wht get"><div class="w"><h2>${p.name}</h2><p class="lead">${p.on}</p><div class="act">${get(p)}</div></div></div>` : '')
     + sec('wht nxt', `<h2>다음 제품</h2><div class="tls">${tile(next)}</div>`);
@@ -69,7 +74,7 @@ const compare = table(['', '기존 방식', '순수소프트'], [
 const rules = [
   ['인간의 창작을 지원합니다', '도구의 목적은 사람이 하려는 일을 돕는 데 있습니다. 반복적인 작업을 줄여 생각하고 창작하는 시간을 늘리는 것을 가장 중요한 기준으로 삼습니다.'],
   ['사용자의 시간과 주의를 존중합니다', '광고를 넣지 않고 기능을 요금제로 나누지 않습니다. 소프트웨어는 사용자가 일을 끝낼 때까지 방해하지 않아야 합니다.'],
-  ['데이터의 주인은 사용자입니다', '필요하지 않은 권한은 요청하지 않습니다. 순수오피스와 순수CAD에는 인터넷 권한이 없고, 순수스캐너는 문서를 기기 안에서만 처리합니다.'],
+  ['데이터의 주인은 사용자입니다', '필요하지 않은 권한은 요청하지 않습니다. 순수오피스와 순수CAD에는 인터넷에 연결하는 기능이 없고, 순수스캐너는 문서를 기기 안에서만 처리합니다.'],
   ['생태계에 돌려줍니다', '우리의 앱은 수많은 개발자가 공개한 코드를 기반으로 합니다. 사용한 오픈소스를 모두 밝히고, 개선한 코드는 원래 프로젝트에 기여합니다.'],
   ['한계를 숨기지 않습니다', '지원하지 않는 기능과 저장할 때 달라지는 내용을 미리 알립니다. 아직 검증하지 못한 기능은 그 사실을 그대로 적습니다.']];
 const asks = [
@@ -92,7 +97,7 @@ export const story = sec('wht', `<h2>우리의 원칙</h2><div class="rules">${r
 + sec('wht', row(pic('r-tree', '물가에 선 나무'), '오픈소스 생태계와 함께 성장합니다', '순수소프트의 앱은 오픈소스 생태계 덕분에 존재합니다. 우리가 사용한 코드를 밝히고, 개선한 코드를 다시 공개하는 것이 이 생태계를 유지하는 방법이라고 생각합니다.</p><p class="act"><a class="btn k" href="#open-source">사용한 오픈소스</a>'))
 + sec('tint', `<h2>창작을 위한 기본 도구</h2><div class="rows">${products.map(p => `<a class="rw" href="#${p.id}">${pic('r-' + p.id, p.name)}<div><b>${p.name}</b><span>${says[p.id]}</span></div></a>`).join('')}</div>`)
 + sec('wht', two('자주 받는 질문', asks.map(([h, t]) => `<div class="q"><h3>${h}</h3><p>${t}</p></div>`).join('')))
-+ sec('tint', two('의견과 제안', `<p class="lead">제품에 대한 의견과 오류 제보, 협업 제안을 기다립니다. 보내 주신 의견은 다음 개발의 우선순위를 정하는 데 반영합니다. 사용하시는 기기에 맞는 담당자에게 보내 주세요.</p>${people.map(p => `<div class="q"><h3>${p.on} 담당 ${p.name}</h3><p>${products.filter(x => care(x) === p).map(x => x.name).join(', ')}<br>${mail(p)}</p></div>`).join('')}`));
++ sec('tint', two('의견과 제안', `<p class="lead">제품에 대한 의견과 오류 제보, 협업 제안을 기다립니다. 보내 주신 의견은 다음 개발의 우선순위를 정하는 데 반영합니다. 사용하시는 기기에 맞는 담당자에게 보내 주세요.</p>${people.map(p => `<div class="q"><h3>${p.on} 담당 ${p.name}</h3><p>${products.filter(x => care(x).includes(p)).map(x => x.name).join(', ')}<br>${mail(p)}</p></div>`).join('')}`));
 
 /* 오픈소스 */
 export const openTop = `<h1>오픈소스 생태계와 함께 성장합니다</h1><p>순수소프트의 앱은 오픈소스 생태계 덕분에 만들 수 있었습니다. 공개된 엔진을 기반으로 실제 문서와 도면에 맞게 개선해 사용하며, 수정한 부분에 대한 책임은 우리에게 있습니다.</p>`;
@@ -129,4 +134,4 @@ export const articleEnd = p => { const same = posts.filter(x => x.tag === p.tag 
 
 export const footer = `<div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img src="img/logo-paper.svg" alt="순수소프트" style="width:138px;height:30px"><p class="mut" style="margin-top:20px;max-width:360px">인간의 창작을 위한 소프트웨어</p>${people.map(p => `<a href="mailto:${p.mail}">${p.on} ${p.mail}</a>`).join('')}</div>
 <div><b>제품</b>${products.map(p => `<a href="#${p.id}">${p.name}</a>`).join('')}</div><div><b>순수소프트</b><a href="#story">소개</a><a href="#open-source">오픈소스</a><a href="#blog">블로그</a></div><div><b>받기</b>${products.filter(p => p.store).map(p => `<a href="${p.store}">${p.name}</a>`).join('')}</div></div>
-<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div>`;
+<p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. Apple, App Store, iPhone, iPad는 미국과 다른 나라에 등록된 Apple Inc.의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div>`;
