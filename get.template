@@ -12,7 +12,7 @@
 <meta property="og:title" content="{{name}} 받기">
 <meta property="og:description" content="{{one}} {{text}}">
 <meta property="og:url" content="{{site}}get/{{id}}">
-<meta property="og:image" content="{{site}}og/p-{{id}}.jpg">
+<meta property="og:image" content="{{site}}og/get-{{id}}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
