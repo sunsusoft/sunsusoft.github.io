@@ -15,7 +15,7 @@ export default {
 <p>기계가 할 수 있는 일이 늘어날수록 사람에게 남는 일이 줄어든다고 생각하기 쉽습니다. 우리는 남는 일이 줄어들기보다 선명해진다고 생각합니다. 무엇이 필요한지 느끼는 일, 무엇이 좋은지 고르는 일, 틀렸을 때 책임지는 일입니다. 여기에 하나를 더하고 싶습니다. 아직 없는 것을 떠올리고 그것을 원하는 일입니다.</p>
 <h2>내년에 붙들고 갈 것</h2>
 <p>거창한 계획 대신 지키려는 것을 적습니다.</p>
-<ul><li>광고와 유료 구독, 회원 가입을 넣지 않습니다.</li><li>할 수 없는 일과 검증하지 못한 일을 그대로 적습니다.</li><li>앱을 만들다 고친 코드는 원래 프로젝트에 보냅니다.</li><li>준비하고 있는 순수스캐너와 순수리모트는 서두르지 않고, 우리가 매일 쓸 수 있을 때 내놓습니다.</li></ul>
+<ul><li>광고와 유료 구독, 회원 가입을 넣지 않습니다.</li><li>할 수 없는 일과 검증하지 못한 일을 그대로 적습니다.</li><li>앱을 만들다 고친 코드는 원래 프로젝트에 보냅니다.</li><li>준비하고 있는 순수리모트는 서두르지 않고, 우리가 매일 쓸 수 있을 때 내놓습니다.</li></ul>
 <p>빨라지는 세상에서 천천히 하겠다는 말은 핑계처럼 들릴 수 있습니다. 하지만 빨라진 것은 만드는 일이고, 믿을 만해지는 데 걸리는 시간은 예전과 같습니다. 그 시간을 건너뛰지 않으려고 합니다.</p>
 <p>읽어 주신 분들께 감사드립니다. 새해에는 여러분이 오래 미뤄 둔 무언가를 만들기 시작하시면 좋겠습니다. 우리는 그 옆에 놓일 도구를 만들고 있겠습니다.</p>
 <p class="ref">참고: <a class="lk" href="https://www.techspot.com/news/113213-apple-app-store-inundated-low-quality-vibecoded-apps.html">테크스팟, 앱스토어의 새 앱 급증</a>, <a class="lk" href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">마이크로소프트, 체인드롭 공급망 공격 분석</a>, <a class="lk" href="https://www.ddaily.co.kr/page/view/2026091014535302913">디지털데일리, 개정 개인정보 보호법 시행</a>, <a class="lk" href="https://www.deseret.com/u-s-world/2026/12/14/merriam-webster-word-of-the-year-2026/">데저렛 뉴스, 2026년 올해의 단어</a></p>`,

@@ -22,10 +22,10 @@
 <script>
 // 기기에 맞는 스토어로 보냅니다. 아이패드는 맥으로 표시되기도 해서 손가락 입력이 있는지 함께 봅니다
 (function () {
-  var u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1), to = ios ? 'apple' : /Android/.test(u) ? 'play' : '';
+  var u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1), to = ios ? 'apple' : {{#play}}/Android/.test(u) ? 'play' : {{/play}}'';
   if (!to) return;
   document.documentElement.className = 'go ' + to;
-  location.replace({ apple: '{{apple}}', play: '{{play}}' }[to]);
+  location.replace({ apple: '{{apple}}'{{#play}}, play: '{{play}}'{{/play}} }[to]);
 })();
 </script>
 <style>
@@ -49,10 +49,11 @@ h1{margin:28px 0 0;font-weight:800;font-size:52px;line-height:1.2;letter-spacing
 <div class="t"><img class="app" src="/img/app-{{id}}.png" alt="" width="96" height="96"><h1>{{name}}</h1>
 <p class="n">{{one}}</p>
 <p class="w a">App Store로 이동하고 있습니다. 열리지 않으면 아래 단추를 눌러 주세요.</p>
-<p class="w p">Google Play로 이동하고 있습니다. 열리지 않으면 아래 단추를 눌러 주세요.</p>
-<div class="b"><a class="a" href="{{apple}}">App Store에서 받기</a><a class="p" href="{{play}}">Google Play에서 받기</a></div>
+{{#play}}<p class="w p">Google Play로 이동하고 있습니다. 열리지 않으면 아래 단추를 눌러 주세요.</p>
+{{/play}}{{#wait}}<p class="n">{{wait}}</p>
+{{/wait}}<div class="b"><a class="a" href="{{apple}}">App Store에서 받기</a>{{#play}}<a class="p" href="{{play}}">Google Play에서 받기</a>{{/play}}</div>
 <a class="m" href="/{{id}}.html">{{name}} 소개 보기</a></div>
-<div class="q"><img src="/img/qr-{{id}}.svg" alt="{{short}} 주소가 담긴 QR 코드" width="216" height="216"><p>휴대폰 카메라로 비추면<br>기기에 맞는 스토어가 열립니다.</p></div>
+<div class="q"><img src="/img/qr-{{id}}.svg" alt="{{short}} 주소가 담긴 QR 코드" width="216" height="216"><p>{{scan}}</p></div>
 </main>
 </body>
 </html>

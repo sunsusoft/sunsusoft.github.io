@@ -70,10 +70,12 @@ for (const p of posts) {
   save(url(p.id), p.id, views('plain', `<article>${raw(P.articleTop(p).replace(date, `<time datetime="${iso}">${date}</time>`)) + raw(body)}</article>` + raw(P.articleEnd(p))), { text: d, head: `<meta property="article:published_time" content="${iso}T09:00:00+09:00">\n<meta property="article:section" content="${t.name}">`, ld: graph({ '@type': 'BlogPosting', '@id': at + '#post', headline: p.title, description: p.lead, image: `${site}og/${p.img}.jpg`, url: at, mainEntityOfPage: at, datePublished: iso + 'T09:00:00+09:00', dateModified: iso + 'T09:00:00+09:00', inLanguage: 'ko', articleSection: t.name, wordCount: words.split(' ').length, author: { '@id': site + '#org' }, publisher: { '@id': site + '#org' }, isPartOf: { '@id': site + 'blog.html#blog' } }, crumbs([['블로그', site + 'blog.html'], [t.name, site + t.id + '.html'], [p.title, at]]), org) });
 }
 
-/* 받는 주소: get/이름. 아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 보내고, 컴퓨터에서는 QR 코드와 두 단추를 보여 줍니다 */
+/* 받는 주소: get/이름. 아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 보내고, 컴퓨터에서는 QR 코드와 단추를 보여 줍니다. 안드로이드 앱이 아직 없으면 그 사실을 안내합니다 */
 const tpl = fs.readFileSync(path.join(dir, 'get.template'), 'utf8');
-for (const p of products.filter(p => p.apple && p.play)) {
-  const s = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => esc({ id: p.id, name: p.name, one: p.one + '.', text: `아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.`, apple: p.apple, play: p.play, site, short: p.store.replace('https://', '') }[k]));
+const WAIT = { scanner: '안드로이드 앱은 아직 출시하지 않았습니다. 안드로이드에서는 순수오피스의 스캔 기능을 사용할 수 있습니다.' };
+for (const p of products.filter(p => p.apple)) {
+  const v = { id: p.id, name: p.name, one: p.one.replace(/([^.])$/, '$1.'), text: p.play ? '아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.' : '아이폰과 아이패드의 App Store로 연결됩니다.', apple: p.apple, play: p.play, wait: WAIT[p.id], site, short: 'sunsusoft.com/get/' + p.id };
+  const s = tpl.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, k, t) => v[k] ? t : '').replace('{{scan}}', p.play ? '휴대폰 카메라로 비추면<br>기기에 맞는 스토어가 열립니다.' : '아이폰이나 아이패드로 비추면<br>App Store가 열립니다.').replace(/\{\{(\w+)\}\}/g, (_, k) => esc(v[k]));
   fs.mkdirSync(path.join(dir, 'get', p.id), { recursive: true }); out(`get/${p.id}.html`, s); out(`get/${p.id}/index.html`, s);
 }
 

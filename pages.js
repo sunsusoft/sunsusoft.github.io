@@ -54,7 +54,7 @@ export const productBody = (p, next) => {
   const shown = p.feats.filter(f => f[2]), rest = p.feats.filter(f => !f[2]);
   return sec('wht', two('만든 이유', `<p class="lead">${p.why}</p>`))
     + (p.ios ? sec('wht s0', two(p.ios[2], `<p class="lead">${p.ios[3]}</p>`) + pic(p.ios[0], p.ios[1], 'full gp')) : '')
-    + sec('wht s0', shown.map((f, i) => row(pic(f[2], f[3]), f[0], f[1], i % 2)).join('') + (rest.length ? cards(rest.length > 1 ? 2 : 1, rest) : '') + (p.store ? '' : '<p class="mut note">이해를 돕기 위한 이미지이며 실제 앱 화면과 다를 수 있습니다.</p>'))
+    + sec('wht s0', shown.map((f, i) => row(pic(f[2], f[3]), f[0], f[1], i % 2)).join('') + (rest.length ? cards(rest.length > 1 ? 2 : 1, rest) : '') + (p.store && !p.draw ? '' : '<p class="mut note">이해를 돕기 위한 이미지이며 실제 앱 화면과 다를 수 있습니다.</p>'))
     + (p.wide ? sec('wht s0', pic(p.wide[0], p.wide[1], 'full')) : '') + uses(p)
     + sec('ink', `<h2>개인정보와 안전</h2>${cards(3, p.keep)}`)
     + sec('wht', `<h2>주요 기능</h2>${table(null, p.spec)}`)
