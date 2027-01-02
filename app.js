@@ -69,7 +69,7 @@ function product(id) {
 // 다섯 장면이 차례로 위에 겹쳐집니다. 멀리 있는 장면은 닫고 가까워지면 다시 엽니다
 function stack(box) {
   const pans = products.map((p, i) => {
-    const dark = look[p.id] === DARK, x = document.createElement('section'); x.className = `pan reel world ${dark ? 'dark' : 'light'}`; x.dataset.tone = dark ? 'dark' : 'light'; x.setAttribute('aria-label', p.name); x.innerHTML = '<div class="cap"><div data-cap></div></div><i class="dim"></i>'; box.append(x); words($('[data-cap]', x), dark ? P.caps[i] : P.caps[i].replace('btn w2', 'btn').replace('btn gl', 'btn w2'), dark ? '#ffffff' : '#17191d'); return { x, id: p.id };
+    const dark = look[p.id] === DARK, x = document.createElement('section'); x.className = `pan reel world ${dark ? 'dark' : 'light'}`; x.dataset.tone = dark ? 'dark' : 'light'; x.setAttribute('aria-label', p.name); x.innerHTML = '<div class="cap"><div data-cap></div></div><i class="dim"></i>'; box.append(x); words($('[data-cap]', x), dark ? P.caps[i] : P.caps[i].replace('btn w2', 'btn').replaceAll('btn gl', 'btn w2'), dark ? '#ffffff' : '#17191d'); return { x, id: p.id };
   });
   ends.push(() => pans.forEach(q => q.film?.destroy()));
   const track = () => {

@@ -31,7 +31,7 @@ export const roots = `<h2>기준을 먼저 정하고 만듭니다</h2><p>순수�
 export const dream = `<h1>누구나 꿈꾸고 창작하는 세상을 향해</h1><p>순수소프트는 ian과 estaid가 함께하는 창작 활동입니다. 우리는 회사의 형태보다 무엇을 믿고 무엇을 만드는지가 먼저라고 생각합니다. AI 기술로 더 많은 사람이 편하게 살고, 자신의 생각을 실현하기를 바랍니다.</p>`;
 export const dive = ['office', 'cad', 'three-d', 'scanner', 'remote'];
 const says = Object.fromEntries(products.map(p => [p.id, p.one + (/다$/.test(p.one) ? '.' : '')]));
-export const caps = dive.map(by).map(p => `<h2>${p.name}</h2><p class="big">${says[p.id]}</p><div class="act"><a class="btn w2" href="#${p.id}">자세히 보기</a>${p.store ? (both(p) ? `<a class="btn gl" href="${p.store}">앱 받기</a>` : stores(p, ' gl')) : '<span class="soon">출시 준비 중</span>'}</div>`);
+export const caps = dive.map(by).map(p => `<h2>${p.name}</h2><p class="big">${says[p.id]}</p><div class="act">${p.web ? `<a class="btn w2" href="${p.web}">웹에서 바로 쓰기</a><a class="btn gl" href="#${p.id}">자세히 보기</a>` : `<a class="btn w2" href="#${p.id}">자세히 보기</a>`}${p.store ? (both(p) ? `<a class="btn gl" href="${p.store}">앱 받기</a>` : stores(p, ' gl')) : '<span class="soon">출시 준비 중</span>'}</div>`);
 
 export const change = `<div class="read"><h2>누구나 소프트웨어를 만드는 시대</h2><p>AI는 소프트웨어를 만드는 데 필요했던 자본과 인력의 장벽을 낮추고 있습니다. 큰 조직만 만들 수 있던 오피스와 CAD를 이제 두 사람이 만듭니다.</p><p>만드는 능력이 보편화되면 차이는 철학에서 나옵니다. 무엇을 만들 것인가. 누구를 위해 만들 것인가. 무엇을 하지 않을 것인가. 이 질문에 답하는 일은 여전히 사람의 몫입니다.</p><p>우리는 앞으로 인간의 일이 꿈꾸고 창작하는 데 더 가까워질 것이라고 생각합니다. 순수소프트는 그 일을 지원하는 소프트웨어를 만듭니다.</p></div>`;
 export const grove = `<h2>오픈소스 생태계와 함께 성장합니다</h2><p>순수소프트의 앱은 오픈소스 생태계 덕분에 존재합니다. 순수오피스는 rhwp를, 순수CAD는 CADCraft와 acadrust를 기반으로 합니다. 개발 과정에서 발견한 문제와 개선한 코드는 원래 프로젝트에 기여합니다.</p><div class="act"><a class="btn" href="#open-source">사용한 오픈소스</a></div>`;
@@ -42,13 +42,13 @@ export const homeEnd = sec('wht', `<h2>우리가 넣지 않기로 한 것</h2><d
 + sec('tint', `<h2>블로그</h2><div class="g3 ps">${picked(['post-change', 'post-gear', 'post-redact', 'post-snap', 'post-undo', 'post-tree']).map(p => post(p)).join('')}</div><div class="act"><a class="btn w2" href="#blog">글 ${posts.length}편 모두 보기</a></div>`);
 
 /* 제품 */
-const get = p => p.store ? `${stores(p)}${p.site ? `<a class="btn w2" href="${p.site}">도움말</a>` : ''}` : '';
+const get = p => `${p.web ? `<a class="btn k" href="${p.web}">웹에서 바로 쓰기</a>` : ''}${p.store ? `${stores(p)}${p.site ? `<a class="btn w2" href="${p.site}">도움말</a>` : ''}` : ''}`;
 const SHOT = { office: ['office', 22], cad: ['cad', 37], 'three-d': ['gear', 30], scanner: ['scan', 31], remote: ['remote', 32] };
 const tile = p => `<a class="tl ${p.id === 'office' ? 'lt' : ''}" href="#${p.id}">${pic(`film/${SHOT[p.id][0]}/l${SHOT[p.id][1]}`, p.name, 'wide') + pic('r-' + p.id, '', 'tall')}<div><b>${p.name}</b><span>${says[p.id]}</span>${p.store ? '' : '<i>출시 준비 중</i>'}</div></a>`;
 export const productsPage = `<div class="s top pt"><div class="w"><h1>제품</h1><p class="lead">문서와 도면, 설계와 원격 작업까지. 창작에 필요한 기본 도구를 만듭니다.</p></div></div>`;
 export const scene = ([h, t]) => `<h2>${h}</h2><p>${t}</p>`;
 
-export const productTop = (p, light) => `<h1>${p.title}</h1><p>${p.lead}</p><div class="act">${!p.store ? '<span class="soon">출시 준비 중</span>' : `${stores(p, light ? '' : ' w2')}${p.site && !both(p) ? `<a class="btn ${light ? 'w2' : 'gl'}" href="${p.site}">도움말</a>` : ''}`}</div>`;
+export const productTop = (p, light) => `<h1>${p.title}</h1><p>${p.lead}</p><div class="act">${p.web ? `<a class="btn${light ? '' : ' w2'}" href="${p.web}">웹에서 바로 쓰기</a>` : ''}${!p.store ? '<span class="soon">출시 준비 중</span>' : `${stores(p, light ? (p.web ? ' w2' : '') : ' w2')}${p.site && !both(p) ? `<a class="btn ${light ? 'w2' : 'gl'}" href="${p.site}">도움말</a>` : ''}`}</div>`;
 const uses = p => sec('wht s0', `<h2>이럴 때 씁니다</h2><div class="uses">${p.uses.map(([h, l]) => `<div class="us"><h3>${h}</h3><div>${l.map((t, i) => `<div class="st"><div><i>${i + 1}</i></div><p>${t}</p></div>`).join('')}</div></div>`).join('')}</div>`);
 export const productBody = (p, next) => {
   const shown = p.feats.filter(f => f[2]), rest = p.feats.filter(f => !f[2]);
@@ -133,5 +133,5 @@ export const articleTop = p => { const k = tags.find(t => t.name === p.tag); ret
 export const articleEnd = p => { const same = posts.filter(x => x.tag === p.tag && x !== p), i = posts.indexOf(p), more = [...same.slice(posts.filter(x => x.tag === p.tag).indexOf(p) % Math.max(1, same.length)), ...same, ...posts.slice(i + 1), ...posts].filter((x, n, a) => x !== p && a.indexOf(x) === n).slice(0, 3); const made = products.find(x => x.blog === p.tag); return (made ? sec('wht s1', `<div class="rows mk"><a class="rw" href="#${made.id}">${pic('r-' + made.id, made.name)}<div><b>${made.name}</b><span>${says[made.id]}</span></div></a></div>`) : '') + sec('tint', `<h2>이어서 읽기</h2>${grid(more)}`); };
 
 export const footer = `<div class="ink"><div class="w" style="padding-top:64px;padding-bottom:36px"><div class="foot"><div class="me"><img src="img/logo-paper.svg" alt="순수소프트" style="width:138px;height:30px"><p class="mut" style="margin-top:20px;max-width:360px">인간의 창작을 위한 소프트웨어</p>${people.map(p => `<a href="mailto:${p.mail}">${p.on} ${p.mail}</a>`).join('')}</div>
-<div><b>제품</b>${products.map(p => `<a href="#${p.id}">${p.name}</a>`).join('')}</div><div><b>순수소프트</b><a href="#story">소개</a><a href="#open-source">오픈소스</a><a href="#blog">블로그</a></div><div><b>받기</b>${products.filter(p => p.store).map(p => `<a href="${p.store}">${p.name}</a>`).join('')}</div></div>
+<div><b>제품</b>${products.map(p => `<a href="#${p.id}">${p.name}</a>`).join('')}</div><div><b>순수소프트</b><a href="#story">소개</a><a href="#open-source">오픈소스</a><a href="#blog">블로그</a></div><div><b>받기</b>${products.filter(p => p.store).map(p => `${p.web ? `<a href="${p.web}">${p.name} (웹)</a>` : ''}<a href="${p.store}">${p.name}</a>`).join('')}</div></div>
 <p class="mut" style="margin-top:44px;font-size:14px">순수오피스는 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. Microsoft, Word, Excel, PowerPoint는 Microsoft 그룹사의 상표입니다. 한글, 한컴, HWP, HWPX는 ㈜한글과컴퓨터의 상표입니다. DWG는 Autodesk, Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다. Apple, App Store, iPhone, iPad는 미국과 다른 나라에 등록된 Apple Inc.의 상표입니다. 그 밖의 이름은 각 소유자의 상표입니다. 순수소프트의 앱은 독립 앱이며 이들 회사와 제휴하거나 후원 또는 승인을 받지 않았습니다.</p></div></div>`;

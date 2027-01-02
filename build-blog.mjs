@@ -19,7 +19,7 @@ const hero = (id, list, dark) => `<section class="film" style="height:${100 + 10
 const sheet = html => `<div class="sheet">${html}</div>`, mixed = html => html.split(/<!--demo:[\w:-]+-->/).map(s => raw(s)).join('');
 const dark = id => id !== 'office';
 
-const stack = () => products.map((p, i) => `<section class="pan reel world ${dark(p.id) ? 'dark' : 'light'}" data-tone="${dark(p.id) ? 'dark' : 'light'}"><div class="cap"><div data-cap>${raw(P.caps[i], 'cf cfs', dark(p.id) ? '#fff' : '')}</div></div></section>`).join('');
+const stack = () => products.map((p, i) => `<section class="pan reel world ${dark(p.id) ? 'dark' : 'light'}" data-tone="${dark(p.id) ? 'dark' : 'light'}"><div class="cap"><div data-cap>${raw(dark(p.id) ? P.caps[i] : P.caps[i].replace('btn w2', 'btn').replaceAll('btn gl', 'btn w2'), 'cf cfs', dark(p.id) ? '#fff' : '')}</div></div></section>`).join('');
 const empty = fs.readFileSync(path.join(dir, 'home.template'), 'utf8').trim();
 const home = () => { let s = empty; const put = (at, html) => { if (!s.includes(at)) throw new Error('home.template에서 찾을 수 없음: ' + at); s = s.replace(at, () => at + html); };
   put('data-in="top"><div data-text>', raw(P.intro, 'dp dps')); put('data-in="low"><div data-text>', raw(P.roots, 'dp dps', '#fff')); put('id="stack">', stack());
@@ -74,7 +74,7 @@ for (const p of posts) {
 const tpl = fs.readFileSync(path.join(dir, 'get.template'), 'utf8');
 const WAIT = { scanner: '안드로이드 앱은 아직 출시하지 않았습니다. 안드로이드에서는 순수오피스의 스캔 기능을 사용할 수 있습니다.' };
 for (const p of products.filter(p => p.apple)) {
-  const v = { id: p.id, name: p.name, one: p.one.replace(/([^.])$/, '$1.'), text: p.play ? '아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.' : '아이폰과 아이패드의 App Store로 연결됩니다.', apple: p.apple, play: p.play, wait: WAIT[p.id], site, short: 'sunsusoft.com/get/' + p.id };
+  const v = { id: p.id, name: p.name, one: p.one.replace(/([^.])$/, '$1.'), text: p.play ? '아이폰과 아이패드는 App Store로, 안드로이드는 Google Play로 연결됩니다.' : '아이폰과 아이패드의 App Store로 연결됩니다.', apple: p.apple, play: p.play, web: p.web, wait: WAIT[p.id], site, short: 'sunsusoft.com/get/' + p.id };
   const s = tpl.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, k, t) => v[k] ? t : '').replace('{{scan}}', p.play ? '휴대폰 카메라로 비추면<br>기기에 맞는 스토어가 열립니다.' : '아이폰이나 아이패드로 비추면<br>App Store가 열립니다.').replace(/\{\{(\w+)\}\}/g, (_, k) => esc(v[k]));
   fs.mkdirSync(path.join(dir, 'get', p.id), { recursive: true }); out(`get/${p.id}.html`, s); out(`get/${p.id}/index.html`, s);
 }
